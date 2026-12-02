@@ -1,0 +1,412 @@
+/* ==========================================================================
+   MAIN STREET — COMPONENT: FORM CONTROLS
+   ==========================================================================
+   Inputs, selects, textareas, checkboxes, radios, toggles, file uploads,
+   range sliders, date pickers. BEM: .form-field, .form-control,
+   .form-label, .form-hint, .form-error, .form-group.
+   ========================================================================== */
+
+/* 01. Field wrapper */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-5);
+}
+.form-field--inline {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+}
+.form-field--last { margin-bottom: 0; }
+
+/* 02. Label */
+.form-label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-800);
+  letter-spacing: var(--letter-spacing-normal);
+}
+.form-label--required::after {
+  content: " *";
+  color: var(--color-error-500);
+}
+[data-theme="dark"] .form-label {
+  color: var(--color-neutral-100);
+}
+
+/* 03. Hint / helper text */
+.form-hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-neutral-500);
+  line-height: var(--line-height-snug);
+}
+.form-hint--success { color: var(--color-success-600); }
+.form-hint--error   { color: var(--color-error-600); }
+
+/* 04. Error message */
+.form-error {
+  font-size: var(--font-size-xs);
+  color: var(--color-error-600);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+  display: none;
+}
+.form-field--invalid .form-error {
+  display: block;
+}
+.form-field--invalid .form-label {
+  color: var(--color-error-600);
+}
+
+/* 05. Base control */
+.form-control {
+  width: 100%;
+  appearance: none;
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  padding: var(--space-3) var(--space-4);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard);
+}
+.form-control::placeholder {
+  color: var(--color-neutral-400);
+  opacity: 1;
+}
+.form-control:focus-visible {
+  outline: none;
+  border-color: var(--color-primary-500);
+  box-shadow: var(--shadow-focus);
+}
+.form-control:disabled,
+.form-control[aria-disabled="true"] {
+  background: var(--color-neutral-100);
+  border-color: var(--color-neutral-200);
+  color: var(--color-neutral-400);
+  cursor: not-allowed;
+}
+.form-field--invalid .form-control {
+  border-color: var(--color-border-error);
+}
+.form-field--invalid .form-control:focus-visible {
+  border-color: var(--color-error-500);
+  box-shadow: var(--shadow-focus);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.3);
+}
+
+/* Control sizing */
+.form-control--sm { font-size: var(--font-size-sm); padding: var(--space-2) var(--space-3); min-height: 36px; }
+.form-control--lg { font-size: var(--font-size-lg); padding: var(--space-4) var(--space-5); min-height: 52px; }
+
+/* 06. Select */
+.form-select {
+  padding-right: var(--space-10); /* space for arrow */
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3e%3cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3e%3c/path%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right var(--space-4) center;
+  background-size: 16px 16px;
+}
+.form-select::-ms-expand { display: none; }
+
+/* 07. Textarea */
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: var(--line-height-relaxed);
+  vertical-align: top;
+}
+
+/* 08. File upload */
+.form-file {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-input);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+.form-file:focus-visible {
+  outline: none;
+  border-color: var(--color-primary-500);
+  box-shadow: var(--shadow-focus);
+}
+.form-file::-webkit-file-upload-button {
+  appearance: none;
+  border: 0;
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-700);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  padding: var(--space-2) var(--space-4);
+  margin-right: var(--space-3);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+.form-file:hover::-webkit-file-upload-button {
+  background: var(--color-neutral-200);
+}
+
+/* 09. Checkbox & Radio */
+.form-checkbox,
+.form-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  font-size: var(--font-size-base);
+  color: var(--color-neutral-800);
+  line-height: var(--line-height-normal);
+}
+.form-checkbox input,
+.form-radio input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+.form-checkbox__marker,
+.form-radio__marker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-input);
+  transition: all var(--duration-fast) var(--ease-standard);
+  flex-shrink: 0;
+}
+.form-radio__marker { border-radius: var(--radius-full); }
+.form-checkbox__marker::after,
+.form-radio__marker::after {
+  content: "";
+  position: absolute;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+.form-checkbox__marker::after {
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 10px;
+  border: solid var(--color-primary-600);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.form-radio__marker::after {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-600);
+  top: 5px;
+  left: 5px;
+}
+.form-checkbox input:checked ~ .form-checkbox__marker,
+.form-radio input:checked ~ .form-radio__marker {
+  border-color: var(--color-primary-600);
+  background: var(--color-primary-600);
+  box-shadow: var(--shadow-sm);
+}
+.form-checkbox input:checked ~ .form-checkbox__marker::after,
+.form-radio input:checked ~ .form-radio__marker::after {
+  opacity: 1;
+}
+.form-checkbox input:focus-visible ~ .form-checkbox__marker,
+.form-radio input:focus-visible ~ .form-radio__marker {
+  outline: var(--focus-outline-width) solid var(--color-focus-outline);
+  outline-offset: 2px;
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+.form-checkbox input:disabled ~ .form-checkbox__marker,
+.form-radio input:disabled ~ .form-radio__marker {
+  border-color: var(--color-neutral-200);
+  background: var(--color-neutral-100);
+  cursor: not-allowed;
+}
+.form-checkbox input:disabled ~ .form-checkbox__marker::after,
+.form-radio input:disabled ~ .form-radio__marker::after {
+  opacity: 0;
+}
+.form-checkbox--error input ~ .form-checkbox__marker,
+.form-radio--error input ~ .form-radio__marker {
+  border-color: var(--color-error-500);
+}
+.form-checkbox--error input:checked ~ .form-checkbox__marker,
+.form-radio--error input:checked ~ .form-radio__marker {
+  border-color: var(--color-error-600);
+  background: var(--color-error-600);
+}
+.form-checkbox--error input:checked ~ .form-checkbox__marker::after,
+.form-radio--error input:checked ~ .form-radio__marker::after {
+  border-color: #ffffff;
+  background: #ffffff;
+}
+
+/* 10. Toggle switch */
+.form-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+}
+.form-toggle input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+.form-toggle-track {
+  width: 44px;
+  height: 24px;
+  background: var(--color-neutral-300);
+  border-radius: var(--radius-full);
+  transition: background var(--duration-base) var(--ease-standard);
+}
+.form-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: #ffffff;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+.form-toggle input:checked + .form-toggle-track { background: var(--color-primary-600); }
+.form-toggle input:checked + .form-toggle-track .form-toggle-thumb {
+  transform: translatex(20px);
+}
+.form-toggle input:focus-visible + .form-toggle-track {
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+.form-toggle input:disabled + .form-toggle-track {
+  background: var(--color-neutral-200);
+  cursor: not-allowed;
+}
+
+/* 11. Range slider */
+.form-range {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-neutral-200);
+  outline: none;
+  padding: 0;
+  appearance: none;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-600);
+  border: 2px solid #ffffff;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+.form-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+.form-range::-webkit-slider-thumb:active {
+  transform: scale(0.9);
+}
+.form-range:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+.form-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-600);
+  border: 2px solid #ffffff;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.form-range::-ms-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-600);
+  border: 2px solid #ffffff;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.form-range--disabled {
+  opacity: var(--disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* 12. Date picker input (enhanced native) */
+.form-date {
+  padding-right: var(--space-10);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3e%3cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z'%3e%3c/path%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right var(--space-4) center;
+  background-size: 16px 16px;
+}
+
+/* 13. Input group (prepend/append) */
+.form-input-group {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-input);
+  overflow: hidden;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+.form-input-group:focus-within {
+  border-color: var(--color-primary-500);
+  box-shadow: var(--shadow-focus);
+}
+.form-input-group__addon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-4);
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-500);
+  font-size: var(--font-size-base);
+  border-right: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+.form-input-group .form-control {
+  border: 0;
+  border-radius: 0;
+  padding: var(--space-3) var(--space-4);
+  flex: 1;
+  min-width: 0;
+}
+.form-input-group .form-control:focus-visible {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+/* 14. Label alignment modifiers */
+.form-field--label-top .form-label { text-align: left; }
+.form-field--label-left .form-label {
+  text-align: right;
+  padding-top: var(--space-35);
+}
+.form-field--label-left .form-control { text-align: left; }

@@ -1,0 +1,228 @@
+/* ==========================================================================
+   MAIN STREET — PAGE: LANDING
+   ==========================================================================
+   Homepage-specific styles: hero street illustration, section treatments,
+   CTA banner, and the illustrated main-street scene. Builds on layout +
+   components. BEM: .hero, .hero-street, .shop-front.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   01. HERO SECTION
+   ------------------------------------------------------------------------ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface-body);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(99, 102, 241, 0.06),
+    transparent 40%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+[data-theme="dark"] .hero::before {
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(99, 102, 241, 0.1),
+    transparent 40%
+  );
+}
+
+/* ------------------------------------------------------------------------
+   02. HERO STREET ILLUSTRATION (CSS-drawn street scene)
+   ------------------------------------------------------------------------ */
+.hero-street {
+  position: relative;
+  width: 100%;
+  background: var(--color-neutral-50);
+  border-radius: var(--radius-3xl);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-2xl);
+}
+[data-theme="dark"] .hero-street { background: var(--color-neutral-800); border-color: var(--color-neutral-800); }
+
+.hero-street__sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(to bottom, var(--color-neutral-50) 0%, var(--color-neutral-100) 100%);
+}
+[data-theme="dark"] .hero-street__sky { background: linear-gradient(to bottom, var(--color-neutral-900) 0%, var(--color-neutral-800) 100%); }
+
+.hero-street__ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 33%;
+  background: var(--color-secondary-100);
+  border-top: 1px solid var(--color-neutral-300);
+  z-index: 1;
+}
+[data-theme="dark"] .hero-street__ground { background: var(--color-secondary-950); border-color: var(--color-neutral-800); }
+
+/* ------------------------------------------------------------------------
+   03. SHOP FRONTS (illustrated buildings)
+   ------------------------------------------------------------------------ */
+.shop-front {
+  position: absolute;
+  bottom: 0;
+  background: var(--color-surface-body);
+  border: 1px solid var(--color-neutral-200);
+  border-top-left-radius: var(--radius-xl);
+  border-top-right-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+[data-theme="dark"] .shop-front { background: var(--color-surface-card); border-color: var(--color-neutral-800); }
+
+.shop-awning {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 20%;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+.shop-window {
+  position: absolute;
+  bottom: 12%;
+  left: 6%;
+  right: 6%;
+  height: 45%;
+  background: var(--color-neutral-100);
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--radius-lg);
+  z-index: 2;
+}
+[data-theme="dark"] .shop-window { background: var(--color-neutral-800); border-color: var(--color-neutral-700); }
+
+.shop-door {
+  position: absolute;
+  bottom: 12%;
+  width: 16%;
+  height: 28%;
+  background: var(--color-neutral-200);
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--radius-md);
+  z-index: 2;
+}
+[data-theme="dark"] .shop-door { background: var(--color-neutral-700); border-color: var(--color-neutral-600); }
+
+.shop-sign {
+  position: absolute;
+  top: -14%;
+  left: 50%;
+  transform: translatex(-50%);
+  background: var(--color-secondary-600);
+  color: #ffffff;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  z-index: 3;
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------------
+   04. FLOATING DETAILS
+   ------------------------------------------------------------------------ */
+.hero-street__details {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.float-item {
+  position: absolute;
+  border-radius: var(--radius-full);
+  will-change: transform;
+}
+
+/* ------------------------------------------------------------------------
+   05. SECTION TREATMENTS
+   ------------------------------------------------------------------------ */
+.section-header-centered {
+  text-align: center;
+}
+.section-header__divider {
+  width: 48px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary-400), var(--color-secondary-400));
+  border-radius: var(--radius-full);
+  margin: 0 auto var(--space-4);
+}
+
+/* ------------------------------------------------------------------------
+   06. GRADIENT TEXT / MASK UTILITIES (landing-specific)
+   ------------------------------------------------------------------------ */
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-primary-600), var(--color-secondary-600));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="dark"] .text-gradient {
+  background: linear-gradient(135deg, var(--color-primary-400), var(--color-secondary-400));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ------------------------------------------------------------------------
+   07. CTA BANNER (landing)
+   ------------------------------------------------------------------------ */
+.banner--promo {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.banner--promo::before {
+  content: "";
+  position: absolute;
+  inset: -50% -50%;
+  background: conic-gradient(
+    from 45deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.1) 75%,
+    transparent 100%
+  );
+  animation: gradient-shift 12s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+.banner--promo .banner__content,
+.banner--promo .banner__action {
+  position: relative;
+  z-index: 1;
+}
+
+/* ------------------------------------------------------------------------
+   08. REDUCED MOTION FOR LANDING
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .hero-street__image,
+  .shop-front,
+  .shop-awning,
+  .shop-window,
+  .shop-door {
+    transition: none !important;
+    animation: none !important;
+  }
+  .banner--promo::before { animation: none; }
+}

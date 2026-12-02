@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help Center &bull; Main Street</title>
+  <meta name="description" content="Main Street help center &mdash; getting started, platform fees, pickup, and accessibility.">
+  <link rel="preload" as="style" href="../css/main.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/main.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/dark.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/dark.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/high-contrast.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/high-contrast.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/brand-warm-bakery.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-village-pharmacy.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-rustic-hardware.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-fresh-market.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-civic-blue.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="font" href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" crossorigin>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="../index.html" class="logo" aria-label="Main Street home">
+        <span class="logo-mark">M</span><span>Main Street</span>
+      </a>
+      <a href="../index.html" class="btn btn--ghost btn--sm">Return to Main Street</a>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <div class="drawer" id="main-drawer">
+    <div class="drawer-header"><span class="font-semibold">Menu</span><button class="drawer-close" id="drawer-close">&#215;</button></div>
+    <nav class="drawer-nav">
+      <a href="../index.html" class="nav-list__link">Home</a>
+      <a href="pages/dashboard.html" class="nav-list__link">Dashboard</a>
+      <a href="pages/help-center.html" class="nav-list__link nav-list__link--active">Help Center</a>
+    </nav>
+  </div>
+
+  <main id="main-content" class="site-main container py-10">
+    <nav class="breadcrumbs reveal mb-8">
+      <a href="../index.html">Main Street</a>
+      <span class="breadcrumbs-separator">/</span>
+      <span class="breadcrumbs-current">Help Center</span>
+    </nav>
+
+    <div class="grid grid-cols-1 grid-cols-lg-3 gap-8">
+      <!-- Sidebar nav -->
+      <aside class="lg:col-span-1">
+        <div class="card reveal sticky top-4">
+          <div class="card__body p-6">
+            <h2 class="heading-3 mb-4">Help topics</h2>
+            <nav class="sidebar-nav">
+              <a href="#" class="sidebar-nav__link sidebar-nav__link--active"><span>Getting started</span></a>
+              <a href="#" class="sidebar-nav__link"><span>Platform fees</span></a>
+              <a href="#" class="sidebar-nav__link"><span>Same-day pickup</span></a>
+              <a href="#" class="sidebar-nav__link"><span>Shop themes</span></a>
+              <a href="#" class="sidebar-nav__link"><span>Inventory</span></a>
+              <a href="#" class="sidebar-nav__link"><span>Accessibility</span></a>
+              <a href="#" class="sidebar-nav__link"><span>Contact support</span></a>
+            </nav>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Content -->
+      <section class="lg:col-span-2 space-y-8">
+        <div class="reveal">
+          <h1 class="heading-2">Help Center</h1>
+          <p class="text-neutral-600 mt-2">Everything you need to run your shop on Main Street.</p>
+        </div>
+
+        <!-- FAQ accordions -->
+        <div class="space-y-3">
+          <div class="accordion reveal reveal-delay-1">
+            <button class="accordion__trigger w-full flex justify-between items-center p-5 text-left bg-neutral-50 border border-neutral-200 rounded-xl font-semibold text-neutral-800" aria-expanded="true" aria-controls="faq-1">
+              How much does Main Street cost?
+              <svg class="w-4 h-4 transition-transform" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="accordion__content open" id="faq-1">
+              <div class="p-5 border-b border-neutral-100 border-t-0 rounded-b-xl text-neutral-600">
+                Nothing. Main Street charges zero platform fees. Unlike delivery apps that take 25&ndash;35% of every order, your shop keeps 100% of each sale. The platform is community-owned and funded by optional member contributions.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion reveal reveal-delay-2">
+            <button class="accordion__trigger w-full flex justify-between items-center p-5 text-left bg-neutral-50 border border-neutral-200 rounded-xl font-semibold text-neutral-800" aria-expanded="false" aria-controls="faq-2">
+              How does same-day pickup work?
+              <svg class="w-4 h-4 transition-transform" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="accordion__content" id="faq-2">
+              <div class="p-5 border-b border-neutral-100 border-t-0 rounded-b-xl text-neutral-600">
+                Customers place orders online and choose a pickup time. You receive the order in your dashboard, prepare it, and mark it ready. The customer collects it from your shop &mdash; no delivery driver, no commission.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion reveal reveal-delay-3">
+            <button class="accordion__trigger w-full flex justify-between items-center p-5 text-left bg-neutral-50 border border-neutral-200 rounded-xl font-semibold text-neutral-800" aria-expanded="false" aria-controls="faq-3">
+              Can each shop keep its own look?
+              <svg class="w-4 h-4 transition-transform" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="accordion__content" id="faq-3">
+              <div class="p-5 border-b border-neutral-100 border-t-0 rounded-b-xl text-neutral-600">
+                Yes. Every shop selects its own brand theme &mdash; Warm Bakery, Village Pharmacy, Rustic Hardware, Fresh Market, or Civic Blue &mdash; plus its logo and colors. The shared platform wraps each shop in a consistent, trustworthy layout without erasing local identity.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion reveal reveal-delay-4">
+            <button class="accordion__trigger w-full flex justify-between items-center p-5 text-left bg-neutral-50 border border-neutral-200 rounded-xl font-semibold text-neutral-800" aria-expanded="false" aria-controls="faq-4">
+              Is the site accessible?
+              <svg class="w-4 h-4 transition-transform" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="accordion__content" id="faq-4">
+              <div class="p-5 border-b border-neutral-100 border-t-0 rounded-b-xl text-neutral-600">
+                Main Street targets WCAG 2.1 AA: semantic HTML, keyboard navigation, skip links, focus-visible indicators, ARIA patterns, high-contrast theme, and reduced-motion support. Shop photography includes alt text throughout.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion reveal reveal-delay-5">
+            <button class="accordion__trigger w-full flex justify-between items-center p-5 text-left bg-neutral-50 border border-neutral-200 rounded-xl font-semibold text-neutral-800" aria-expanded="false" aria-controls="faq-5">
+              Do I need design or code skills?
+              <svg class="w-4 h-4 transition-transform" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="accordion__content" id="faq-5">
+              <div class="p-5 border-t-0 rounded-b-xl text-neutral-600">
+                No. Onboarding walks you through shop name, category, logo, brand color, and your first product. No templates to tweak, no CSS to write &mdash; your shop is live in minutes.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact card -->
+        <div class="card reveal reveal-delay-6">
+          <div class="card__body p-8">
+            <h2 class="heading-3 mb-4">Still need help?</h2>
+            <p class="text-neutral-600 mb-4">Email the Main Street stewardship circle and we&rsquo;ll reply within one business day.</p>
+            <a href="mailto:support@mainstreet.coop" class="btn btn--primary btn--block">support@mainstreet.coop</a>
+            <p class="text-xs text-neutral-400 mt-4">Main Street Community Commerce Co-op &bull; 12 Maple Ave</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer border-t border-neutral-200 bg-neutral-50">
+    <div class="container py-8 text-center">
+      <p class="text-xs text-neutral-400">&copy; 2026 Main Street Community Commerce Co-op.</p>
+    </div>
+  </footer>
+
+  <script src="../js/theme-toggle.js"></script>
+  <script src="../js/main.js"></script>
+  <script type="module" src="../js/app/boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout &bull; Main Street</title>
+  <meta name="description" content="Secure same-day pickup checkout on Main Street. Zero platform tax, community-owned.">
+  <link rel="preload" as="style" href="../css/main.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/main.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/dark.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/dark.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/high-contrast.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/high-contrast.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/brand-warm-bakery.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-village-pharmacy.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-rustic-hardware.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-fresh-market.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-civic-blue.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="font" href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" crossorigin>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="../index.html" class="logo" aria-label="Main Street home">
+        <span class="logo-mark">M</span><span>Main Street</span>
+      </a>
+      <div class="header-actions">
+        <a href="../index.html" class="btn btn--ghost btn--sm">Continue shopping</a>
+        <button class="icon-button position-relative" aria-label="Cart">
+          <svg viewBox="0 0 24 24"><circle cx="1" cy="21" r="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 3h6l4 10H5v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="cart-badge" id="cart-count">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <div class="drawer" id="main-drawer">
+    <div class="drawer-header"><span class="font-semibold">Menu</span><button class="drawer-close" id="drawer-close">&#215;</button></div>
+    <nav class="drawer-nav">
+      <a href="../index.html" class="nav-list__link">Home</a>
+      <a href="pages/dashboard.html" class="nav-list__link">Dashboard</a>
+      <a href="pages/help-center.html" class="nav-list__link">Help</a>
+    </nav>
+  </div>
+
+  <main id="main-content" class="site-main container py-10">
+    <nav class="breadcrumbs reveal">
+      <a href="../index.html">Main Street</a>
+      <span class="breadcrumbs-separator">/</span>
+      <a href="#">Cart</a>
+      <span class="breadcrumbs-separator">/</span>
+      <span class="breadcrumbs-current">Checkout</span>
+    </nav>
+
+    <!-- Progress stepper -->
+    <div class="stepper stepper--horizontal reveal mb-10">
+      <div class="step step--done">
+        <div class="step__marker">1</div>
+        <div class="step__title">Cart</div>
+        <div class="step__desc">Review items</div>
+      </div>
+      <div class="step__connector step__connector--done"></div>
+      <div class="step step--active">
+        <div class="step__marker">2</div>
+        <div class="step__title">Details</div>
+        <div class="step__desc">Contact &amp; pickup</div>
+      </div>
+      <div class="step__connector step__connector--done"></div>
+      <div class="step step--error">
+        <div class="step__marker">3</div>
+        <div class="step__title">Payment</div>
+        <div class="step__desc">Secure checkout</div>
+      </div>
+      <div class="step__connector"></div>
+      <div class="step">
+        <div class="step__marker">4</div>
+        <div class="step__title">Confirm</div>
+        <div class="step__desc">Place order</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 grid-cols-lg-3 gap-8">
+      <!-- Checkout form -->
+      <section class="lg:col-span-2">
+        <form id="checkout-form" class="space-y-6">
+          <fieldset class="card border-0 p-0 shadow-none">
+            <legend class="heading-3 mb-6 px-6 py-4">Contact details</legend>
+            <div class="grid grid-cols-1 grid-cols-md-2 gap-6 p-6">
+              <div class="form-field">
+                <label class="form-label">Full name <span class="text-error-500" aria-hidden="true">*</span></label>
+                <input type="text" class="form-control" id="name" placeholder="Ada Lovelace" required>
+                <p class="form-error">Please enter your full name</p>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Email address <span class="text-error-500" aria-hidden="true">*</span></label>
+                <input type="email" class="form-control" id="email" placeholder="ada@example.com" required>
+                <p class="form-error">Please enter a valid email</p>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Phone <span class="text-error-500" aria-hidden="true">*</span></label>
+                <input type="tel" class="form-control" id="phone" placeholder="(555) 014-2200" required>
+                <p class="form-error">Please enter a phone number</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="card border-0 p-0 shadow-none">
+            <legend class="heading-3 mb-6 px-6 py-4">Pickup details</legend>
+            <div class="grid grid-cols-1 gap-6 p-6">
+              <div class="form-field">
+                <label class="form-label">Shop</label>
+                <select class="form-control" id="shop">
+                  <option>Miller&rsquo;s Bakery &mdash; 12 Maple Ave</option>
+                  <option>Village Pharmacy &mdash; 44 Oak St</option>
+                  <option>Rustic Hardware &mdash; 8 Pine Rd</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Preferred pickup time</label>
+                <input type="datetime-local" class="form-control" id="pickup-time">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Special instructions</label>
+                <textarea class="form-textarea form-control" id="instructions" rows="3" placeholder="Leave with neighbor, ring bell twice..."></textarea>
+              </div>
+              <div class="form-field form-field--inline items-center">
+                <input type="checkbox" class="form-checkbox__marker" id="reminders" style="display:none;">
+                <div class="form-checkbox cursor-pointer">
+                  <input type="checkbox" id="reminders">
+                  <span class="form-checkbox__marker"></span>
+                  <span class="ml-2">Send me pickup reminders via SMS</span>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="flex justify-between items-center">
+            <button type="button" class="btn btn--ghost" id="prev-step">Previous</button>
+            <button type="submit" class="btn btn--primary btn--lg" id="next-step">Continue to payment <span class="ml-2">&#8594;</span></button>
+          </div>
+        </form>
+
+        <div class="mt-8 alert alert--info">
+          <svg class="w-5 h-5 text-info-600" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <div class="font-semibold text-sm">No platform fee</div>
+            <div class="text-xs text-info-600">100% of your payment goes to Miller&rsquo;s Bakery. Main Street is community-owned.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Order summary -->
+      <aside class="lg:col-span-1">
+        <div class="card sticky top-4">
+          <div class="card__body">
+            <h3 class="heading-3 mb-4">Order summary</h3>
+            <div class="space-y-4">
+              <div class="order-item reveal reveal-delay-1">
+                <div class="order-item__thumb">
+                  <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=80&q=80" alt="Sourdough">
+                </div>
+                <div class="order-item__info">
+                  <div class="order-item__title">Country Sourdough Loaf</div>
+                  <div class="order-item__meta">Miller&rsquo;s Bakery &bull; Qty 1</div>
+                </div>
+                <div class="order-item__price">$8.50</div>
+              </div>
+              <div class="order-item reveal reveal-delay-2">
+                <div class="order-item__thumb">
+                  <img src="https://images.unsplash.com/photo-1556228578-0d85b6f3fb36?w=80&q=80" alt="Croissant">
+                </div>
+                <div class="order-item__info">
+                  <div class="order-item__title">Almond Croissant (2-pack)</div>
+                  <div class="order-item__meta">Miller&rsquo;s Bakery &bull; Qty 1</div>
+                </div>
+                <div class="order-item__price">$6.00</div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-neutral-200 space-y-2">
+              <div class="flex justify-between text-sm"><span class="text-neutral-500">Subtotal</span><span>$14.50</span></div>
+              <div class="flex justify-between text-sm"><span class="text-neutral-500">Packaging</span><span>$1.00</span></div>
+              <div class="flex justify-between text-sm text-success-600 font-semibold"><span>Platform fee</span><span class="text-success-600">$0.00</span></div>
+              <div class="flex justify-between text-lg font-bold mt-2"><span>Total</span><span>$15.50</span></div>
+            </div>
+            <div class="mt-6">
+              <button class="btn btn--primary btn--block w-full">Place order &mdash; $15.50</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer border-t border-neutral-200 bg-neutral-50">
+    <div class="container py-8 text-center">
+      <p class="text-xs text-neutral-400">&copy; 2026 Main Street Community Commerce Co-op.</p>
+    </div>
+  </footer>
+
+  <script src="../js/theme-toggle.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/forms.js"></script>
+  <script type="module" src="../js/app/boot.js"></script>
+</body>
+</html>

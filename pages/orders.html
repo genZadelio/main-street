@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders &bull; Main Street</title>
+  <link rel="preload" as="style" href="../css/main.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/main.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/dark.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/high-contrast.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-warm-bakery.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-village-pharmacy.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-rustic-hardware.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-fresh-market.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-civic-blue.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="font" href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" crossorigin>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="../index.html" class="logo" aria-label="Main Street home">
+        <span class="logo-mark">M</span><span>Main Street</span>
+      </a>
+      <div class="header-actions">
+        <a href="../index.html" class="btn btn--ghost btn--sm">Continue shopping</a>
+        <button class="theme-toggle btn btn--icon btn--sm" id="theme-toggle" aria-label="Switch theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-button position-relative" id="profile-btn" aria-label="Account">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&q=80" alt="Profile" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--color-border);">
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <div class="drawer" id="main-drawer">
+    <div class="drawer-header"><span class="font-semibold">Account</span><button class="drawer-close" id="drawer-close">&#215;</button></div>
+    <nav class="drawer-nav">
+      <a href="../index.html" class="nav-list__link">Home</a>
+      <a href="#" class="nav-list__link nav-list__link--active" id="nav-orders">My Orders</a>
+      <a href="#" class="nav-list__link" id="nav-account">Account Settings</a>
+      <hr class="sep">
+      <button class="btn btn--ghost btn--block" id="nav-signout">Sign out</button>
+    </nav>
+  </div>
+
+  <main id="main-content" class="site-main container py-10">
+    <nav class="breadcrumbs reveal mb-6">
+      <a href="../index.html">Main Street</a>
+      <span class="breadcrumbs-separator">/</span>
+      <span class="breadcrumbs-current">My Orders</span>
+    </nav>
+
+    <div id="auth-required" class="card reveal text-center py-20" style="display:none;">
+      <div class="card__body p-12">
+        <div class="empty-state">
+          <div class="empty-state__icon">&#128100;</div>
+          <div class="empty-state__title">Sign in to view your orders</div>
+          <div class="empty-state__subtitle">Your order history appears here once you sign in.</div>
+          <div class="empty-state__actions mt-6">
+            <a href="#" class="btn btn--primary" id="signin-prompt">Sign in</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="orders-content" class="reveal" style="display:none;">
+      <div class="flex justify-between items-end gap-4 mb-6">
+        <div>
+          <h2 class="heading-2">My Orders</h2>
+          <p class="text-neutral-500">Every purchase supports your neighbors directly &mdash; zero platform fee.</p>
+        </div>
+        <button class="btn btn--primary" id="btn-refresh-orders">Refresh</button>
+      </div>
+
+      <div id="orders-stats" class="grid grid-cols-1 grid-cols-md-2 grid-cols-lg-4 gap-4 mb-8 reveal reveal-delay-1">
+        <!-- injected -->
+      </div>
+
+      <div class="card reveal reveal-delay-2">
+        <div class="card__body p-0">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th class="sortable">Order #</th>
+                  <th class="sortable">Shop</th>
+                  <th class="sortable text-neutral-500">Date</th>
+                  <th class="sortable text-neutral-500">Items</th>
+                  <th class="sortable text-neutral-500 text-right">Total</th>
+                  <th class="sortable text-neutral-500">Status</th>
+                  <th class="text-neutral-500">Action</th>
+                </tr>
+              </thead>
+              <tbody id="orders-body">
+                <!-- injected -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="pagination mt-8 reveal reveal-delay-3" id="orders-pagination">
+        <!-- injected -->
+      </div>
+    </div>
+
+    <!-- Order detail modal -->
+    <div class="modal__overlay" id="order-modal-overlay">
+      <div class="modal__container modal--lg">
+        <div class="modal__header">
+          <div class="modal__title" id="modal-order-title">Order #----</div>
+          <button class="modal__close" id="modal-order-close">&#215;</button>
+        </div>
+        <div class="modal__body" id="modal-order-body">
+          <!-- injected -->
+        </div>
+        <div class="modal__footer">
+          <button class="btn btn--ghost" id="modal-order-close-footer">Close</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer border-t border-neutral-200 bg-neutral-50">
+    <div class="container py-8 text-center">
+      <p class="text-xs text-neutral-400">&copy; 2026 Main Street Community Commerce Co-op.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/app/boot.js"></script>
+  <script type="module" src="../js/app/orders-controller.js"></script>
+</body>
+</html>

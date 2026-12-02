@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-theme="brand-warm-bakery">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miller&rsquo;s Bakery &bull; Main Street</title>
+  <meta name="description" content="Miller&rsquo;s Bakery on Main Street — fresh sourdough, pastries, and same-day pickup. Community-owned, zero platform tax.">
+  <link rel="preload" as="style" href="../css/main.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/main.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/dark.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/dark.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/high-contrast.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/high-contrast.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/brand-warm-bakery.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-village-pharmacy.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-rustic-hardware.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-fresh-market.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-civic-blue.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="font" href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" crossorigin>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="../index.html" class="logo" aria-label="Main Street home">
+        <span class="logo-mark">M</span><span>Main Street</span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-button mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="main-drawer">
+          <span class="bar"></span>
+        </button>
+        <button class="theme-toggle btn btn--icon btn--sm" id="theme-toggle" aria-label="Switch theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-button position-relative" aria-label="Cart">
+          <svg viewBox="0 0 24 24"><circle cx="1" cy="21" r="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 3h6l4 10H5v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <div class="drawer" id="main-drawer">
+    <div class="drawer-header"><span class="font-semibold">Menu</span><button class="drawer-close" id="drawer-close">&#215;</button></div>
+    <nav class="drawer-nav">
+      <a href="../index.html" class="nav-list__link">Home</a>
+      <a href="#" class="nav-list__link nav-list__link--active">Shop</a>
+      <a href="pages/dashboard.html" class="nav-list__link">Dashboard</a>
+      <a href="pages/help-center.html" class="nav-list__link">Help</a>
+    </nav>
+  </div>
+
+  <main id="main-content" class="site-main container py-10">
+    <nav class="breadcrumbs reveal">
+      <a href="../index.html">Main Street</a>
+      <span class="breadcrumbs-separator">/</span>
+      <span class="breadcrumbs-current">Miller&rsquo;s Bakery</span>
+    </nav>
+
+    <!-- Shop hero banner -->
+    <div class="relative reveal">
+      <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&q=80" alt="Miller&rsquo;s Bakery storefront" class="w-full h-64 object-cover rounded-3xl shadow-xl">
+      <div class="absolute inset-0 flex items-end p-8 bg-gradient-to-t from-[rgba(0,0,0,0.7)] via-transparent to-transparent rounded-3xl">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-600 text-white text-xs font-semibold uppercase tracking-wider mb-2">
+            <span class="w-2 h-2 rounded-full bg-success-400 animate-pulse"></span>
+            Open &mdash; closes 6:00 PM
+          </div>
+          <h1 class="heading-2 text-white font-display">Miller&rsquo;s Bakery</h1>
+          <p class="text-primary-100 text-sm">Since 1984 &bull; Sourdough, pastries, and morning buns &bull; Same-day pickup</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 grid-cols-lg-3 gap-8 mt-8">
+      <!-- Inventory grid -->
+      <section class="lg:col-span-2">
+        <div class="flex justify-between items-end mb-6">
+          <h2 class="heading-3">Fresh from the oven</h2>
+          <a href="#" class="text-sm font-semibold text-primary-600 hover:underline">View all &rarr;</a>
+        </div>
+        <div class="grid-auto-products reveal-stagger reveal">
+          <article class="card card--product card--interactive">
+            <div class="card__media card__media--square card__media--large">
+              <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80" alt="Sourdough loaf" loading="lazy">
+              <div class="card__media-overlay"></div>
+              <div class="card__quick-add">
+                <button class="btn btn--ghost btn--sm">Quick add</button>
+              </div>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Country Sourdough</h3>
+              <p class="card__subtitle">Baked daily &bull; 700g</p>
+              <div class="card__price"><span class="currency">$</span>8.50</div>
+              <div class="card__tags"><span class="card__tag card__tag--success">In stock</span></div>
+            </div>
+            <div class="card__actions">
+              <button class="btn btn--primary">Add to order</button>
+            </div>
+          </article>
+          <article class="card card--product card--interactive">
+            <div class="card__media card__media--square card__media--large">
+              <img src="https://images.unsplash.com/photo-1556228578-0d85b6f3fb36?w=600&q=80" alt="Croissant" loading="lazy">
+              <div class="card__media-overlay"></div>
+              <div class="card__quick-add">
+                <button class="btn btn--ghost btn--sm">Quick add</button>
+              </div>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Almond Croissant</h3>
+              <p class="card__subtitle">Butter-laminated &bull; 2-pack</p>
+              <div class="card__price"><span class="currency">$</span>6.00</div>
+              <div class="card__tags"><span class="card__tag card__tag--success">In stock</span></div>
+            </div>
+            <div class="card__actions">
+              <button class="btn btn--primary">Add to order</button>
+            </div>
+          </article>
+          <article class="card card--product card--interactive">
+            <div class="card__media card__media--square card__media--large">
+              <img src="https://images.unsplash.com/photo-1517881317147-d39ae4a16c85?w=600&q=80" alt="Morning buns" loading="lazy">
+              <div class="card__media-overlay"></div>
+              <div class="card__quick-add">
+                <button class="btn btn--ghost btn--sm">Quick add</button>
+              </div>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Cardamom Morning Buns</h3>
+              <p class="card__subtitle">Limited batch &bull; 4-pack</p>
+              <div class="card__price"><span class="currency">$</span>12.00</div>
+              <div class="card__tags"><span class="card__tag card__tag--warning">Low stock</span></div>
+            </div>
+            <div class="card__actions">
+              <button class="btn btn--primary">Add to order</button>
+            </div>
+          </article>
+          <article class="card card--product card--interactive">
+            <div class="card__media card__media--square card__media--large">
+              <img src="https://images.unsplash.com/photo-1581579242853-9f5a333f70e1?w=600&q=80" alt="Rye bread" loading="lazy">
+              <div class="card__media-overlay"></div>
+              <div class="card__quick-add">
+                <button class="btn btn--ghost btn--sm">Quick add</button>
+              </div>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Dark Rye Loaf</h3>
+              <p class="card__subtitle">Seeded &bull; 800g</p>
+              <div class="card__price"><span class="currency">$</span>7.50</div>
+              <div class="card__tags"><span class="card__tag card__tag--success">In stock</span></div>
+            </div>
+            <div class="card__actions">
+              <button class="btn btn--primary">Add to order</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Shop sidebar / info -->
+      <aside class="lg:col-span-1">
+        <div class="card sticky top-4">
+          <div class="card__body">
+            <div class="flex items-center gap-3 mb-4">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=56&q=80" alt="Logo" class="w-12 h-12 rounded-xl object-cover border border-neutral-200">
+              <div>
+                <div class="font-semibold">Miller&rsquo;s Bakery</div>
+                <p class="text-xs text-neutral-500">Bakery &bull; Main St #4</p>
+              </div>
+            </div>
+            <div class="space-y-3 mb-6">
+              <div class="flex items-start gap-2 text-sm">
+                <svg class="w-4 h-4 flex-shrink-0 mt-0.5 text-neutral-400" viewBox="0 0 24 24"><path d="M21 10c0 7-3 9-3 9h-6s-3-2-3-9 -3-2-3-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 3V1a1 1 0 00-1-1H6a1 1 0 00-1 1v2a4 4 0 004 4h2a4 4 0 004-4h1a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                12 Maple Ave
+              </div>
+              <div class="flex items-start gap-2 text-sm">
+                <svg class="w-4 h-4 flex-shrink-0 mt-0.5 text-neutral-400" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.63A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 7H2c0-1.1.89-2 2-2h1a2 2 0 012 2v20a2 2 0 002 2h10a2 2 0 002-2v-1a2 2 0 012-2h2a2 2 0 012-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                (555) 014-2200
+              </div>
+            </div>
+            <p class="text-sm text-neutral-600 mb-6">Family-run since 1984. We mill our own grain and bake in a wood-fired oven every morning.</p>
+            <button class="btn btn--primary btn--block mb-3">Order for pickup</button>
+            <button class="btn btn--ghost btn--block">Share shop</button>
+          </div>
+        </div>
+
+        <div class="card mt-6">
+          <div class="card__body">
+            <h3 class="heading-4 mb-3">Hours</h3>
+            <table class="table w-full" style="margin:0;font-size:var(--font-size-sm);">
+              <tbody>
+                <tr><td class="text-neutral-500 border-0">Mon&ndash;Fri</td><td class="border-0 text-right">7:00 &ndash; 18:00</td></tr>
+                <tr><td class="text-neutral-500 border-0">Saturday</td><td class="border-0 text-right">8:00 &ndash; 17:00</td></tr>
+                <tr><td class="text-neutral-500 border-0">Sunday</td><td class="border-0 text-right">8:00 &ndash; 14:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer border-t border-neutral-200 bg-neutral-50">
+    <div class="container py-8 text-center">
+      <p class="text-xs text-neutral-400">&copy; 2026 Miller&rsquo;s Bakery &bull; Main Street Community Commerce Co-op.</p>
+    </div>
+  </footer>
+
+  <script src="../js/theme-toggle.js"></script>
+  <script src="../js/main.js"></script>
+  <script type="module" src="../js/app/boot.js"></script>
+</body>
+</html>

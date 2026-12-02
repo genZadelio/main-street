@@ -1,0 +1,302 @@
+/* ==========================================================================
+   MAIN STREET — TYPOGRAPHY
+   ==========================================================================
+   Custom typography system: display serif for headlines (human, warm), body
+   sans for readability, mono for data. Fluid scales via clamp() for 320px–4K.
+   ========================================================================== */
+
+/* 1. Page-level text defaults */
+body {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-normal);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 2. Heading base */
+h1, h2, h3, h4, h5, h6,
+.heading-1, .heading-2, .heading-3, .heading-4, .heading-5, .heading-6 {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--color-neutral-900);
+  letter-spacing: var(--letter-spacing-tight);
+  margin-top: 0;
+}
+
+/* 3. Heading sizes (fluid with clamp) */
+h1, .heading-1 {
+  font-size: clamp(var(--font-size-5xl), 6vw, var(--font-size-7xl));
+  margin-bottom: var(--space-6);
+}
+h2, .heading-2 {
+  font-size: clamp(var(--font-size-3xl), 4.5vw, var(--font-size-5xl));
+  margin-bottom: var(--space-5);
+}
+h3, .heading-3 {
+  font-size: clamp(var(--font-size-2xl), 3vw, var(--font-size-3xl));
+  margin-bottom: var(--space-4);
+}
+h4, .heading-4 {
+  font-size: clamp(var(--font-size-xl), 2vw, var(--font-size-2xl));
+  margin-bottom: var(--space-4);
+}
+h5, .heading-5 {
+  font-size: clamp(var(--font-size-lg), 1.75vw, var(--font-size-xl));
+  margin-bottom: var(--space-3);
+}
+h6, .heading-6 {
+  font-size: clamp(var(--font-size-base), 1.5vw, var(--font-size-lg));
+  margin-bottom: var(--space-3);
+}
+
+/* 4. Display / hero typography — warm, editorial */
+.display-hero,
+.hero-heading {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-extrabold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  font-size: clamp(var(--font-size-6xl), 8vw, var(--font-size-8xl));
+  color: var(--color-neutral-900);
+  margin-bottom: var(--space-6);
+}
+
+.display-subhead {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-medium);
+  font-size: clamp(var(--font-size-lg), 1.5vw, var(--font-size-2xl));
+  line-height: var(--line-height-snug);
+  color: var(--color-primary-600);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+  display: block;
+}
+
+.display-lede {
+  font-family: var(--font-family-display);
+  font-size: clamp(var(--font-size-2xl), 2.5vw, var(--font-size-4xl));
+  line-height: var(--line-height-snug);
+  color: var(--color-neutral-700);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-6);
+  max-width: 64ch;
+}
+
+/* 5. Body text variants */
+.lead {
+  font-size: clamp(var(--font-size-lg), 1.5vw, var(--font-size-xl));
+  line-height: var(--line-height-relaxed);
+  color: var(--color-neutral-700);
+  margin-bottom: var(--space-6);
+  max-width: 68ch;
+}
+
+.text-sm {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-snug);
+}
+.text-base {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+}
+.text-lg {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-relaxed);
+}
+.text-xl {
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-relaxed);
+}
+.text-2xl {
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-snug);
+}
+
+/* 6. Color-based text utilities */
+.text-primary   { color: var(--color-text-primary);   }
+.text-secondary { color: var(--color-text-secondary); }
+.text-tertiary  { color: var(--color-text-tertiary);  }
+.text-inverse   { color: var(--color-text-inverse);   }
+.text-disabled  { color: var(--color-text-disabled);  }
+.text-success   { color: var(--color-success-600);    }
+.text-warning   { color: var(--color-warning-600);    }
+.text-error     { color: var(--color-error-600);      }
+.text-info      { color: var(--color-info-600);       }
+
+/* 7. Font weight utilities */
+.fw-regular    { font-weight: var(--font-weight-regular);    }
+.fw-medium     { font-weight: var(--font-weight-medium);     }
+.fw-semibold   { font-weight: var(--font-weight-semibold);   }
+.fw-bold       { font-weight: var(--font-weight-bold);       }
+.fw-extrabold  { font-weight: var(--font-weight-extrabold);  }
+
+/* 8. Font family utilities */
+.font-body   { font-family: var(--font-family-body);   }
+.font-display { font-family: var(--font-family-display); }
+.font-mono   { font-family: var(--font-family-mono);   }
+
+/* 9. Letter spacing & text transform */
+.tracking-tight   { letter-spacing: var(--letter-spacing-tight);   }
+.tracking-normal  { letter-spacing: var(--letter-spacing-normal);  }
+.tracking-wide    { letter-spacing: var(--letter-spacing-wide);    }
+.tracking-wider   { letter-spacing: var(--letter-spacing-wider);   }
+
+.uppercase   { text-transform: uppercase; }
+.lowercase   { text-transform: lowercase; }
+.capitalize  { text-transform: capitalize; }
+.italic      { font-style: italic; }
+.not-italic  { font-style: normal; }
+
+/* 10. Text alignment */
+.text-left   { text-align: left;   }
+.text-center { text-align: center; }
+.text-right  { text-align: right;  }
+.text-justify { text-align: justify; }
+
+/* 11. Line clamp / truncation */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 12. Lists typography */
+ul, ol {
+  margin-left: var(--space-6);
+  margin-bottom: var(--space-4);
+}
+li {
+  margin-bottom: var(--space-1);
+  color: var(--color-neutral-700);
+}
+ul li { list-style-type: disc; }
+ol li { list-style-type: decimal; }
+
+/* 13. Blockquotes & citations */
+blockquote {
+  border-left: 4px solid var(--color-primary-500);
+  padding-left: var(--space-4);
+  margin: var(--space-6) 0;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-xl);
+  font-style: italic;
+  color: var(--color-neutral-800);
+  line-height: var(--line-height-relaxed);
+}
+blockquote footer,
+cite {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-sm);
+  font-style: normal;
+  color: var(--color-neutral-500);
+  margin-top: var(--space-2);
+  display: block;
+}
+
+/* 14. Code & pre */
+code, pre {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  background: var(--color-neutral-100);
+  border-radius: var(--radius-sm);
+  color: var(--color-neutral-800);
+}
+code {
+  padding: var(--space-05) var(--space-1);
+}
+pre {
+  padding: var(--space-4);
+  overflow-x: auto;
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-6);
+  border: 1px solid var(--color-neutral-200);
+}
+pre code {
+  background: transparent;
+  padding: 0;
+}
+
+/* 15. Small, caption, kbd */
+small, .caption {
+  font-size: var(--font-size-xs);
+  color: var(--color-neutral-500);
+  line-height: var(--line-height-snug);
+}
+kbd {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  background: var(--color-neutral-200);
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--radius-xs);
+  padding: var(--space-05) var(--space-1);
+  color: var(--color-neutral-900);
+}
+
+/* 16. Link typography */
+.link {
+  color: var(--color-primary-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+.link:hover {
+  color: var(--color-primary-800);
+}
+.link:focus-visible {
+  outline: var(--focus-outline-width) solid var(--color-focus-outline);
+  outline-offset: var(--focus-outline-offset);
+  border-radius: var(--radius-sm);
+}
+
+/* 17. Dark / inverse overrides handled by themes, but base fallback */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6,
+[data-theme="dark"] .heading-1,
+[data-theme="dark"] .heading-2,
+[data-theme="dark"] .heading-3,
+[data-theme="dark"] .heading-4,
+[data-theme="dark"] .heading-5,
+[data-theme="dark"] .heading-6 {
+  color: var(--color-neutral-100);
+}
+[data-theme="dark"] .display-hero,
+[data-theme="dark"] .hero-heading {
+  color: var(--color-neutral-50);
+}
+[data-theme="dark"] .lead {
+  color: var(--color-neutral-300);
+}
+[data-theme="dark"] blockquote {
+  border-left-color: var(--color-primary-400);
+  color: var(--color-neutral-200);
+}

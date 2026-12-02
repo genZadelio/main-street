@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders &bull; Main Street Dashboard</title>
+  <meta name="description" content="Sortable, filterable orders table on Main Street merchant dashboard.">
+  <link rel="preload" as="style" href="../css/main.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/main.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/dark.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/dark.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/high-contrast.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/high-contrast.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/brand-warm-bakery.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-village-pharmacy.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-rustic-hardware.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-fresh-market.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-civic-blue.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="font" href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" crossorigin>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="../index.html" class="logo" aria-label="Main Street home">
+        <span class="logo-mark">M</span><span>Main Street</span>
+      </a>
+      <div class="header-actions">
+        <a href="dashboard.html" class="btn btn--ghost btn--sm">Back to dashboard</a>
+        <button class="icon-button mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="main-drawer">
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <div class="drawer" id="main-drawer">
+    <div class="drawer-header"><span class="font-semibold">Menu</span><button class="drawer-close" id="drawer-close">&#215;</button></div>
+    <nav class="drawer-nav">
+      <a href="dashboard.html" class="nav-list__link nav-list__link--active">Dashboard</a>
+      <a href="data-table.html" class="nav-list__link nav-list__link--active">Orders</a>
+      <a href="pages/help-center.html" class="nav-list__link">Help</a>
+    </nav>
+  </div>
+
+  <main id="main-content" class="site-main container py-10">
+    <div class="flex flex-col lg:flex-row justify-between items-end gap-4 mb-8 reveal">
+      <div>
+        <h2 class="heading-2">All orders</h2>
+        <p class="text-neutral-500">Manage, filter, and fulfill orders from Main Street shops.</p>
+      </div>
+      <div class="flex gap-3">
+        <button class="btn btn--ghost btn--sm">Export CSV</button>
+        <button class="btn btn--primary btn--sm">New order</button>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="card reveal mb-6">
+      <div class="card__body p-6">
+        <div class="flex flex-col md:flex-row gap-4 items-end">
+          <div class="form-field w-full md:w-64">
+            <label class="form-label visually-hidden">Search orders</label>
+            <input type="search" class="form-control" placeholder="Search orders&hellip;" aria-label="Search orders">
+          </div>
+          <div class="form-field w-full md:w-48">
+            <label class="form-label visually-hidden">Status filter</label>
+            <select class="form-control">
+              <option>All statuses</option>
+              <option>Pending</option>
+              <option>Paid</option>
+              <option>Fulfilled</option>
+              <option>Cancelled</option>
+            </select>
+          </div>
+          <button class="btn btn--primary w-full md:w-auto">Apply filters</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="card reveal">
+      <div class="card__body p-0">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="sortable">Order #</th>
+                <th class="sortable">Customer</th>
+                <th class="sortable">Shop</th>
+                <th class="sortable">Date</th>
+                <th class="sortable">Total</th>
+                <th>Status</th>
+                <th>Payment</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hover:bg-neutral-50/50">
+                <td class="font-mono text-sm">#1052</td>
+                <td>A. Rivera</td>
+                <td>Miller&rsquo;s Bakery</td>
+                <td class="font-mono text-sm text-neutral-500">Today, 10:14</td>
+                <td class="font-semibold">$42.50</td>
+                <td><span class="table-badge table-badge--paid">Paid</span></td>
+                <td><span class="table-badge table-badge--success">Card</span></td>
+                <td class="table-actions">
+                  <button class="btn--icon" title="View"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+                </td>
+              </tr>
+              <tr class="hover:bg-neutral-50/50">
+                <td class="font-mono text-sm">#1051</td>
+                <td>M. Chen</td>
+                <td>Village Pharmacy</td>
+                <td class="font-mono text-sm text-neutral-500">Today, 09:30</td>
+                <td class="font-semibold">$18.00</td>
+                <td><span class="table-badge table-badge--pending">Pending</span></td>
+                <td><span class="table-badge table-badge--success">Card</span></td>
+                <td class="table-actions">
+                  <button class="btn--icon" title="View"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+                </td>
+              </tr>
+              <tr class="hover:bg-neutral-50/50">
+                <td class="font-mono text-sm">#1050</td>
+                <td>S. Okonkwo</td>
+                <td>Rustic Hardware</td>
+                <td class="font-mono text-sm text-neutral-500">Yesterday</td>
+                <td class="font-semibold">$67.00</td>
+                <td><span class="table-badge table-badge--shipped">Shipped</span></td>
+                <td><span class="table-badge table-badge--success">Card</span></td>
+                <td class="table-actions">
+                  <button class="btn--icon" title="View"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+                </td>
+              </tr>
+              <tr class="hover:bg-neutral-50/50">
+                <td class="font-mono text-sm">#1049</td>
+                <td>J. Dubois</td>
+                <td>Fresh Market Co-op</td>
+                <td class="font-mono text-sm text-neutral-500">Oct 22</td>
+                <td class="font-semibold">$8.50</td>
+                <td><span class="table-badge table-badge--delivered">Delivered</span></td>
+                <td><span class="table-badge table-badge--success">Card</span></td>
+                <td class="table-actions">
+                  <button class="btn--icon" title="View"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+                </td>
+              </tr>
+              <tr class="hover:bg-neutral-50/50">
+                <td class="font-mono text-sm">#1048</td>
+                <td>L. Moreau</td>
+                <td>Miller&rsquo;s Bakery</td>
+                <td class="font-mono text-sm text-neutral-500">Oct 21</td>
+                <td class="font-semibold">$24.00</td>
+                <td><span class="table-badge table-badge--failed">Failed</span></td>
+                <td><span class="table-badge table-badge--error">Card</span></td>
+                <td class="table-actions">
+                  <button class="btn--icon" title="View"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="pagination mt-8 reveal">
+      <a href="#" class="pagination-ellipsis">&lt;</a>
+      <a href="#" class="active">1</a>
+      <a href="#">2</a>
+      <a href="#">3</a>
+      <a href="#">4</a>
+      <a href="#" class="pagination-ellipsis">...</a>
+      <a href="#">12</a>
+      <a href="#">&gt;</a>
+    </div>
+  </main>
+
+  <footer class="site-footer border-t border-neutral-200 bg-neutral-50">
+    <div class="container py-8 text-center">
+      <p class="text-xs text-neutral-400">&copy; 2026 Main Street Community Commerce Co-op.</p>
+    </div>
+  </footer>
+
+  <script src="../js/theme-toggle.js"></script>
+  <script src="../js/main.js"></script>
+  <script type="module" src="../js/app/boot.js"></script>
+</body>
+</html>

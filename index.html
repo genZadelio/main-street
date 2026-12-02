@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Street — Community-Owned Local Commerce Hub</title>
+  <meta name="description" content="A community-owned local commerce hub where neighborhood shops list inventory, accept orders, and offer same-day pickup — without the 25–35% platform tax.">
+  <link rel="preload" as="style" href="css/main.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/main.css"></noscript>
+  <link rel="preload" as="style" href="css/themes/dark.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/themes/dark.css"></noscript>
+  <link rel="preload" as="style" href="css/themes/high-contrast.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/themes/high-contrast.css"></noscript>
+  <link rel="preload" as="style" href="css/themes/brand-warm-bakery.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="css/themes/brand-village-pharmacy.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="css/themes/brand-rustic-hardware.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="css/themes/brand-fresh-market.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="css/themes/brand-civic-blue.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="font" href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" crossorigin>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236366f1' rx='8'/%3E%3Ctext x='16' y='22' font-family='serif' font-size='20' text-anchor='middle' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ======================== SITE HEADER ======================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner container">
+      <a href="#" class="logo" aria-label="Main Street home">
+        <span class="logo-mark">M</span>
+        <span>Main Street</span>
+      </a>
+
+      <nav class="header-nav" id="header-nav">
+        <a href="#" class="nav__link">Shops</a>
+        <a href="pages/orders.html" class="nav__link">Orders</a>
+        <a href="pages/account.html" class="nav__link">Account</a>
+        <a href="#" class="nav__link nav__dropdown-trigger">About <svg viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__dropdown-menu">
+          <a href="pages/help-center.html">Help Center</a>
+          <a href="pages/settings.html">Settings</a>
+          <a href="pages/admin.html">Admin</a>
+          <a href="pages/shop-dashboard.html">Shop Dashboard</a>
+          <a href="#">Platform Mission</a>
+          <a href="#">Community Board</a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" aria-label="Search" title="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.3-4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-button position-relative" aria-label="Cart (0 items)" title="Cart">
+          <svg viewBox="0 0 24 24"><circle cx="1" cy="21" r="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 3h6l4 10H5v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+        <button class="icon-button mobile-menu-toggle" aria-label="Open menu" id="mobile-menu-toggle" aria-expanded="false" aria-controls="main-drawer">
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================== HERO ======================== -->
+  <main id="main-content">
+    <section class="hero section-lg relative overflow-hidden">
+      <div class="container relative z-10">
+        <div class="grid grid-cols-1 grid-cols-lg-2 gap-12 items-center">
+          <div class="reveal reveal-delay-1">
+            <span class="eyebrow block">Community-Owned &bull; No Platform Tax &bull; Same-Day Pickup</span>
+            <h1 class="display-hero">Buy from the folks<br>who know your name.</h1>
+            <p class="lead reveal reveal-delay-2">
+              A local commerce hub where neighborhood bakeries, hardware stores,
+              and pharmacies list real inventory and accept direct orders —
+              no 25&ndash;35% commission, no generic dropshipping storefront.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 reveal reveal-delay-3">
+              <a href="pages/dashboard.html" class="btn btn--primary btn--lg btn--block sm:btn--block-auto">Explore Main Street</a>
+              <a href="#" class="btn btn--ghost btn--lg btn--block sm:btn--block-auto">How it works</a>
+            </div>
+            <div class="mt-8 flex items-center gap-4 text-sm reveal reveal-delay-4">
+              <span class="flex items-center gap-2 text-neutral-500">
+                <span class="w-2 h-2 rounded-full bg-success-500 animate-pulse"></span>
+                42 shops live this week
+              </span>
+              <span class="flex items-center gap-2 text-neutral-500">
+                <span class="w-2 h-2 rounded-full bg-primary-500 animate-pulse" style="animation-delay:100ms"></span>
+                $0 platform fees
+              </span>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-5 relative">
+            <!-- Hero "street" illustration built with CSS layers -->
+            <div class="hero-street aspect-4-3 mx-auto max-w-[560px] shadow-3xl rounded-3xl overflow-hidden border border-neutral-200">
+              <div class="hero-street__sky absolute inset-0 z-0 bg-[linear-gradient(to_bottom,#fefae8_0%,#f3f4f6_100%)]"></div>
+              <div class="hero-street__ground absolute bottom-0 left-0 right-0 h-1/3 bg-secondary-100 border-t border-neutral-300"></div>
+              <div class="hero-street__building relative z-10 w-full h-full">
+                <!-- Shop front -->
+                <div class="shop-front absolute bottom-0 left-1/4 w-1/3 h-2/3 bg-white border border-neutral-200 rounded-t-xl shadow-lg">
+                  <div class="shop-awning absolute top-0 left-0 right-0 h-12 bg-primary-600 rounded-t-xl"></div>
+                  <div class="shop-window absolute bottom-4 left-4 right-4 h-1/2 bg-neutral-100 border border-neutral-300 rounded-lg"></div>
+                  <div class="shop-door absolute bottom-4 right-4 w-12 h-1/3 bg-neutral-200 border border-neutral-300 rounded"></div>
+                  <div class="shop-sign absolute -top-6 left-1/2 -translate-x-1/2 bg-secondary-600 text-white text-xs font-bold px-2 py-0.5 rounded">
+                    Miller's Bakery
+                  </div>
+                </div>
+                <div class="shop-front absolute bottom-0 left-1/2 w-1/4 h-3/5 bg-white border border-neutral-200 rounded-t-xl shadow-md">
+                  <div class="shop-awning absolute top-0 left-0 right-0 h-10 bg-secondary-600 rounded-t-xl"></div>
+                  <div class="shop-window absolute bottom-4 left-4 right-4 h-3/5 bg-neutral-100 border border-neutral-300 rounded-lg"></div>
+                </div>
+                <div class="shop-front absolute bottom-0 left-3/4 w-1/4 h-1/2 bg-white border border-neutral-200 rounded-t-xl shadow-sm">
+                  <div class="shop-window absolute bottom-4 left-4 right-4 h-1/2 bg-neutral-100 border border-neutral-300 rounded-lg"></div>
+                </div>
+              </div>
+              <div class="hero-street__details absolute inset-0 z-20 pointer-events-none">
+                <div class="float-item absolute top-1/4 left-1/10 w-6 h-6 rounded-full bg-primary-500 animate-float" style="animation-delay:0ms"></div>
+                <div class="float-item absolute top-1/3 left-4/5 w-8 h-8 rounded-full bg-secondary-500 animate-float" style="animation-delay:400ms"></div>
+                <div class="float-item absolute top-2/3 left-1/5 w-5 h-5 rounded-full bg-neutral-400 animate-float" style="animation-delay:800ms"></div>
+              </div>
+            </div>
+            <p class="text-center text-xs text-neutral-400 mt-3">Illustrated main street &mdash; each shop keeps its own visual identity</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== SHOP GRID ======================== -->
+    <section class="section section-header-centered">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Trusted by your neighbors</span>
+          <h2>Shops on Main Street</h2>
+          <p>Independent businesses that own their storefront, their data, and their margins.</p>
+        </div>
+
+        <div class="grid-auto-products reveal-stagger reveal">
+          <!-- Product card 1 -->
+          <article class="card card--product card--interactive">
+            <div class="card__media card__media--square card__media--large">
+              <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80" alt="Fresh sourdough loaves" loading="lazy">
+              <div class="card__media-overlay"></div>
+              <div class="card__quick-add">
+                <button class="btn btn--ghost btn--sm">Quick add</button>
+              </div>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Country Sourdough Loaf</h3>
+              <p class="card__subtitle">Miller&rsquo;s Bakery &bull; Baked today</p>
+              <div class="card__price"><span class="currency">$</span>8.50<span class="card__price--old"> $10</span></div>
+              <div class="card__tags">
+                <span class="card__tag card__tag--primary">Local</span>
+                <span class="card__tag card__tag--success">In stock</span>
+              </div>
+            </div>
+            <div class="card__actions">
+              <button class="btn btn--primary">Add to order</button>
+            </div>
+          </article>
+
+          <!-- Product card 2 -->
+          <article class="card card--product card--interactive">
+            <div class="card__media card__media--square card__media--large">
+              <img src="https://images.unsplash.com/photo-1556228578-0d85b6f3fb36?w=600&q=80" alt="Apothecary jars" loading="lazy">
+              <div class="card__media-overlay"></div>
+              <div class="card__quick-add">
+                <button class="btn btn--ghost btn--sm">Quick add</button>
+              </div>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Calming Lavender Balm</h3>
+              <p class="card__subtitle">Village Pharmacy &bull; Handmade</p>
+              <div class="card__price"><span class="currency">$</span>14.00</div>
+              <div class="card__tags">
+                <span class="card__tag card__tag--primary">Organic</span>
+                <span class="card__tag card__tag--success">In stock</span>
+              </div>
+            </div>
+            <div class="card__actions">
+              <button class="btn btn--primary">Add to order</button>
+            </div>
+          </article>
+
+          <!-- Product card 3 -->
+          <article class="card card--product card--interactive">
+            <div class="card__media card__media--square card__media--large">
+              <img src="https://images.unsplash.com/photo-1581579242853-9f5a333f70e1?w=600&q=80" alt="Hardware tools" loading="lazy">
+              <div class="card__media-overlay"></div>
+              <div class="card__quick-add">
+                <button class="btn btn--ghost btn--sm">Quick add</button>
+              </div>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Cedar Garden Trowel</h3>
+              <p class="card__subtitle">Rustic Hardware &bull; Lifetime guarantee</p>
+              <div class="card__price"><span class="currency">$</span>22.00</div>
+              <div class="card__tags">
+                <span class="card__tag card__tag--primary">In stock</span>
+                <span class="card__tag card__tag--success">Same-day pickup</span>
+              </div>
+            </div>
+            <div class="card__actions">
+              <button class="btn btn--primary">Add to order</button>
+            </div>
+          </article>
+
+          <!-- Product card 4 -->
+          <article class="card card--product card--interactive">
+            <div class="card__media card__media--square card__media--large">
+              <img src="https://images.unsplash.com/photo-1517881317147-d39ae4a16c85?w=600&q=80" alt="Fresh produce" loading="lazy">
+              <div class="card__media-overlay"></div>
+              <div class="card__quick-add">
+                <button class="btn btn--ghost btn--sm">Quick add</button>
+              </div>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Heirloom Tomato Basket</h3>
+              <p class="card__subtitle">Fresh Market Co-op &bull; Organic</p>
+              <div class="card__price card__price--sale"><span class="currency">$</span>6.00<span class="card__price--old"> $8</span></div>
+              <div class="card__tags">
+                <span class="card__tag card__tag--primary">Organic</span>
+                <span class="card__tag card__tag--success">Harvest today</span>
+              </div>
+            </div>
+            <div class="card__actions">
+              <button class="btn btn--primary">Add to order</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== WHY MAIN STREET ======================== -->
+    <section class="section section-lg bg-neutral-50">
+      <div class="container">
+        <div class="grid grid-cols-1 grid-cols-lg-3 gap-8">
+          <div class="card card--feature reveal reveal-delay-1">
+            <div class="card__feature__icon">&#127969;</div>
+            <h3 class="card__title">Zero platform tax</h3>
+            <p class="card__desc">Shops keep 100% of every order. No 25&ndash;35% commission eating margins.</p>
+          </div>
+          <div class="card card--feature reveal reveal-delay-2">
+            <div class="card__feature__icon">&#128204;</div>
+            <h3 class="card__title">Same-day pickup</h3>
+            <p class="card__desc">Order online, collect from the shop down the street before dinner.</p>
+          </div>
+          <div class="card card--feature reveal reveal-delay-3">
+            <div class="card__feature__icon">&#127760;</div>
+            <h3 class="card__title">Community-owned</h3>
+            <p class="card__desc">The hub is owned by the merchants, not a distant venture fund.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CTA BANNER ======================== -->
+    <section class="section section-lg">
+      <div class="container">
+        <div class="banner banner--promo reveal">
+          <div class="banner__content">
+            <p class="banner__title">Ready to open your stall?</p>
+            <p class="banner__message">Join Main Street in under ten minutes. No code, no design system, no commissions.</p>
+          </div>
+          <a href="pages/dashboard.html" class="btn btn--primary btn--lg">Get started free</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="site-footer section-xl border-t border-neutral-200 bg-neutral-50">
+    <div class="container">
+      <div class="grid grid-cols-1 grid-cols-md-2 grid-cols-lg-4 gap-8">
+        <div>
+          <a href="#" class="logo block mb-4">
+            <span class="logo-mark">M</span>
+            <span>Main Street</span>
+          </a>
+          <p class="text-neutral-500 text-sm">Community-owned local commerce. No platform tax. No generic storefronts.</p>
+        </div>
+        <div>
+          <h6 class="font-semibold text-neutral-800 mb-3 text-sm uppercase tracking-wider">Explore</h6>
+          <ul class="list-none space-y-2">
+            <li><a href="#" class="text-neutral-500 text-sm hover:text-primary-600 transition">Shops</a></li>
+            <li><a href="#" class="text-neutral-500 text-sm hover:text-primary-600 transition">Producers</a></li>
+            <li><a href="pages/help-center.html" class="text-neutral-500 text-sm hover:text-primary-600 transition">Help Center</a></li>
+            <li><a href="pages/settings.html" class="text-neutral-500 text-sm hover:text-primary-600 transition">Settings</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6 class="font-semibold text-neutral-800 mb-3 text-sm uppercase tracking-wider">Platform</h6>
+          <ul class="list-none space-y-2">
+            <li><a href="#" class="text-neutral-500 text-sm hover:text-primary-600 transition">Mission</a></li>
+            <li><a href="#" class="text-neutral-500 text-sm hover:text-primary-600 transition">Pricing (0%)</a></li>
+            <li><a href="#" class="text-neutral-500 text-sm hover:text-primary-600 transition">Community Board</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6 class="font-semibold text-neutral-800 mb-3 text-sm uppercase tracking-wider">Follow</h6>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center border border-neutral-300 text-neutral-500 hover:text-primary-600 hover:border-primary-300 transition">
+              <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.209-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center border border-neutral-300 text-neutral-500 hover:text-primary-600 hover:border-primary-300 transition">
+              <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M8.29 20.251c7.297 0 11.584-6.743 11.584-15.066 0-8.37-4.29-13.012-11.584-13.012C2.462 2.173 0 6.623 0 14.984c0 3.94 1.472 7.376 3.574 9.765-.278-.08-.55-.15-.823-.21 2.801.515 5.325 1.472 7.543 2.948-.367-1.454-.451-3.118-.451-4.807 0-1.44.105-2.842.298-4.22-1.397.25-2.867.703-4.397 1.162.416-2.061 1.704-3.463 3.591-3.965-.427 1.02-.676 2.144-.676 3.346 0 5.227 3.26 9.485 7.29 9.485 5.247 0 8.243-4.11 8.243-9.138 0-.209-.007-.417-.014-.627.991-.619 1.798-1.425 2.348-2.357z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pt-8 border-t border-neutral-200 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-xs text-neutral-400">&copy; 2026 Main Street Community Commerce Co-op. All rights reserved.</p>
+        <div class="flex gap-4 text-xs text-neutral-400">
+          <a href="#" class="hover:text-neutral-600">Privacy</a>
+          <a href="#" class="hover:text-neutral-600">Terms</a>
+          <a href="#" class="hover:text-neutral-600">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== OFF-CANVAS DRAWER ======================== -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <div class="drawer" id="main-drawer">
+    <div class="drawer-header">
+      <span class="font-semibold">Main Street</span>
+      <button class="drawer-close" aria-label="Close menu" id="drawer-close">&#215;</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#" class="nav-list__link nav-list__link--active"><svg viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Home</a>
+      <a href="#" class="nav-list__link"><svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Shops</a>
+      <a href="#" class="nav-list__link"><svg viewBox="0 0 24 24"><path d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Cart</a>
+      <a href="pages/help-center.html" class="nav-list__link"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 13h-1a4 4 0 00-4-4v-3m0 0v3m0 3v3m0-3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Help</a>
+    </nav>
+    <div class="drawer-actions">
+      <button class="btn btn--ghost btn--block">Account</button>
+      <button class="btn btn--secondary btn--block">Settings</button>
+    </div>
+  </div>
+
+  <script src="js/theme-toggle.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/app/boot.js"></script>
+</body>
+</html>

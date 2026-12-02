@@ -1,0 +1,352 @@
+/* ==========================================================================
+   MAIN STREET — COMPONENT: CARDS
+   ==========================================================================
+   Product cards, shop cards, stat cards, feature cards. Rich photography
+   treatment, hover lift, shadow elevation. BEM: .card, .card__body,
+   .card__media, .card__footer, .card__badge, .card__actions.
+   ========================================================================== */
+
+/* 01. Base card */
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: border-color var(--duration-base) var(--ease-standard),
+              box-shadow var(--duration-base) var(--ease-standard),
+              transform var(--duration-base) var(--ease-standard);
+}
+.card:hover {
+  border-color: var(--color-primary-300);
+  box-shadow: var(--shadow-lg);
+  transform: translatey(-4px);
+}
+.card:focus-within {
+  outline: none;
+  border-color: var(--color-primary-500);
+  box-shadow: var(--shadow-focus);
+}
+.card--elevated {
+  box-shadow: var(--shadow-xl);
+}
+.card--interactive {
+  cursor: pointer;
+}
+.card--interactive:hover {
+  transform: translatey(-6px);
+  box-shadow: var(--shadow-2xl);
+}
+
+/* 02. Card media (image wrapper with photography treatment) */
+.card__media {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: var(--color-neutral-100);
+}
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--duration-slow) var(--ease-standard);
+  display: block;
+}
+.card:hover .card__media img {
+  transform: scale(1.05);
+}
+.card__media--square { aspect-ratio: 1 / 1; }
+.card__media--portrait { aspect-ratio: 4 / 5; }
+.card__media--landscape { aspect-ratio: 16 / 9; }
+.card__media--large { height: 320px; }
+
+/* Media overlay (badge + gradient) */
+.card__media-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0) 55%
+  );
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+.card:hover .card__media-overlay {
+  opacity: 1;
+}
+
+/* 03. Card body */
+.card__body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+/* 04. Card header / title */
+.card__title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-900);
+  line-height: var(--line-height-snug);
+  margin: 0;
+  display: block;
+  display: -webkit-box;
+  overflow: hidden;
+}
+[data-theme="dark"] .card__title { color: var(--color-neutral-100); }
+
+.card__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-500);
+  margin: 0;
+  line-height: var(--line-height-snug);
+}
+
+/* 05. Price */
+.card__price {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-900);
+}
+.card__price .currency {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-neutral-500);
+  vertical-align: super;
+}
+.card__price--sale {
+  color: var(--color-error-600);
+}
+.card__price--old {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-neutral-400);
+  text-decoration: line-through;
+  margin-left: var(--space-2);
+}
+
+/* 06. Card tags / badges */
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+.card__tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  padding: var(--space-05) var(--space-2);
+  border-radius: var(--radius-full);
+  color: var(--color-neutral-600);
+  background: var(--color-neutral-100);
+  border: 1px solid var(--color-neutral-200);
+}
+.card__tag--primary {
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+  border-color: var(--color-primary-200);
+}
+.card__tag--success {
+  background: var(--color-success-50);
+  color: var(--color-success-700);
+  border-color: var(--color-success-200);
+}
+
+/* 07. Card actions */
+.card__actions {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-neutral-50);
+}
+.card__actions .btn {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  min-height: 36px;
+  padding: var(--space-2) var(--space-4);
+}
+
+/* 08. Product card variant */
+.card--product {
+  position: relative;
+}
+.card--product .card__media {
+  height: 260px;
+}
+.card--product .card__media--large {
+  height: 360px;
+}
+.card__quick-add {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-overlay);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+  z-index: var(--z-above);
+}
+.card--product:hover .card__quick-add {
+  opacity: 1;
+}
+
+/* 09. Shop card variant */
+.card--shop {
+  border-radius: var(--radius-2xl);
+}
+.card--shop__logo {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-xl);
+  object-fit: cover;
+  margin-bottom: var(--space-3);
+  box-shadow: var(--shadow-md);
+}
+.card--shop__title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+.card--shop__meta {
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-500);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* 10. Stat card */
+.card--stat {
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+  background: var(--color-surface-body);
+}
+.card--stat__value {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-900);
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--space-2);
+}
+[data-theme="dark"] .card--stat__value { color: var(--color-neutral-50); }
+.card--stat__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-neutral-500);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+.card--stat__delta {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  margin-top: var(--space-1);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.card--stat__delta--up { color: var(--color-success-600); }
+.card--stat__delta--down { color: var(--color-error-600); }
+.card--stat__delta::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+/* 11. Feature card */
+.card--feature {
+  text-align: center;
+  padding: var(--space-8) var(--space-6);
+}
+.card--feature__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-xl);
+  background: var(--color-primary-50);
+  color: var(--color-primary-600);
+  display: grid;
+  place-items: center;
+  font-size: var(--font-size-2xl);
+  margin: 0 auto var(--space-5);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--duration-base) var(--ease-standard);
+}
+.card--feature:hover .card--feature__icon {
+  background: var(--color-primary-600);
+  color: #ffffff;
+  transform: scale(1.1);
+  box-shadow: var(--shadow-glow);
+}
+.card--feature__title {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--space-3);
+}
+.card--feature__desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-600);
+  line-height: var(--line-height-relaxed);
+}
+
+/* 12. Borderless / flat card */
+.card--flat {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.card--flat:hover {
+  box-shadow: none;
+  transform: none;
+  border-color: var(--color-border);
+}
+
+/* 13. Border variants */
+.card--border-primary {
+  border-color: var(--color-primary-300);
+}
+.card--border-success {
+  border-color: var(--color-success-200);
+}
+.card--border-warning {
+  border-color: var(--color-warning-200);
+}
+.card--border-error {
+  border-color: var(--color-error-200);
+}
+
+/* 14. Card skeleton */
+.card--skeleton {
+  background: var(--color-neutral-100);
+  border: 0;
+  box-shadow: none;
+  animation: skeleton-pulse var(--duration-slower) var(--ease-in-out) infinite;
+}
+.card--skeleton .card__media {
+  background: var(--color-neutral-200);
+}
+.card--skeleton .card__title,
+.card--skeleton .card__subtitle,
+.card--skeleton .card__price,
+.card--skeleton .card__tag {
+  background: var(--color-neutral-200);
+  border-radius: var(--radius-sm);
+  height: 0.9em;
+}
+.card--skeleton .card__title { height: 1.2em; width: 70%; }
+.card--skeleton .card__subtitle { height: 0.9em; width: 100%; }
+.card--skeleton .card__price { height: 1em; width: 40%; }

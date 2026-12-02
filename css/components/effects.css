@@ -1,0 +1,203 @@
+/* ==========================================================================
+   MAIN STREET — COMPONENT: EFFECTS
+   ==========================================================================
+   Visual effects: glassmorphism, gradient overlays, shadow presets, blend
+   modes, and texture layers that give the platform depth and warmth.
+   BEM: none (utility/effect classes).
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   01. GLASSMORPHISM
+   ------------------------------------------------------------------------ */
+.glass {
+  background: var(--color-surface-overlay);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: var(--shadow-lg);
+}
+[data-theme="dark"] .glass {
+  background: rgba(17, 24, 39, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.glass--strong {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-xl);
+}
+[data-theme="dark"] .glass--strong {
+  background: rgba(17, 24, 39, 0.85);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ------------------------------------------------------------------------
+   02. GRADIENT OVERLAYS (on media)
+   ------------------------------------------------------------------------ */
+.grad-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.grad-overlay--fade-bottom {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+}
+.grad-overlay--fade-top {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent);
+}
+.grad-overlay--radial {
+  background: radial-gradient(600px circle at center, rgba(0, 0, 0, 0.3), transparent);
+}
+.grad-overlay--brand {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--color-primary-rgb, 99, 102, 241), 0.15) 0%,
+    rgba(var(--color-secondary-rgb, 234, 88, 12), 0.15) 100%
+  );
+}
+
+/* ------------------------------------------------------------------------
+   03. SHADOW PRESETS (elevations beyond the token scale)
+   ------------------------------------------------------------------------ */
+.shadow--soft   { box-shadow: var(--shadow-xs); }
+.shadow--card   { box-shadow: var(--shadow-md); }
+.shadow--panel  { box-shadow: var(--shadow-lg); }
+.shadow--modal  { box-shadow: var(--shadow-xl); }
+.shadow--sheet  { box-shadow: var(--shadow-2xl); }
+.shadow--hero   { box-shadow: var(--shadow-3xl); }
+.shadow--inner-soft { box-shadow: var(--shadow-inner); }
+.shadow--none   { box-shadow: none !important; }
+
+/* ------------------------------------------------------------------------
+   04. BLEND MODE UTILITIES
+   ------------------------------------------------------------------------ */
+.blend--multiply   { mix-blend-mode: multiply; }
+.blend--screen     { mix-blend-mode: screen; }
+.blend--overlay    { mix-blend-mode: overlay; }
+.blend--soft-light { mix-blend-mode: soft-light; }
+.blend--color-dodge{ mix-blend-mode: color-dodge; }
+.blend--difference { mix-blend-mode: difference; }
+
+/* ------------------------------------------------------------------------
+   05. TEXTURE LAYERS
+   ------------------------------------------------------------------------ */
+.texture--paper {
+  position: relative;
+  overflow: hidden;
+}
+.texture--paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+[data-theme="dark"] .texture--paper::after {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  opacity: 0.15;
+}
+.texture--noise {
+  position: relative;
+  overflow: hidden;
+}
+.texture--noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+[data-theme="dark"] .texture--noise::after { opacity: 0.06; }
+
+/* ------------------------------------------------------------------------
+   06. GRADIENT TEXT & BUTTON GRADIENTS
+   ------------------------------------------------------------------------ */
+.grad-text--primary {
+  background: linear-gradient(135deg, var(--color-primary-600), var(--color-secondary-600));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.grad-text--warm {
+  background: linear-gradient(135deg, var(--color-secondary-500), var(--color-primary-600));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.btn--grad {
+  background: linear-gradient(135deg, var(--color-primary-600), var(--color-primary-800));
+  border-color: var(--color-primary-700);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+.btn--grad:hover {
+  background: linear-gradient(135deg, var(--color-primary-700), var(--color-primary-900));
+  box-shadow: var(--shadow-md);
+  transform: translatey(-1px);
+}
+.btn--grad:focus-visible {
+  box-shadow: 0 0 0 3px var(--color-focus-ring), var(--shadow-md);
+}
+.btn--grad--warm {
+  background: linear-gradient(135deg, var(--color-secondary-500), var(--color-secondary-800));
+  border-color: var(--color-secondary-700);
+}
+.btn--grad--warm:hover {
+  background: linear-gradient(135deg, var(--color-secondary-600), var(--color-secondary-900));
+}
+
+/* ------------------------------------------------------------------------
+   07. GLOW & RADIANCE
+   ------------------------------------------------------------------------ */
+.glow--primary {
+  box-shadow: 0 0 20px var(--color-primary-500);
+}
+.glow--secondary {
+  box-shadow: 0 0 20px var(--color-secondary-500);
+}
+.glow--success {
+  box-shadow: 0 0 20px var(--color-success-500);
+}
+.radiance {
+  position: relative;
+  overflow: hidden;
+}
+.radiance::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.35) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+  pointer-events: none;
+}
+.radiance:hover::after { opacity: 1; }
+
+/* ------------------------------------------------------------------------
+   08. CLIPPED SHAPES
+   ------------------------------------------------------------------------ */
+.clip--blob {
+  clip-path: path("M0,60 C0,60 0,100 50,100 C100,100 100,60 100,60 C100,20 50,20 0,60 Z");
+  border-radius: var(--radius-xl);
+}
+.clip--diagonal {
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 0% 100%);
+}
+.clip--triangle {
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+/* ------------------------------------------------------------------------
+   09. BRACE MARKER
+   ------------------------------------------------------------------------ */

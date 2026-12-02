@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Dashboard &bull; Main Street</title>
+  <link rel="preload" as="style" href="../css/main.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/main.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/dark.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/high-contrast.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-warm-bakery.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-village-pharmacy.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-rustic-hardware.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-fresh-market.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-civic-blue.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="font" href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" crossorigin>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="../index.html" class="logo" aria-label="Main Street home">
+        <span class="logo-mark">M</span><span>Main Street</span>
+      </a>
+      <div class="header-actions">
+        <a href="../index.html" class="btn btn--ghost btn--sm" id="btn-view-shop">View Shop</a>
+        <button class="theme-toggle btn btn--icon btn--sm" id="theme-toggle" aria-label="Switch theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-button" id="profile-btn" aria-label="Account">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&q=80" alt="Profile" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--color-border);">
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <div class="drawer" id="main-drawer">
+    <div class="drawer-header"><span class="font-semibold">Shop Dashboard</span><button class="drawer-close" id="drawer-close">&#215;</button></div>
+    <nav class="drawer-nav">
+      <a href="#" class="nav-list__link nav-list__link--active" id="nav-shop-overview">Overview</a>
+      <a href="#" class="nav-list__link" id="nav-shop-inventory">Inventory</a>
+      <a href="#" class="nav-list__link" id="nav-shop-orders">Orders</a>
+      <a href="#" class="nav-list__link" id="nav-shop-settings">Shop Settings</a>
+      <hr class="sep">
+      <button class="btn btn--ghost btn--block" id="nav-shop-signout">Sign out</button>
+    </nav>
+  </div>
+
+  <main id="main-content" class="site-main container py-10">
+    <nav class="breadcrumbs reveal mb-6">
+      <a href="../index.html">Main Street</a>
+      <span class="breadcrumbs-separator">/</span>
+      <span class="breadcrumbs-current">Shop Dashboard</span>
+    </nav>
+
+    <div id="shop-not-owner" class="card reveal text-center py-20" style="display:none;">
+      <div class="card__body p-12">
+        <div class="empty-state">
+          <div class="empty-state__icon">&#127969;</div>
+          <div class="empty-state__title">You don't own a shop yet</div>
+          <div class="empty-state__subtitle">Register your shop from Account Settings to start selling on Main Street with zero platform tax.</div>
+          <div class="empty-state__actions mt-6">
+            <a href="account.html" class="btn btn--primary">Go to Account Settings</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="shop-dashboard-content" class="reveal" style="display:none;">
+      <!-- Shop header -->
+      <div class="page-header--with-actions reveal reveal-delay-1">
+        <div>
+          <h2 class="page-header__title" id="shop-page-title">Shop Dashboard</h2>
+          <p class="page-header__desc" id="shop-page-desc">Manage your inventory and orders.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn--primary" id="btn-add-product">Add Product</button>
+          <button class="btn btn--ghost" id="btn-shop-refresh">Refresh</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-1 grid-cols-md-2 grid-cols-lg-4 gap-4 reveal reveal-delay-2" id="shop-stats">
+        <!-- injected -->
+      </div>
+
+      <div class="grid grid-cols-1 grid-cols-lg-3 gap-8">
+        <!-- Orders -->
+        <section class="lg:col-span-2 card reveal reveal-delay-3">
+          <div class="card__body p-6">
+            <div class="flex justify-between items-baseline mb-4">
+              <h3 class="heading-3 mb-0">Recent Orders</h3>
+              <a href="#" class="text-sm font-semibold text-primary-600 hover:underline" id="shop-view-all-orders">View all</a>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th class="sortable">Order #</th>
+                    <th class="sortable text-neutral-500">Customer</th>
+                    <th class="sortable text-neutral-500">Total</th>
+                    <th class="sortable text-neutral-500">Status</th>
+                    <th class="text-neutral-500">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="shop-orders-body">
+                  <!-- injected -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Inventory -->
+        <section class="lg:col-span-1 card reveal reveal-delay-4">
+          <div class="card__body p-6">
+            <h3 class="heading-3 mb-4">Inventory Alerts</h3>
+            <div id="shop-inventory-alerts" class="space-y-3">
+              <!-- injected -->
+            </div>
+            <div class="mt-6 pt-4 border-t border-neutral-200">
+              <a href="#" class="btn btn--primary btn--block btn--sm" id="shop-manage-inventory">Manage Inventory</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Add product modal -->
+      <div class="modal__overlay" id="add-product-modal">
+        <div class="modal__container modal--xl">
+          <div class="modal__header">
+            <div class="modal__title">Add Product</div>
+            <button class="modal__close" id="add-product-close">&#215;</button>
+          </div>
+          <div class="modal__body p-6">
+            <form id="add-product-form" class="space-y-5">
+              <div class="form-field">
+                <label class="form-label">Product name <span class="text-error-500" aria-hidden="true">*</span></label>
+                <input type="text" class="form-control" id="new-product-name" placeholder="e.g. Country Sourdough" required>
+              </div>
+              <div class="grid grid-cols-1 grid-cols-md-2 gap-4">
+                <div class="form-field">
+                  <label class="form-label">Category</label>
+                  <select class="form-control" id="new-product-category">
+                    <option>Bakery</option>
+                    <option>Pharmacy</option>
+                    <option>Hardware</option>
+                    <option>Grocery &amp; Produce</option>
+                    <option>Florist</option>
+                    <option>Bookshop</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Price ($)</label>
+                  <input type="number" class="form-control" id="new-product-price" step="0.01" min="0" required>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Stock quantity</label>
+                <input type="number" class="form-control" id="new-product-stock" min="0" value="0" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Description</label>
+                <textarea class="form-textarea form-control" id="new-product-desc" rows="3" placeholder="What makes this special?"></textarea>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Image URL</label>
+                <input type="url" class="form-control" id="new-product-image" placeholder="https://images.unsplash.com/...">
+              </div>
+            </form>
+          </div>
+          <div class="modal__footer">
+            <button class="btn btn--ghost" id="add-product-cancel">Cancel</button>
+            <button class="btn btn--primary" type="submit" form="add-product-form">Add Product</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer border-t border-neutral-200 bg-neutral-50">
+    <div class="container py-8 text-center">
+      <p class="text-xs text-neutral-400">&copy; 2026 Main Street Community Commerce Co-op.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/app/boot.js"></script>
+  <script type="module" src="../js/app/shop-dashboard-controller.js"></script>
+</body>
+</html>

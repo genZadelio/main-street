@@ -1,0 +1,81 @@
+/* ==========================================================================
+   MAIN STREET — THEME: BRAND "RUSTIC HARDWARE"
+   ==========================================================================
+   Swappable brand theme #3. Charcoal, copper, barn red. Rugged, tactile,
+   industrial. Applied via <html data-theme="brand-rustic-hardware">.
+   ========================================================================== */
+
+[data-theme="brand-rustic-hardware"] {
+  /* ---- PRIMARY: charcoal / iron ---- */
+  --color-primary-50:   #fafafa;
+  --color-primary-100:  #f5f5f4;
+  --color-primary-200:  #e7e5e4;
+  --color-primary-300:  #d6d3d1;
+  --color-primary-400:  #a8a29e;
+  --color-primary-500:  #78716c;
+  --color-primary-600:  #57534e;
+  --color-primary-700:  #44403c;
+  --color-primary-800:  #292524;
+  --color-primary-900:  #1c1917;
+
+  /* ---- SECONDARY: copper / burnt orange ---- */
+  --color-secondary-50:   #fff7ed;
+  --color-secondary-100:  #ffedd5;
+  --color-secondary-200:  #fdba74;
+  --color-secondary-300:  #fb923c;
+  --color-secondary-400:  #f97316;
+  --color-secondary-500:  #ea580c;
+  --color-secondary-600:  #c2410c;
+  --color-secondary-700:  #9a3412;
+  --color-secondary-800:  #7c2d12;
+  --color-secondary-900:  #431407;
+
+  /* Aliases */
+  --color-primary:      var(--color-primary-600);
+  --color-primary-hover: var(--color-primary-700);
+  --color-primary-active: var(--color-primary-800);
+  --color-secondary:     var(--color-secondary-600);
+  --color-secondary-hover: var(--color-secondary-700);
+  --color-secondary-active: var(--color-secondary-800);
+
+  /* Surface tints */
+  --color-surface-body:      #fafaf9;
+  --color-surface-card:      #ffffff;
+  --color-surface-elevated:  #f5f5f4;
+  --color-surface-input:     #ffffff;
+  --color-surface-highlight: #fdba74;
+
+  /* Focus */
+  --color-focus-ring:     var(--color-secondary-500);
+  --color-focus-outline:  var(--color-secondary-600);
+
+  --color-bg-hover:       var(--color-neutral-100);
+  --color-bg-selected:    var(--color-secondary-100);
+}
+
+/* Hardware-specific flourishes */
+[data-theme="brand-rustic-hardware"] .card__feature__icon {
+  background: var(--color-secondary-100);
+  color: var(--color-secondary-700);
+  border: 1px solid var(--color-secondary-300);
+}
+[data-theme="brand-rustic-hardware"] .card--feature:hover .card--feature__icon {
+  background: var(--color-secondary-600);
+  color: #ffffff;
+}
+[data-theme="brand-rustic-hardware"] .section-header .eyebrow {
+  color: var(--color-secondary-600);
+}
+[data-theme="brand-rustic-hardware"] .btn--primary {
+  background: var(--color-secondary-600);
+  border-color: var(--color-secondary-700);
+}
+[data-theme="brand-rustic-hardware"] .btn--primary:hover {
+  background: var(--color-secondary-700);
+}
+[data-theme="brand-rustic-hardware"] .logo-mark {
+  background: var(--color-secondary-600);
+}
+[data-theme="brand-rustic-hardware"] .card {
+  border-radius: var(--radius-lg); /* slightly less rounded, more industrial */
+}

@@ -1,0 +1,156 @@
+/* ==========================================================================
+   MAIN STREET — THEME: HIGH CONTRAST
+   ==========================================================================
+   Applied via <html data-theme="high-contrast">. Maximum contrast ratios,
+   solid borders, no transparency, thick focus indicators. WCAG AAA-leaning.
+   ========================================================================== */
+
+[data-theme="high-contrast"] {
+  /* ---- NEUTRAL (strict black/white) ---- */
+  --color-neutral-50:   #000000;
+  --color-neutral-100:  #111111;
+  --color-neutral-200:  #222222;
+  --color-neutral-300:  #444444;
+  --color-neutral-400:  #666666;
+  --color-neutral-500:  #888888;
+  --color-neutral-600:  #aaaaaa;
+  --color-neutral-700:  #cccccc;
+  --color-neutral-800:  #eeeeee;
+  --color-neutral-900:  #ffffff;
+  --color-neutral-950:  #ffffff;
+
+  /* ---- PRIMARY (high contrast yellow/black) ---- */
+  --color-primary-50:   #000000;
+  --color-primary-100:  #1a1a1a;
+  --color-primary-200:  #333333;
+  --color-primary-300:  #4d4d4d;
+  --color-primary-400:  #666666;
+  --color-primary-500:  #ffd700;
+  --color-primary-600:  #ffd700;
+  --color-primary-700:  #ffd700;
+  --color-primary-800:  #ffd700;
+  --color-primary-900:  #ffd700;
+
+  /* ---- SECONDARY (cyan) ---- */
+  --color-secondary-500:  #00ffff;
+  --color-secondary-600:  #00ffff;
+  --color-secondary-700:  #00ffff;
+
+  /* ---- SEMANTIC ---- */
+  --color-success-500:  #00ff00;
+  --color-success-600:  #00ff00;
+  --color-success-700:  #00ff00;
+  --color-warning-500:  #ffff00;
+  --color-warning-600:  #ffff00;
+  --color-error-500:    #ff0000;
+  --color-error-600:    #ff0000;
+  --color-error-700:    #ff0000;
+  --color-info-500:     #00ffff;
+  --color-info-600:     #00ffff;
+
+  /* ---- SURFACE ---- */
+  --color-surface-body:      #000000;
+  --color-surface-card:      #000000;
+  --color-surface-elevated:  #000000;
+  --color-surface-input:     #000000;
+  --color-surface-overlay:   rgba(0, 0, 0, 1);
+  --color-surface-backdrop:  rgba(0, 0, 0, 1);
+  --color-surface-highlight: #ffff00;
+
+  /* ---- ALIASES ---- */
+  --color-text-primary:   #ffffff;
+  --color-text-secondary: #ffffff;
+  --color-text-tertiary:  #ffffff;
+  --color-text-inverse:   #000000;
+  --color-text-disabled:  #888888;
+
+  --color-border:         #ffffff;
+  --color-border-hover:   #ffffff;
+  --color-border-focus:   #ffff00;
+  --color-border-error:   #ff0000;
+  --color-border-success: #00ff00;
+
+  --color-bg-body:        #000000;
+  --color-bg-card:        #000000;
+  --color-bg-elevated:    #000000;
+  --color-bg-input:       #000000;
+  --color-bg-hover:       #333333;
+  --color-bg-active:      #555555;
+  --color-bg-selected:    #ffff00;
+
+  --color-focus-ring:     #ffff00;
+  --color-focus-outline:  #ffff00;
+  --focus-outline-width:  4px;
+  --focus-outline-offset: 4px;
+
+  --disabled-opacity: 1;
+
+  /* ---- SOLID SHADOWS (replaced with borders for HC) ---- */
+  --shadow-sm:  none;
+  --shadow-md:  none;
+  --shadow-lg:  none;
+  --shadow-xl:  none;
+  --shadow-2xl: none;
+  --shadow-3xl: none;
+  --shadow-glow: none;
+
+  /* Forced colors mode support */
+  @media (forced-colors: active) {
+    :root {
+      border-color: CanvasText;
+      --color-border: CanvasText;
+      --color-border-focus: Highlight;
+      --color-focus-ring: Highlight;
+      --color-focus-outline: Highlight;
+    }
+    a, button, input {
+      forced-color-adjust: none;
+    }
+  }
+}
+
+/* High contrast layout adjustments */
+[data-theme="high-contrast"] .card,
+[data-theme="high-contrast"] .modal__container,
+[data-theme="high-contrast"] .drawer-panel {
+  border: 2px solid var(--color-border);
+}
+[data-theme="high-contrast"] .btn {
+  border: 2px solid var(--color-border);
+}
+[data-theme="high-contrast"] .btn--primary {
+  background: #000000;
+  color: #ffff00;
+  border-color: #ffff00;
+}
+[data-theme="high-contrast"] .btn--primary:hover {
+  background: #ffff00;
+  color: #000000;
+}
+[data-theme="high-contrast"] .table th,
+[data-theme="high-contrast"] .table td {
+  border: 1px solid var(--color-border);
+}
+[data-theme="high-contrast"] .alert,
+[data-theme="high-contrast"] .banner {
+  border: 2px solid var(--color-border);
+}
+[data-theme="high-contrast"] .form-control {
+  border: 2px solid var(--color-border);
+}
+[data-theme="high-contrast"] .form-control:focus-visible {
+  border-color: var(--color-focus-outline);
+  box-shadow: 0 0 0 4px var(--color-focus-ring);
+}
+[data-theme="high-contrast"] .btn--ghost {
+  border: 2px solid var(--color-border);
+}
+
+/* Remove transparency-based cues in HC */
+[data-theme="high-contrast"] .card__media-overlay,
+[data-theme="high-contrast"] .modal__overlay,
+[data-theme="high-contrast"] .drawer-overlay {
+  background: #000000;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}

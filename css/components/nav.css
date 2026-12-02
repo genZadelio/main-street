@@ -1,0 +1,276 @@
+/* ==========================================================================
+   MAIN STREET — COMPONENT: NAVIGATION
+   ==========================================================================
+   Top navbar, bottom nav, sidebar, vertical stepper. (Breadcrumbs live in
+   layout.css.) BEM: .nav, .nav__link, .stepper, .step.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   01. BOTTOM NAV (mobile)
+   ------------------------------------------------------------------------ */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  background: var(--color-surface-body);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: var(--z-fixed);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-05);
+  width: 44px;
+  height: 44px;
+  color: var(--color-neutral-400);
+  text-decoration: none;
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-md);
+  transition: all var(--duration-base) var(--ease-standard);
+  cursor: pointer;
+}
+.bottom-nav__item svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+.bottom-nav__item--active {
+  color: var(--color-primary-600);
+  background: var(--color-primary-50);
+}
+.bottom-nav__item:hover:not(.bottom-nav__item--active) {
+  color: var(--color-neutral-600);
+  background: var(--color-neutral-100);
+}
+.bottom-nav__item:focus-visible {
+  outline: var(--focus-outline-width) solid var(--color-focus-outline);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .bottom-nav { display: none; }
+}
+
+/* ------------------------------------------------------------------------
+   02. SIDEBAR NAV ITEM (refines layout.css sidebar)
+   ------------------------------------------------------------------------ */
+.sidebar__scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.sidebar__divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: var(--space-6) 0;
+}
+.sidebar__footer {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--font-size-xs);
+  color: var(--color-neutral-500);
+}
+
+/* ------------------------------------------------------------------------
+   03. VERTICAL STEPPER (multi-step forms / checkout progress)
+   ------------------------------------------------------------------------ */
+.stepper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-bottom: var(--space-10);
+}
+.stepper--horizontal {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.stepper--horizontal .step__connector {
+  flex: 1;
+  height: 2px;
+  background: var(--color-neutral-200);
+  margin: 0 var(--space-3);
+  position: relative;
+  z-index: var(--z-base);
+}
+.stepper--horizontal .step__connector--done {
+  background: var(--color-primary-600);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  position: relative;
+  z-index: var(--z-above);
+}
+.step__marker {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-neutral-300);
+  background: var(--color-surface-body);
+  color: var(--color-neutral-500);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  transition: all var(--duration-base) var(--ease-standard);
+  box-shadow: var(--shadow-sm);
+}
+.step--done .step__marker {
+  border-color: var(--color-primary-600);
+  background: var(--color-primary-600);
+  color: #ffffff;
+  box-shadow: var(--shadow-glow);
+}
+.step--active .step__marker {
+  border-color: var(--color-primary-600);
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+  box-shadow: var(--shadow-focus);
+}
+.step--error .step__marker {
+  border-color: var(--color-error-500);
+  background: var(--color-error-50);
+  color: var(--color-error-600);
+}
+.step__title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-800);
+  text-align: center;
+}
+.step--done .step__title,
+.step--active .step__title {
+  color: var(--color-primary-600);
+}
+.step__desc {
+  font-size: var(--font-size-xs);
+  color: var(--color-neutral-500);
+  text-align: center;
+  line-height: var(--line-height-snug);
+}
+[data-theme="dark"] .step__title { color: var(--color-neutral-200); }
+[data-theme="dark"] .step__desc { color: var(--color-neutral-500); }
+[data-theme="dark"] .step__marker { background: var(--color-neutral-800); }
+
+/* ------------------------------------------------------------------------
+   04. TOP NAV DROPDOWN TRIGGER (refines layout.css header)
+   ------------------------------------------------------------------------ */
+.nav__dropdown {
+  position: relative;
+  display: inline-block;
+}
+.nav__dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-neutral-600);
+  text-decoration: none;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+.nav__dropdown-trigger:hover {
+  color: var(--color-primary-600);
+  background: var(--color-bg-hover);
+}
+.nav__dropdown-trigger svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+.nav__dropdown-menu {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 50%;
+  transform: translatex(-50%);
+  min-width: 200px;
+  background: var(--color-surface-body);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2xl);
+  padding: var(--space-3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translatex(-50%) translatey(8px);
+  transition: opacity var(--duration-base) var(--ease-standard),
+              transform var(--duration-base) var(--ease-standard),
+              visibility var(--duration-base) var(--ease-standard);
+  z-index: var(--z-popover);
+}
+.nav__dropdown.open .nav__dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translatex(-50%) translatey(0);
+}
+.nav__dropdown-menu a {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-neutral-700);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+.nav__dropdown-menu a:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-primary-600);
+}
+
+/* ------------------------------------------------------------------------
+   05. MOBILE HEADER NAV LIST (drawer)
+   ------------------------------------------------------------------------ */
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.nav-list__item {
+  margin-bottom: var(--space-1);
+}
+.nav-list__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  color: var(--color-neutral-700);
+  text-decoration: none;
+  font-weight: var(--font-weight-medium);
+  transition: all var(--duration-fast) var(--ease-standard);
+  border: 1px solid transparent;
+}
+.nav-list__link:hover,
+.nav-list__link:focus-visible {
+  background: var(--color-bg-hover);
+  color: var(--color-primary-600);
+  border-color: var(--color-primary-200);
+}
+.nav-list__link--active {
+  background: var(--color-bg-selected);
+  color: var(--color-primary-600);
+  border-color: var(--color-primary-300);
+}
+.nav-list__link svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  flex-shrink: 0;
+}

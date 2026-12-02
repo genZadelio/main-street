@@ -1,0 +1,96 @@
+/* ==========================================================================
+   MAIN STREET — MAIN CSS ENTRY
+   ==========================================================================
+   Entry point that layers the design system in cascade order.
+   
+   CRITICAL (inlined in <head> for first paint):
+   - reset.css
+   - variables.css
+   - typography.css (base)
+   - layout.css (shell/grid only)
+   - utilities.css (base)
+   
+   NON-CRITICAL (loaded asynchronously / below the fold):
+   - components/*.css
+   - animations.css
+   - themes/*.css (swapped via JS data-theme)
+   
+   Link order matters: later rules win at equal specificity.
+   ========================================================================== */
+
+/* --- CRITICAL --- */
+@import url("reset.css");
+@import url("variables.css");
+@import url("typography.css");
+@import url("layout.css");
+@import url("utilities.css");
+
+/* --- NON-CRITICAL COMPONENTS --- */
+@import url("components/buttons.css");
+@import url("components/forms.css");
+@import url("components/forms-extended.css");
+@import url("components/cards.css");
+@import url("components/nav.css");
+@import url("components/modals.css");
+@import url("components/shop-showcase.css");
+@import url("components/product-gallery.css");
+@import url("components/checkout-steps.css");
+@import url("components/onboarding.css");
+@import url("components/merchant-tools.css");
+@import url("components/data.css");
+@import url("components/data-viz.css");
+@import url("components/brand-flourishes.css");
+@import url("components/illustrations.css");
+@import url("components/accessibility.css");
+@import url("components/animations-extended.css");
+@import url("components/effects.css");
+@import url("components/layout-extended.css");
+@import url("components/misc-extended.css");
+@import url("components/page-headers.css");
+@import url("components/extreme-ui.css");
+
+/* --- MOTION --- */
+@import url("animations.css");
+
+/* --- PAGE-LEVEL STYLES (loaded per page via link tag) --- */
+/* These are imported here for cascade completeness; individual pages may
+   also link them directly. They augment components for specific routes. */
+@import url("pages/landing.css");
+@import url("pages/dashboard.css");
+@import url("pages/shop-page.css");
+@import url("pages/product-page.css");
+@import url("pages/checkout-page.css");
+
+/* --- THEMES (light is base in variables.css) --- */
+/* Dark, high-contrast, and 5 brand themes are swapped via JS by toggling
+   data-theme on <html>. Each theme file is linked with media="print" and
+   enabled by JS (load-on-demand pattern) to avoid render-blocking. */
+@import url("themes/dark.css");
+@import url("themes/high-contrast.css");
+@import url("themes/brand-warm-bakery.css");
+@import url("themes/brand-village-pharmacy.css");
+@import url("themes/brand-rustic-hardware.css");
+@import url("themes/brand-fresh-market.css");
+@import url("themes/brand-civic-blue.css");
+
+/* --- Print styles --- */
+@media print {
+  .bottom-nav,
+  .site-header,
+  .modal__overlay,
+  .drawer-panel,
+  .toast-container,
+  .btn,
+  .icon-button,
+  .mobile-menu-toggle {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  a {
+    color: #000000 !important;
+    text-decoration: underline;
+  }
+}

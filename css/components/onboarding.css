@@ -1,0 +1,259 @@
+/* ==========================================================================
+   MAIN STREET — COMPONENT: ONBOARDING
+   ==========================================================================
+   Multi-step onboarding flow styling: step cards, brand-color swatches,
+   progress, and the "go live" celebration state. BEM: .onboarding,
+   .onboarding__step, .onboarding__nav.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   01. ONBOARDING ROOT
+   ------------------------------------------------------------------------ */
+.onboarding {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.onboarding__step {
+  display: none;
+  animation: fade-in var(--duration-base) var(--ease-standard) both;
+}
+.onboarding__step--active {
+  display: block;
+}
+
+/* ------------------------------------------------------------------------
+   02. BRAND COLOR SWATCHES
+   ------------------------------------------------------------------------ */
+.onboarding__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.onboarding__swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-xl);
+  border: 2px solid var(--color-border);
+  cursor: pointer;
+  position: relative;
+  transition: all var(--duration-fast) var(--ease-standard);
+  box-shadow: var(--shadow-sm);
+}
+.onboarding__swatch:hover {
+  transform: translatey(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-400);
+}
+.onboarding__swatch--selected {
+  border-color: var(--color-primary-600);
+  box-shadow: 0 0 0 4px var(--color-primary-100);
+}
+.onboarding__swatch--selected::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: calc(var(--radius-xl) - 4px);
+  background: #ffffff;
+}
+
+/* ------------------------------------------------------------------------
+   03. FILE UPLOAD DROP ZONE
+   ------------------------------------------------------------------------ */
+.onboarding__drop-zone {
+  border: 2px dashed var(--color-neutral-300);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8) var(--space-6);
+  background: var(--color-bg-hover);
+  text-align: center;
+  transition: all var(--duration-fast) var(--ease-standard);
+  cursor: pointer;
+}
+.onboarding__drop-zone:hover,
+.onboarding__drop-zone--dragover {
+  border-color: var(--color-primary-500);
+  background: var(--color-primary-50);
+}
+.onboarding__drop-zone__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  background: var(--color-neutral-200);
+  color: var(--color-neutral-500);
+  display: grid;
+  place-items: center;
+  font-size: var(--font-size-2xl);
+  margin: 0 auto var(--space-3);
+  box-shadow: var(--shadow-xs);
+}
+.onboarding__drop-zone__title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-800);
+  margin: 0 0 var(--space-1) 0;
+}
+[data-theme="dark"] .onboarding__drop-zone__title { color: var(--color-neutral-100); }
+.onboarding__drop-zone__hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-neutral-500);
+  margin: 0;
+}
+[data-theme="dark"] .onboarding__drop-zone__hint { color: var(--color-neutral-400); }
+
+/* ------------------------------------------------------------------------
+   04. PREVIEW CARD
+   ------------------------------------------------------------------------ */
+.onboarding__preview {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.onboarding__preview__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.onboarding__preview__logo {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-xl);
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+.onboarding__preview__name {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-900;
+  margin: 0;
+}
+[data-theme="dark"] .onboarding__preview__name { color: var(--color-neutral-100); }
+.onboarding__preview__category {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-neutral-500;
+  margin: 0;
+}
+[data-theme="dark"] .onboarding__preview__category { color: var(--color-neutral-500); }
+.onboarding__preview__tagline {
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-600;
+  margin: var(--space-2) 0 0 0;
+  line-height: var(--line-height-relaxed);
+}
+[data-theme="dark"] .onboarding__preview__tagline { color: var(--color-neutral-400); }
+
+.onboarding__preview__divider {
+  height: 1px;
+  background: var(--color-neutral-100);
+}
+[data-theme="dark"] .onboarding__preview__divider { background: var(--color-neutral-800); }
+
+.onboarding__preview__products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--space-3);
+}
+.onboarding__preview__product {
+  aspect-ratio: 1;
+  border-radius: var(--radius-lg);
+  background: var(--color-neutral-100);
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow-xs);
+}
+.onboarding__preview__product img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.onboarding__preview__product__badge {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+  padding: var(--space-05) var(--space-1);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--color-neutral-800);
+}
+
+/* ------------------------------------------------------------------------
+   05. GO LIVE STATE
+   ------------------------------------------------------------------------ */
+.onboarding__go-live {
+  text-align: center;
+  padding: var(--space-12) var(--space-8);
+}
+.onboarding__go-live__badge {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-full);
+  background: var(--color-success-100);
+  color: var(--color-success-600);
+  display: grid;
+  place-items: center;
+  font-size: var(--font-size-6xl);
+  margin: 0 auto var(--space-8);
+  box-shadow: var(--shadow-lg);
+  animation: pop-in var(--duration-spring) var(--ease-bounce);
+}
+.onboarding__go-live__title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-900);
+  margin: 0 0 var(--space-3) 0;
+  line-height: var(--line-height-tight);
+}
+[data-theme="dark"] .onboarding__go-live__title { color: var(--color-neutral-100); }
+.onboarding__go-live__subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-neutral-600);
+  margin: 0 0 var(--space-10) 0;
+  max-width: 48ch;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: var(--line-height-relaxed);
+}
+[data-theme="dark"] .onboarding__go-live__subtitle { color: var(--color-neutral-400); }
+
+/* ------------------------------------------------------------------------
+   06. NAVIGATION BAR
+   ------------------------------------------------------------------------ */
+.onboarding__nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--color-neutral-100);
+  margin-top: var(--space-6);
+}
+[data-theme="dark"] .onboarding__nav { border-top-color: var(--color-neutral-800); }
+.onboarding__nav__progress {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-neutral-500);
+}
+.onboarding__nav__actions {
+  display: flex;
+  gap: var(--space-3);
+}
+.onboarding__nav__actions .btn--ghost {
+  min-width: 110px;
+}
+
+/* ------------------------------------------------------------------------
+   07. BRACE FIX MARKER
+   ------------------------------------------------------------------------ */

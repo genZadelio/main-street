@@ -1,0 +1,287 @@
+/* ==========================================================================
+   MAIN STREET — COMPONENT: MERCHANT TOOLS
+   ==========================================================================
+   Merchant-facing components: inventory row, order card, fulfillment
+   status, daily summary, and quick-action grids. BEM: .inventory,
+   .order-card, .fulfillment, .daily-summary.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   01. INVENTORY ROW
+   ------------------------------------------------------------------------ */
+.inventory {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+@media (min-width: 768px) {
+  .inventory { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .inventory { grid-template-columns: repeat(4, 1fr); }
+}
+.inventory__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface-body);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--duration-base) var(--ease-standard),
+              border-color var(--duration-base) var(--ease-standard);
+}
+.inventory__item:hover {
+  border-color: var(--color-primary-300);
+  box-shadow: var(--shadow-md);
+}
+.inventory__thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+}
+.inventory__info { flex: 1; min-width: 0; }
+.inventory__name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-800);
+  margin: 0 0 var(--space-1) 0;
+  display: block;
+  display: -webkit-box;
+  overflow: hidden;
+}
+[data-theme="dark"] .inventory__name { color: var(--color-neutral-200); }
+.inventory__sku {
+  font-size: var(--font-size-xs);
+  font-family: var(--font-family-mono);
+  color: var(--color-neutral-500);
+  margin: 0;
+}
+[data-theme="dark"] .inventory__sku { color: var(--color-neutral-500); }
+.inventory__actions {
+  display: flex;
+  gap: var(--space-2);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+.inventory__item:hover .inventory__actions { opacity: 1; }
+.inventory__actions .btn--icon { width: 32px; height: 32px; }
+
+/* ------------------------------------------------------------------------
+   02. STOCK LEVEL INDICATOR
+   ------------------------------------------------------------------------ */
+.stock-level {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+.stock-level--in { color: var(--color-success-600); }
+.stock-level--low { color: var(--color-warning-600); }
+.stock-level--out { color: var(--color-error-600); }
+.stock-level__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+[data-theme="dark"] .stock-level--in { color: var(--color-success-500); }
+[data-theme="dark"] .stock-level--low { color: var(--color-warning-500); }
+[data-theme="dark"] .stock-level--out { color: var(--color-error-500); }
+
+/* ------------------------------------------------------------------------
+   03. ORDER CARD (merchant view)
+   ------------------------------------------------------------------------ */
+.order-card {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-4);
+}
+.order-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-4);
+}
+.order-card__number {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-700);
+}
+.order-card__placed {
+  font-size: var(--font-size-xs);
+  color: var(--color-neutral-500);
+}
+.order-card__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.order-card__item {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  font-size: var(--font-size-sm);
+}
+.order-card__item__thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.order-card__item__name {
+  flex: 1;
+  color: var(--color-neutral-700;
+}
+.order-card__item__qty {
+  color: var(--color-neutral-500);
+}
+[data-theme="dark"] .order-card__item__name { color: var(--color-neutral-300); }
+[data-theme="dark"] .order-card__placed { color: var(--color-neutral-500); }
+[data-theme="dark"] .order-card__number { color: var(--color-neutral-300); }
+
+.order-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-neutral-100;
+}
+[data-theme="dark"] .order-card__footer { border-top-color: var(--color-neutral-800); }
+.order-card__total {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-900;
+}
+[data-theme="dark"] .order-card__total { color: var(--color-neutral-100); }
+
+/* ------------------------------------------------------------------------
+   04. FULFILLMENT STATUS
+   ------------------------------------------------------------------------ */
+.fulfillment {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-bg-hover);
+  border-radius: var(--radius-xl);
+}
+.fulfillment__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-body);
+  border: 1px solid var(--color-border);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.fulfillment__icon--done { background: var(--color-success-100); color: var(--color-success-600); border-color: var(--color-success-200); }
+.fulfillment__icon--pending { background: var(--color-warning-100); color: var(--color-warning-600); border-color: var(--color-warning-200); }
+.fulfillment__text {
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-700);
+}
+[data-theme="dark"] .fulfillment__text { color: var(--color-neutral-300); }
+
+/* ------------------------------------------------------------------------
+   05. DAILY SUMMARY
+   ------------------------------------------------------------------------ */
+.daily-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+@media (min-width: 640px) {
+  .daily-summary { grid-template-columns: repeat(4, 1fr); }
+}
+.daily-summary__cell {
+  background: var(--color-surface-body);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  text-align: center;
+}
+.daily-summary__value {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-900;
+  line-height: var(--line-height-tight);
+  margin: 0 0 var(--space-1) 0;
+}
+[data-theme="dark"] .daily-summary__value { color: var(--color-neutral-100); }
+.daily-summary__label {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-neutral-500;
+  margin: 0;
+}
+[data-theme="dark"] .daily-summary__label { color: var(--color-neutral-500); }
+
+/* ------------------------------------------------------------------------
+   06. QUICK ACTION GRID
+   ------------------------------------------------------------------------ */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+@media (min-width: 640px) {
+  .quick-actions { grid-template-columns: repeat(4, 1fr); }
+}
+.quick-actions__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-3);
+  background: var(--color-surface-body);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  text-decoration: none;
+  color: var(--color-neutral-600);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  transition: all var(--duration-base) var(--ease-standard);
+}
+.quick-actions__btn:hover {
+  border-color: var(--color-primary-300);
+  color: var(--color-primary-600);
+  background: var(--color-primary-50);
+  transform: translatey(-2px);
+  box-shadow: var(--shadow-md);
+}
+.quick-actions__btn__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  background: var(--color-neutral-100);
+  display: grid;
+  place-items: center;
+  font-size: var(--font-size-2xl);
+  color: var(--color-neutral-500;
+  box-shadow: var(--shadow-xs);
+}
+[data-theme="dark"] .quick-actions__btn__icon { background: var(--color-neutral-800); color: var(--color-neutral-500); }
+.quick-actions__btn:hover .quick-actions__btn__icon {
+  background: var(--color-primary-100);
+  color: var(--color-primary-700);
+}
+
+/* ------------------------------------------------------------------------
+   07. BRACE MARKER
+   ------------------------------------------------------------------------ */

@@ -1,0 +1,303 @@
+/* ==========================================================================
+   MAIN STREET — COMPONENT: ANIMATIONS EXTENDED
+   ==========================================================================
+   Additional keyframes and motion utilities: stagger reveals, entrance
+   presets, hover lifts, glow pulses, marquees, and orbital decoration.
+   All respect prefers-reduced-motion. BEM: none (utility/animation classes).
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   01. ADDITIONAL KEYFRAMES
+   ------------------------------------------------------------------------ */
+@keyframes wiggle {
+  0%, 100% { transform: rotatex(0); }
+  25%      { transform: rotatex(-2deg); }
+  75%      { transform: rotatex(2deg); }
+}
+@keyframes tada {
+  0%   { transform: scale(1); }
+  20%  { transform: scale(0.9) rotate(-3deg); }
+  40%  { transform: scale(1.1) rotate(3deg); }
+  60%  { transform: scale(0.9) rotate(-3deg); }
+  80%  { transform: scale(1.1) rotate(3deg); }
+  100% { transform: scale(1); }
+}
+@keyframes jello {
+  0%, 100% { transform: scale(1); }
+  25%      { transform: scale(1.25); }
+  50%      { transform: scale(0.75); }
+  75%      { transform: scale(1.25); }
+}
+@keyframes shake {
+  0%, 100% { transform: translatex(0); }
+  20%      { transform: translatex(-4px); }
+  40%      { transform: translatex(4px); }
+  60%      { transform: translatex(-4px); }
+  80%      { transform: translatex(4px); }
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25%      { transform: scale(1.1); }
+  75%      { transform: scale(1); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translatey(0); }
+  50%      { transform: translatey(-10px); }
+}
+@keyframes drift-x {
+  0%   { transform: translatex(0); }
+  100% { transform: translatex(40px); }
+}
+@keyframes drift-y {
+  0%   { transform: translatey(0); }
+  100% { transform: translatey(-20px); }
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 12px var(--color-primary-400), 0 0 24px var(--color-primary-400); }
+  50%      { box-shadow: 0 0 24px var(--color-primary-400), 0 0 40px var(--color-primary-400); }
+}
+@keyframes shimmer-text {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes reveal-word {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+/* ------------------------------------------------------------------------
+   02. ANIMATION CLASSES
+   ------------------------------------------------------------------------ */
+.animate-wiggle    { animation: wiggle 0.6s var(--ease-standard) infinite; }
+.animate-tada      { animation: tada 0.6s var(--ease-spring) both; }
+.animate-jello     { animation: jello 0.6s var(--ease-spring) both; }
+.animate-shake     { animation: shake 0.5s var(--ease-standard) both; }
+.animate-heartbeat { animation: heartbeat 1.2s var(--ease-standard) infinite; }
+.animate-float-slow{ animation: float-slow 4s var(--ease-standard) infinite; }
+.animate-drift-x   { animation: drift-x 6s var(--ease-standard) infinite alternate; }
+.animate-drift-y   { animation: drift-y 5s var(--ease-standard) infinite alternate-reverse; }
+.animate-glow      { animation: glow 2s var(--ease-standard) infinite; }
+.animate-shimmer-text {
+  background: linear-gradient(90deg, var(--color-neutral-300), var(--color-neutral-400), var(--color-neutral-300));
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer-text 3s linear infinite;
+}
+[data-theme="dark"] .animate-shimmer-text {
+  background: linear-gradient(90deg, var(--color-neutral-700), var(--color-neutral-500), var(--color-neutral-700));
+}
+
+/* ------------------------------------------------------------------------
+   03. ENTRANCE PRESETS
+   ------------------------------------------------------------------------ */
+.entrance--fade {
+  opacity: 0;
+  animation: fadeIn var(--duration-base) var(--ease-standard) forwards;
+}
+.entrance--fade.delay-1 { animation-delay: 80ms; }
+.entrance--fade.delay-2 { animation-delay: 160ms; }
+.entrance--fade.delay-3 { animation-delay: 240ms; }
+.entrance--fade.delay-4 { animation-delay: 320ms; }
+.entrance--slide {
+  opacity: 0;
+  transform: translatey(24px);
+  animation: slideUp var(--duration-base) var(--ease-standard) forwards;
+}
+.entrance--scale {
+  opacity: 0;
+  transform: scale(0.92);
+  animation: scaleIn var(--duration-base) var(--ease-standard) forwards;
+}
+.entrance--pop {
+  opacity: 0;
+  transform: scale(0.8);
+  animation: popIn var(--duration-spring) var(--ease-bounce) forwards;
+}
+.entrance--flip {
+  opacity: 0;
+  transform: rotatex(-90deg);
+  animation: flip-in-x var(--duration-base) var(--ease-standard) forwards;
+}
+
+/* ------------------------------------------------------------------------
+   04. HOVER LIFTS & GLOWS
+   ------------------------------------------------------------------------ */
+.hover-lift {
+  transition: transform var(--duration-base) var(--ease-standard),
+              box-shadow var(--duration-base) var(--ease-standard);
+}
+.hover-lift:hover {
+  transform: translatey(-6px);
+  box-shadow: var(--shadow-xl);
+}
+.hover-glow:hover {
+  box-shadow: var(--shadow-glow);
+  transform: translatey(-2px);
+}
+.hover-tilt {
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+.hover-tilt:hover { transform: rotate(-2deg); }
+.hover-tilt.hover-tilt--right:hover { transform: rotate(2deg); }
+
+/* ------------------------------------------------------------------------
+   05. STAGGER LISTS
+   ------------------------------------------------------------------------ */
+.stagger > * {
+  opacity: 0;
+  transform: translatey(16px);
+  animation: slideUp var(--duration-base) var(--ease-standard) forwards;
+}
+.stagger > *:nth-child(1) { animation-delay: 60ms;  }
+.stagger > *:nth-child(2) { animation-delay: 120ms; }
+.stagger > *:nth-child(3) { animation-delay: 180ms; }
+.stagger > *:nth-child(4) { animation-delay: 240ms; }
+.stagger > *:nth-child(5) { animation-delay: 300ms; }
+.stagger > *:nth-child(6) { animation-delay: 360ms; }
+.stagger > *:nth-child(7) { animation-delay: 420ms; }
+.stagger > *:nth-child(8) { animation-delay: 480ms; }
+.stagger > *:nth-child(9) { animation-delay: 540ms; }
+.stagger > *:nth-child(10) { animation-delay: 600ms; }
+
+.stagger-reverse > *:nth-child(1) { animation-delay: 600ms;  }
+.stagger-reverse > *:nth-child(2) { animation-delay: 540ms; }
+.stagger-reverse > *:nth-child(3) { animation-delay: 480ms; }
+.stagger-reverse > *:nth-child(4) { animation-delay: 420ms; }
+.stagger-reverse > *:nth-child(5) { animation-delay: 360ms; }
+.stagger-reverse > *:nth-child(6) { animation-delay: 300ms; }
+.stagger-reverse > *:nth-child(7) { animation-delay: 240ms; }
+.stagger-reverse > *:nth-child(8) { animation-delay: 180ms; }
+.stagger-reverse > *:nth-child(9) { animation-delay: 120ms; }
+.stagger-reverse > *:nth-child(10) { animation-delay: 60ms; }
+
+/* ------------------------------------------------------------------------
+   06. LOADING SPINNER VARIANTS
+   ------------------------------------------------------------------------ */
+.spinner--dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.spinner--dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-500);
+  animation: bounce 1.4s var(--ease-standard) infinite both;
+}
+.spinner--dots span:nth-child(1) { animation-delay: -0.32s; }
+.spinner--dots span:nth-child(2) { animation-delay: -0.16s; }
+.spinner--dots span:nth-child(3) { animation-delay: 0; }
+[data-theme="dark"] .spinner--dots span { background: var(--color-primary-400); }
+
+/* ------------------------------------------------------------------------
+   07. MARQUEE (scrolling ticker)
+   ------------------------------------------------------------------------ */
+.marquee {
+  overflow: hidden;
+  position: relative;
+}
+.marquee__track {
+  display: inline-flex;
+  gap: var(--space-12);
+  animation: marquee 20s linear infinite;
+  white-space: nowrap;
+  will-change: transform;
+}
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-neutral-600);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-bg-hover);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+}
+[data-theme="dark"] .marquee__item { color: var(--color-neutral-400); background: var(--color-neutral-800); }
+
+/* ------------------------------------------------------------------------
+   08. ORBITAL DECORATION (ambient background motion)
+   ------------------------------------------------------------------------ */
+.orbital {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.orbital__dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-500);
+  opacity: 0.4;
+  filter: blur(4px);
+  animation: drift-x 10s var(--ease-standard) infinite alternate;
+}
+.orbital__dot--n2 { top: 30%; left: 20%; background: var(--color-secondary-500); animation: drift-y 12s var(--ease-standard) infinite alternate-reverse; animation-delay: 2s; opacity: 0.3; }
+.orbital__dot--n3 { bottom: 20%; right: 15%; background: var(--color-success-500); animation: drift-x 15s var(--ease-standard) infinite alternate; animation-delay: 4s; opacity: 0.35; }
+[data-theme="dark"] .orbital__dot { opacity: 0.25; }
+
+/* ------------------------------------------------------------------------
+   09. PAGE TRANSITION FADE
+   ------------------------------------------------------------------------ */
+.page-transition {
+  animation: fadeIn var(--duration-base) var(--ease-standard) both;
+}
+.page-exit {
+  animation: fadeIn 0.1s var(--ease-standard) both;
+  opacity: 0;
+}
+
+/* ------------------------------------------------------------------------
+   10. REDUCED MOTION FALLBACKS
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .animate-wiggle,
+  .animate-tada,
+  .animate-jello,
+  .animate-shake,
+  .animate-heartbeat,
+  .animate-float-slow,
+  .animate-drift-x,
+  .animate-drift-y,
+  .animate-glow,
+  .animate-shimmer-text,
+  .spinner--dots span,
+  .marquee__track,
+  .orbital__dot,
+  .heart-badge {
+    animation: none !important;
+  }
+  .entrance--fade,
+  .entrance--slide,
+  .entrance--scale,
+  .entrance--pop,
+  .entrance--flip {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .stagger > *,
+  .stagger-reverse > * {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .marquee__track { animation: none; will-change: auto; }
+  .orbital { display: none; }
+}
+
+/* ------------------------------------------------------------------------
+   11. BRACE MARKER
+   ------------------------------------------------------------------------ */

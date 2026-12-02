@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Settings &bull; Main Street</title>
+  <link rel="preload" as="style" href="../css/main.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/main.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/dark.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/high-contrast.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-warm-bakery.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-village-pharmacy.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-rustic-hardware.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-fresh-market.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-civic-blue.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="font" href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" crossorigin>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="../index.html" class="logo" aria-label="Main Street home">
+        <span class="logo-mark">M</span><span>Main Street</span>
+      </a>
+      <a href="../index.html" class="btn btn--ghost btn--sm">Continue shopping</a>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <div class="drawer" id="main-drawer">
+    <div class="drawer-header"><span class="font-semibold">Account</span><button class="drawer-close" id="drawer-close">&#215;</button></div>
+    <nav class="drawer-nav">
+      <a href="../index.html" class="nav-list__link">Home</a>
+      <a href="orders.html" class="nav-list__link">My Orders</a>
+      <a href="#" class="nav-list__link nav-list__link--active">Account Settings</a>
+      <hr class="sep">
+      <button class="btn btn--ghost btn--block" id="nav-signout">Sign out</button>
+    </nav>
+  </div>
+
+  <main id="main-content" class="site-main container py-10">
+    <nav class="breadcrumbs reveal mb-8">
+      <a href="../index.html">Main Street</a>
+      <span class="breadcrumbs-separator">/</span>
+      <span class="breadcrumbs-current">Account Settings</span>
+    </nav>
+
+    <div id="auth-required" class="card reveal text-center py-20" style="display:none;">
+      <div class="card__body p-12">
+        <div class="empty-state">
+          <div class="empty-state__icon">&#128100;</div>
+          <div class="empty-state__title">Sign in to manage your account</div>
+          <div class="empty-state__subtitle">Sign in to edit your profile, change your theme, and view saved preferences.</div>
+          <div class="empty-state__actions mt-6">
+            <a href="#" class="btn btn--primary" id="signin-prompt-account">Sign in</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="account-content" class="reveal grid grid-cols-1 gap-8" style="display:none;">
+      <!-- Profile -->
+      <section class="card reveal reveal-delay-1">
+        <div class="card__body p-8">
+          <h2 class="heading-3 mb-6">Profile</h2>
+          <div class="grid grid-cols-1 grid-cols-md-3 gap-6">
+            <div>
+              <img id="account-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&q=80" alt="Profile" class="w-32 h-32 rounded-full mb-4 object-cover border-4 border-primary-100 shadow-md">
+            </div>
+            <div class="flex flex-col justify-center">
+              <div id="account-name" class="text-xl font-semibold text-neutral-800">Loading&hellip;</div>
+              <div id="account-email" class="text-sm text-neutral-500">Loading&hellip;</div>
+              <div id="account-role" class="text-xs font-mono text-neutral-400 mt-2">Loading&hellip;</div>
+              <button class="btn btn--primary mt-4" id="btn-edit-profile">Edit Profile</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Appearance -->
+      <section class="card reveal reveal-delay-2">
+        <div class="card__body p-8">
+          <h2 class="heading-3 mb-6">Appearance</h2>
+          <p class="text-neutral-500 text-sm mb-6">Choose how Main Street looks to you. Your shop's public theme is set separately in your shop dashboard.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            <button class="theme-toggle w-full h-14 rounded-xl border-2 border-neutral-300 flex items-center justify-center gap-3" data-theme="light" title="Light theme">
+              <span class="w-5 h-5 block bg-white border border-gray-300 rounded-sm"></span>
+              <span class="text-sm font-medium">Light</span>
+            </button>
+            <button class="theme-toggle w-full h-14 rounded-xl border-2 border-neutral-300 flex items-center justify-center gap-3" data-theme="dark" title="Dark theme">
+              <span class="w-5 h-5 block bg-[#0f172a] rounded-sm"></span>
+              <span class="text-sm font-medium">Dark</span>
+            </button>
+            <button class="theme-toggle w-full h-14 rounded-xl border-2 border-neutral-300 flex items-center justify-center gap-3" data-theme="high-contrast" title="High contrast" style="background:#000;color:#fff;">
+              <span class="w-5 h-5 block border-2 border-current rounded-sm"></span>
+              <span class="text-sm font-medium">High Contrast</span>
+            </button>
+            <button class="theme-toggle w-full h-14 rounded-xl border-2 border-neutral-300 flex items-center justify-center gap-3" data-theme="brand-warm-bakery" title="Warm Bakery" style="background:#fff7ed;">
+              <span class="w-5 h-5 block rounded-full bg-[#fbbf24] border border-white shadow-sm"></span>
+              <span class="text-sm font-medium">Warm Bakery</span>
+            </button>
+            <button class="theme-toggle w-full h-14 rounded-xl border-2 border-neutral-300 flex items-center justify-center gap-3" data-theme="brand-village-pharmacy" title="Village Pharmacy" style="background:#f0fdf4;">
+              <span class="w-5 h-5 block rounded-full bg-[#22c55e] border border-white shadow-sm"></span>
+              <span class="text-sm font-medium">Village Pharmacy</span>
+            </button>
+            <button class="theme-toggle w-full h-14 rounded-xl border-2 border-neutral-300 flex items-center justify-center gap-3" data-theme="brand-rustic-hardware" title="Rustic Hardware" style="background:#f5f5f4;">
+              <span class="w-5 h-5 block rounded-full bg-[#a8a29e] border border-white shadow-sm"></span>
+              <span class="text-sm font-medium">Rustic Hardware</span>
+            </button>
+            <button class="theme-toggle w-full h-14 rounded-xl border-2 border-neutral-300 flex items-center justify-center gap-3" data-theme="brand-fresh-market" title="Fresh Market" style="background:#ffffff;">
+              <span class="w-5 h-5 block rounded-full bg-[#22c55e] border border-gray-300 shadow-sm"></span>
+              <span class="text-sm font-medium">Fresh Market</span>
+            </button>
+            <button class="theme-toggle w-full h-14 rounded-xl border-2 border-neutral-300 flex items-center justify-center gap-3" data-theme="brand-civic-blue" title="Civic Blue" style="background:#eff6ff;">
+              <span class="w-5 h-5 block rounded-full bg-[#2563eb] border border-white shadow-sm"></span>
+              <span class="text-sm font-medium">Civic Blue</span>
+            </button>
+          </div>
+          <div class="form-field mt-4">
+            <label class="form-label">Reduce motion</label>
+            <div class="form-toggle">
+              <input type="checkbox" id="account-reduce-motion">
+              <span class="form-toggle-track"></span>
+              <span class="form-toggle-thumb"></span>
+            </div>
+            <p class="form-hint">Disables animations system-wide.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shop ownership -->
+      <section class="card reveal reveal-delay-3 border border-primary-200 bg-primary-50/30">
+        <div class="card__body p-8">
+          <h2 class="heading-3 mb-6">Shop Ownership</h2>
+          <div id="account-shop-status">
+            <p class="text-neutral-500">Checking shop ownership&hellip;</p>
+          </div>
+          <div id="account-shop-actions" style="display:none; margin-top: var(--space-6);">
+            <a href="shop-dashboard.html" class="btn btn--primary">Go to Shop Dashboard</a>
+            <button class="btn btn--ghost" id="btn-create-shop">Register a New Shop</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Danger zone -->
+      <section class="card reveal reveal-delay-4 border border-error-100 bg-error-50/30">
+        <div class="card__body p-8">
+          <h2 class="heading-3 text-error-700 mb-6">Danger Zone</h2>
+          <div class="space-y-4">
+            <div>
+              <div class="font-medium text-error-700">Delete Account</div>
+              <div class="text-xs text-error-600 mb-3">Permanently remove your account and data. Cannot be undone.</div>
+              <button class="btn btn--danger text-sm" id="btn-delete-account">Delete Account</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Edit profile modal -->
+    <div class="modal__overlay" id="edit-profile-modal">
+      <div class="modal__container modal--lg">
+        <div class="modal__header">
+          <div class="modal__title">Edit Profile</div>
+          <button class="modal__close" id="edit-profile-close">&#215;</button>
+        </div>
+        <div class="modal__body p-6">
+          <form id="edit-profile-form" class="space-y-5">
+            <div class="form-field">
+              <label class="form-label">Full name</label>
+              <input type="text" class="form-control" id="edit-name" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Email address</label>
+              <input type="email" class="form-control" id="edit-email" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Avatar URL</label>
+              <input type="url" class="form-control" id="edit-avatar" placeholder="https://images.unsplash.com/...">
+            </div>
+          </form>
+        </div>
+        <div class="modal__footer">
+          <button class="btn btn--ghost" id="edit-profile-cancel">Cancel</button>
+          <button class="btn btn--primary" type="submit" form="edit-profile-form">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create shop modal -->
+    <div class="modal__overlay" id="create-shop-modal">
+      <div class="modal__container modal--lg">
+        <div class="modal__header">
+          <div class="modal__title">Register a New Shop</div>
+          <button class="modal__close" id="create-shop-close">&#215;</button>
+        </div>
+        <div class="modal__body p-6">
+          <form id="create-shop-form" class="space-y-5">
+            <div class="form-field">
+              <label class="form-label">Shop name <span class="text-error-500" aria-hidden="true">*</span></label>
+              <input type="text" class="form-control" id="new-shop-name" placeholder="e.g. Miller's Bakery" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Category <span class="text-error-500" aria-hidden="true">*</span></label>
+              <select class="form-control" id="new-shop-category" required>
+                <option value="">Choose a category</option>
+                <option>Bakery</option>
+                <option>Pharmacy</option>
+                <option>Hardware</option>
+                <option>Grocery &amp; Produce</option>
+                <option>Florist</option>
+                <option>Bookshop</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Brand theme</label>
+              <div class="flex gap-3">
+                <button class="theme-toggle w-12 h-12 rounded-xl border-2 border-neutral-300" data-theme="brand-warm-bakery" style="background:#fff7ed;" title="Warm Bakery"></button>
+                <button class="theme-toggle w-12 h-12 rounded-xl border-2 border-neutral-300" data-theme="brand-village-pharmacy" style="background:#f0fdf4;" title="Village Pharmacy"></button>
+                <button class="theme-toggle w-12 h-12 rounded-xl border-2 border-neutral-300" data-theme="brand-rustic-hardware" style="background:#f5f5f4;" title="Rustic Hardware"></button>
+                <button class="theme-toggle w-12 h-12 rounded-xl border-2 border-neutral-300" data-theme="brand-fresh-market" style="background:#ffffff;" title="Fresh Market"></button>
+                <button class="theme-toggle w-12 h-12 rounded-xl border-2 border-neutral-300" data-theme="brand-civic-blue" style="background:#eff6ff;" title="Civic Blue"></button>
+              </div>
+              <input type="hidden" id="new-shop-theme" value="brand-warm-bakery">
+              <p class="form-hint text-xs mt-2">Your shop keeps its own visual identity on Main Street.</p>
+            </div>
+          </form>
+        </div>
+        <div class="modal__footer">
+          <button class="btn btn--ghost" id="create-shop-cancel">Cancel</button>
+          <button class="btn btn--primary" type="submit" form="create-shop-form">Open Shop</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer border-t border-neutral-200 bg-neutral-50">
+    <div class="container py-8 text-center">
+      <p class="text-xs text-neutral-400">&copy; 2026 Main Street Community Commerce Co-op.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/app/boot.js"></script>
+  <script type="module" src="../js/app/account-controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-theme="brand-civic-blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Street Admin &bull; Platform Command Center</title>
+  <link rel="preload" as="style" href="../css/main.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/main.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/dark.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/high-contrast.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-warm-bakery.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-village-pharmacy.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-rustic-hardware.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-fresh-market.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-civic-blue.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="font" href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" crossorigin>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="../index.html" class="logo" aria-label="Main Street home">
+        <span class="logo-mark">M</span><span>Main Street</span>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle btn btn--icon btn--sm" id="theme-toggle" aria-label="Switch theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-button" id="profile-btn" aria-label="Account">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&q=80" alt="Profile" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--color-border);">
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <div class="drawer" id="main-drawer">
+    <div class="drawer-header"><span class="font-semibold">Main Street Admin</span><button class="drawer-close" id="drawer-close">&#215;</button></div>
+    <nav class="drawer-nav">
+      <a href="#" class="nav-list__link nav-list__link--active" id="nav-dashboard">Dashboard</a>
+      <a href="#" class="nav-list__link" id="nav-shops">Shops</a>
+      <a href="#" class="nav-list__link" id="nav-orders">Orders</a>
+      <a href="#" class="nav-list__link" id="nav-users">Users</a>
+      <a href="#" class="nav-list__link" id="nav-audit">Audit Log</a>
+      <hr class="sep">
+      <button class="btn btn--ghost btn--block" id="nav-signout">Sign out</button>
+    </nav>
+  </div>
+
+  <main id="main-content" class="site-main container py-10">
+    <nav class="breadcrumbs reveal mb-6">
+      <a href="../index.html">Main Street</a>
+      <span class="breadcrumbs-separator">/</span>
+      <span class="breadcrumbs-current">Admin</span>
+    </nav>
+
+    <div class="page-header--with-actions reveal">
+      <div>
+        <h2 class="page-header__title">Platform Command Center</h2>
+        <p class="page-header__desc">Community-owned platform oversight &mdash; zero platform tax, full transparency.</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn--primary" id="btn-export">Export Data</button>
+        <button class="btn btn--ghost" id="btn-refresh">Refresh</button>
+      </div>
+    </div>
+
+    <!-- Stat cards -->
+    <div class="grid grid-cols-1 grid-cols-md-2 grid-cols-lg-4 gap-4 reveal reveal-delay-1" id="admin-stats">
+      <!-- injected by JS -->
+    </div>
+
+    <div class="grid grid-cols-1 grid-cols-lg-3 gap-8">
+      <!-- Recent orders table -->
+      <section class="lg:col-span-2 card reveal reveal-delay-2">
+        <div class="card__body p-0">
+          <div class="card__body" style="padding:0;">
+            <div class="page-header" style="padding: var(--space-6) var(--space-6) 0; border-bottom: 1px solid var(--color-neutral-100);">
+              <h3 class="heading-3" style="margin:0;">Recent Orders</h3>
+              <p class="text-sm text-neutral-500" style="margin:var(--space-1) 0 0;">Last 50 platform orders</p>
+            </div>
+            <div class="table-wrap" style="padding: var(--space-6);">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Order #</th>
+                    <th class="text-neutral-500">Customer</th>
+                    <th class="text-neutral-500">Shop</th>
+                    <th class="text-neutral-500">Status</th>
+                    <th class="text-neutral-500 text-right">Total</th>
+                    <th class="text-neutral-500 text-right">Fee</th>
+                    <th class="text-neutral-500 text-right">Paid</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-body">
+                  <!-- injected -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shops overview -->
+      <section class="lg:col-span-1 card reveal reveal-delay-3">
+        <div class="card__body p-6">
+          <h3 class="heading-3 mb-4">Active Shops</h3>
+          <div id="admin-shops-list" class="space-y-3">
+            <!-- injected -->
+          </div>
+          <div class="mt-6 pt-4 border-t border-neutral-200">
+            <a href="#" class="btn btn--primary btn--block btn--sm">Manage All Shops</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Audit log -->
+    <section class="card reveal reveal-delay-4">
+      <div class="card__body p-6">
+        <div class="flex justify-between items-baseline mb-4">
+          <h3 class="heading-3 mb-0">Platform Audit Log</h3>
+          <span class="badge-inline text-xs font-semibold text-primary-700 bg-primary-50 border border-primary-200 px-2 py-1 rounded-md">Immutable</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="text-neutral-500 text-left">Time</th>
+                <th class="text-neutral-500 text-left">Action</th>
+                <th class="text-neutral-500 text-left">Entity</th>
+                <th class="text-neutral-500 text-left">Actor</th>
+                <th class="text-neutral-500 text-left">Meta</th>
+              </tr>
+            </thead>
+            <tbody id="admin-audit-body">
+              <!-- injected -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer border-t border-neutral-200 bg-neutral-50">
+    <div class="container py-8 text-center">
+      <p class="text-xs text-neutral-400">&copy; 2026 Main Street Community Commerce Co-op.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/app/boot.js"></script>
+  <script type="module" src="../js/app/admin-controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+/* ==========================================================================
+   MAIN STREET — THEME: BRAND "WARM BAKERY"
+   ==========================================================================
+   Swappable brand theme #1. Warm cream, cinnamon, butter gold. Applied via
+   <html data-theme="brand-warm-bakery">.
+   ========================================================================== */
+
+[data-theme="brand-warm-bakery"] {
+  /* ---- PRIMARY: butter gold / warm amber ---- */
+  --color-primary-50:   #fffbeb;
+  --color-primary-100:  #fef3c7;
+  --color-primary-200:  #fde68a;
+  --color-primary-300:  #fcd34d;
+  --color-primary-400:  #fbbf24;
+  --color-primary-500:  #d97706;
+  --color-primary-600:  #b45309;
+  --color-primary-700:  #92400e;
+  --color-primary-800:  #78350f;
+  --color-primary-900:  #451a03;
+
+  /* ---- SECONDARY: warm cream / oat ---- */
+  --color-secondary-50:   #fff7ed;
+  --color-secondary-100:  #ffedd5;
+  --color-secondary-200:  #fdba74;
+  --color-secondary-300:  #fb923c;
+  --color-secondary-400:  #f97316;
+  --color-secondary-500:  #ea580c;
+  --color-secondary-600:  #c2410c;
+  --color-secondary-700:  #9a3412;
+  --color-secondary-800:  #7c2d12;
+  --color-secondary-900:  #431407;
+
+  /* Aliases */
+  --color-primary:      var(--color-primary-600);
+  --color-primary-hover: var(--color-primary-700);
+  --color-primary-active: var(--color-primary-800);
+  --color-secondary:     var(--color-secondary-600);
+  --color-secondary-hover: var(--color-secondary-700);
+  --color-secondary-active: var(--color-secondary-800);
+
+  /* Surface tints */
+  --color-surface-body:      #fffaf5;
+  --color-surface-card:      #ffffff;
+  --color-surface-elevated:  #fdfaf5;
+  --color-surface-input:     #ffffff;
+  --color-surface-highlight: #fef3c7;
+
+  /* Focus */
+  --color-focus-ring:     var(--color-primary-500);
+  --color-focus-outline:  var(--color-primary-600);
+
+  /* Header accents */
+  --color-bg-hover:       var(--color-primary-50);
+  --color-bg-selected:    var(--color-primary-100);
+
+  /* Display typography gets warm treatment via typography.css inheritance */
+}
+
+/* Bakery-specific flourishes */
+[data-theme="brand-warm-bakery"] .card__feature__icon {
+  background: var(--color-secondary-100);
+  color: var(--color-secondary-700);
+}
+[data-theme="brand-warm-bakery"] .card--feature:hover .card--feature__icon {
+  background: var(--color-secondary-600);
+  color: #ffffff;
+}
+[data-theme="brand-warm-bakery"] .section-header .eyebrow {
+  color: var(--color-secondary-600);
+}
+[data-theme="brand-warm-bakery"] .btn--primary {
+  background: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-700));
+  border-color: var(--color-primary-700);
+}
+[data-theme="brand-warm-bakery"] .btn--primary:hover {
+  background: linear-gradient(135deg, var(--color-primary-600), var(--color-primary-800));
+}
+[data-theme="brand-warm-bakery"] .logo-mark {
+  background: var(--color-secondary-600);
+}

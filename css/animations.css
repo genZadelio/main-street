@@ -1,0 +1,498 @@
+/* ==========================================================================
+   MAIN STREET — ANIMATIONS & MOTION
+   ==========================================================================
+   Keyframe animations: fade-in, slide-up, scale-in, pulse, shimmer, spin,
+   bounce, card flips, reveal-on-scroll. Micro-interactions: button ripples,
+   focus rings, toggle switches, accordion expansion. Respects
+   prefers-reduced-motion.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   01. KEYFRAMES
+   ------------------------------------------------------------------------ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translatey(-12px); }
+  to   { opacity: 1; transform: translatey(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translatey(16px); }
+  to   { opacity: 1; transform: translatey(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translatey(24px); }
+  to   { opacity: 1; transform: translatey(0); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translatey(-24px); }
+  to   { opacity: 1; transform: translatey(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.7; transform: scale(1.04); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes bounce {
+  0%, 100% { transform: translatey(0); }
+  50%      { transform: translatey(-8px); }
+}
+@keyframes bounce-small {
+  0%, 100% { transform: translatey(0); }
+  50%      { transform: translatey(-4px); }
+}
+@keyframes flip-in-x {
+  from {
+    transform: perspective(1000px) rotatex(90deg);
+    opacity: 0;
+  }
+  to {
+    transform: perspective(1000px) rotatex(0);
+    opacity: 1;
+  }
+}
+@keyframes flip-out-x {
+  from {
+    transform: perspective(1000px) rotatex(0);
+    opacity: 1;
+  }
+  to {
+    transform: perspective(1000px) rotatex(90deg);
+    opacity: 0;
+  }
+}
+@keyframes flip-in-y {
+  from {
+    transform: perspective(1000px) rotatey(90deg);
+    opacity: 0;
+  }
+  to {
+    transform: perspective(1000px) rotatey(0);
+    opacity: 1;
+  }
+}
+@keyframes reveal {
+  from { transform: translatex(-100%); }
+  to   { transform: translatex(0); }
+}
+@keyframes reveal-stagger {
+  from { opacity: 0; transform: translatey(20px); }
+  to   { opacity: 1; transform: translatey(0); }
+}
+@keyframes shimmer-bar {
+  0%   { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+@keyframes toast-slide-in {
+  from { transform: translatex(120%); opacity: 0; }
+  to   { transform: translatex(0); opacity: 1; }
+}
+@keyframes toast-slide-out {
+  from { transform: translatex(0); opacity: 1; }
+  to   { transform: translatex(120%); opacity: 0; }
+}
+@keyframes accordion-down {
+  from { height: 0; opacity: 0; }
+  to   { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to   { height: 0; opacity: 0; }
+}
+@keyframes modal-overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes modal-content-in {
+  from { opacity: 0; transform: scale(0.95) translatey(12px); }
+  to   { opacity: 1; transform: scale(1) translatey(0); }
+}
+@keyframes drawer-in {
+  from { transform: translatex(-101%); }
+  to   { transform: translatex(0); }
+}
+@keyframes drawer-out {
+  from { transform: translatex(0); }
+  to   { transform: translatex(-101%); }
+}
+@keyframes ripple {
+  to { transform: scale(4); opacity: 0; }
+}
+@keyframes skeleton-pulse {
+  0%   { opacity: 0.6; }
+  50%  { opacity: 0.3; }
+  100% { opacity: 0.6; }
+}
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes float {
+  0%, 100% { transform: translatey(0); }
+  50%      { transform: translatey(-6px); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+@keyframes marquee {
+  from { transform: translatex(0); }
+  to   { transform: translatex(-50%); }
+}
+@keyframes scale-press {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+/* ------------------------------------------------------------------------
+   02. ANIMATION CLASSES
+   ------------------------------------------------------------------------ */
+.animate-fade-in {
+  animation: fadeIn var(--duration-base) var(--ease-standard) both;
+}
+.animate-fade-in-down {
+  animation: fadeInDown var(--duration-base) var(--ease-standard) both;
+}
+.animate-fade-in-up {
+  animation: fadeInUp var(--duration-base) var(--ease-standard) both;
+}
+.animate-slide-up {
+  animation: slideUp var(--duration-base) var(--ease-standard) both;
+}
+.animate-scale-in {
+  animation: scaleIn var(--duration-base) var(--ease-standard) both;
+}
+.animate-pop-in {
+  animation: popIn var(--duration-spring) var(--ease-bounce) both;
+}
+.animate-pulse {
+  animation: pulse var(--duration-slower) var(--ease-in-out) infinite;
+}
+.animate-pulse-slow {
+  animation: pulse-slow var(--duration-slowest) var(--ease-in-out) infinite;
+}
+.animate-spin {
+  animation: spin var(--duration-slower) linear infinite;
+}
+.animate-bounce {
+  animation: bounce var(--duration-slower) var(--ease-standard) infinite;
+}
+.animate-bounce-small {
+  animation: bounce-small var(--duration-base) var(--ease-standard) infinite;
+}
+.animate-float {
+  animation: float var(--duration-slower) var(--ease-standard) infinite;
+}
+.animate-shimmer {
+  animation: shimmer var(--duration-slower) linear infinite;
+  background: linear-gradient(
+    90deg,
+    var(--color-neutral-100) 0%,
+    var(--color-neutral-200) 50%,
+    var(--color-neutral-100) 100%
+  );
+  background-size: 200% 100%;
+}
+.animate-marquee {
+  animation: marquee var(--duration-slowest) linear infinite;
+}
+
+/* ------------------------------------------------------------------------
+   03. REVEAL-ON-SCROLL (IntersectionObserver driven via JS adds classes)
+   ------------------------------------------------------------------------ */
+.reveal {
+  opacity: 0;
+  transform: translatey(32px);
+  transition: opacity var(--duration-slow) var(--ease-standard),
+              transform var(--duration-slow) var(--ease-standard);
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translatey(0);
+}
+.reveal-delay-1 { transition-delay: 60ms; }
+.reveal-delay-2 { transition-delay: 140ms; }
+.reveal-delay-3 { transition-delay: 220ms; }
+.reveal-delay-4 { transition-delay: 300ms; }
+
+/* Staggered list reveal */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translatey(20px);
+  transition: opacity var(--duration-base) var(--ease-standard),
+              transform var(--duration-base) var(--ease-standard);
+}
+.reveal-stagger.revealed > * {
+  opacity: 1;
+  transform: translatey(0);
+}
+.reveal-stagger.revealed > *:nth-child(1) { transition-delay: 60ms; }
+.reveal-stagger.revealed > *:nth-child(2) { transition-delay: 140ms; }
+.reveal-stagger.revealed > *:nth-child(3) { transition-delay: 220ms; }
+.reveal-stagger.revealed > *:nth-child(4) { transition-delay: 300ms; }
+.reveal-stagger.revealed > *:nth-child(5) { transition-delay: 380ms; }
+.reveal-stagger.revealed > *:nth-child(6) { transition-delay: 460ms; }
+
+/* ------------------------------------------------------------------------
+   04. BUTTON RIPPLE (micro-interaction)
+   ------------------------------------------------------------------------ */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(0);
+  animation: ripple var(--duration-base) var(--ease-out);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------------
+   05. TOGGLE SWITCH MICRO-INTERACTION
+   ------------------------------------------------------------------------ */
+.toggle-track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background: var(--color-neutral-300);
+  border-radius: var(--radius-full);
+  transition: background var(--duration-base) var(--ease-standard);
+}
+.toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+input.toggle-input:checked + .toggle-track { background: var(--color-primary-600); }
+input.toggle-input:checked + .toggle-track .toggle-thumb {
+  transform: translatex(20px);
+}
+input.toggle-input:focus-visible + .toggle-track {
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+/* ------------------------------------------------------------------------
+   06. ACCORDION EXPANSION
+   ------------------------------------------------------------------------ */
+.accordion-content {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height var(--duration-base) var(--ease-standard),
+              opacity var(--duration-base) var(--ease-standard);
+}
+.accordion-content.open {
+  max-height: 600px;
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------------
+   07. CARD FLIP
+   ------------------------------------------------------------------------ */
+.card-flip {
+  perspective: 1000px;
+  display: inline-block;
+}
+.card-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform var(--duration-base) var(--ease-standard);
+  transform-style: preserve-3d;
+}
+.card-flip.is-flipped .card-flip-inner {
+  transform: rotatey(180deg);
+}
+.card-flip-front,
+.card-flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+.card-flip-back {
+  transform: rotatey(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background: var(--color-surface-card);
+}
+
+/* ------------------------------------------------------------------------
+   08. SKELETON LOADING STATES
+   ------------------------------------------------------------------------ */
+.skeleton {
+  background: var(--color-neutral-200);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  animation: skeleton-pulse var(--duration-slower) var(--ease-in-out) infinite;
+}
+.skeleton-text {
+  height: var(--font-size-base);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-3);
+}
+.skeleton-text.short { width: 40%; }
+.skeleton-text.medium { width: 70%; }
+.skeleton-text.long { width: 100%; }
+.skeleton-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+}
+.skeleton-card-image {
+  width: 100%;
+  height: 200px;
+  border-radius: var(--radius-xl);
+}
+
+/* ------------------------------------------------------------------------
+   09. SHIMMER LOAD BAR
+   ------------------------------------------------------------------------ */
+.shimmer-bar {
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    90deg,
+    var(--color-neutral-200) 25%,
+    var(--color-neutral-300) 50%,
+    var(--color-neutral-200) 75%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer-bar var(--duration-slowest) linear infinite;
+}
+
+/* ------------------------------------------------------------------------
+   10. TOAST ANIMATIONS
+   ------------------------------------------------------------------------ */
+.toast-enter {
+  animation: toast-slide-in var(--duration-base) var(--ease-standard) both;
+}
+.toast-exit {
+  animation: toast-slide-out var(--duration-base) var(--ease-standard) both;
+}
+
+/* ------------------------------------------------------------------------
+   11. MODAL ANIMATIONS
+   ------------------------------------------------------------------------ */
+.modal-overlay-enter {
+  animation: modal-overlay-in var(--duration-base) var(--ease-standard) both;
+}
+.modal-content-enter {
+  animation: modal-content-in var(--duration-base) var(--ease-spring) both;
+}
+
+/* ------------------------------------------------------------------------
+   12. DRAWER ANIMATIONS
+   ------------------------------------------------------------------------ */
+.drawer-enter {
+  animation: drawer-in var(--duration-base) var(--ease-spring) both;
+}
+.drawer-exit {
+  animation: drawer-out var(--duration-base) var(--ease-standard) both;
+}
+
+/* ------------------------------------------------------------------------
+   13. BUTTON PRESS SCALE
+   ------------------------------------------------------------------------ */
+.btn-press:active {
+  animation: scale-press var(--duration-fast) var(--ease-standard) both;
+}
+
+/* ------------------------------------------------------------------------
+   14. LOADER SPINNER
+   ------------------------------------------------------------------------ */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--color-neutral-200);
+  border-top-color: var(--color-primary-600);
+  border-radius: var(--radius-full);
+  animation: spin var(--duration-slower) linear infinite;
+  display: inline-block;
+}
+.spinner-sm {
+  width: 24px;
+  height: 24px;
+  border-width: 3px;
+}
+.spinner-lg {
+  width: 64px;
+  height: 64px;
+  border-width: 4px;
+}
+
+/* ------------------------------------------------------------------------
+   15. REDUCED MOTION — kill animations
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .animate-*,
+  [class^="animate-"],
+  [class*=" animate-"] {
+    animation: none !important;
+  }
+  .reveal,
+  .reveal-stagger > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .spinner {
+    animation: none;
+  }
+  .skeleton {
+    animation: none;
+    background: var(--color-neutral-200);
+  }
+  .shimmer-bar {
+    animation: none;
+    background: var(--color-neutral-300);
+  }
+  .ripple {
+    display: none;
+  }
+  .toggle-thumb {
+    transition: none;
+  }
+  .accordion-content {
+    transition: none;
+  }
+  .card-flip-inner {
+    transition: none;
+  }
+}

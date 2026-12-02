@@ -1,0 +1,220 @@
+/* ==========================================================================
+   MAIN STREET — COMPONENT: ACCESSIBILITY
+   ==========================================================================
+   WCAG 2.1 AA enhancements: focus-visible rings, skip-link, reduced-motion
+   fallbacks, high-contrast helpers, screen-reader-only content, and
+   keyboard navigation polish. These layer on top of reset.css and are
+   theme-aware.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   01. FOCUS VISIBLE (strong, visible focus indicator)
+   ------------------------------------------------------------------------ */
+*:focus-visible {
+  outline: var(--focus-outline-width) solid var(--color-focus-outline);
+  outline-offset: var(--focus-outline-offset);
+  border-radius: var(--radius-sm);
+}
+*:focus-visible:not(:focus) { outline: none; } /* safety for older browsers */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  z-index: var(--z-above);
+}
+
+/* Focus ring utility (applies ring without outline) */
+.focus-ring {
+  position: relative;
+}
+.focus-ring::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--focus-outline-offset));
+  border: var(--focus-outline-width) solid var(--color-focus-ring);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+.focus-ring:focus-visible::after { opacity: 1; }
+
+/* ------------------------------------------------------------------------
+   02. SKIP LINK
+   ------------------------------------------------------------------------ */
+.skip-link {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: var(--z-tooltip);
+  background: var(--color-primary-600);
+  color: #ffffff;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  transform: translatey(calc(-100% - 2px));
+  transition: transform var(--duration-fast) var(--ease-standard);
+  box-shadow: var(--shadow-lg);
+  border: 2px solid var(--color-primary-600);
+}
+.skip-link:focus {
+  transform: translatey(0);
+}
+
+/* ------------------------------------------------------------------------
+   03. SCREEN-READER ONLY
+   ------------------------------------------------------------------------ */
+.visually-hidden,
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.visually-hidden:focusable,
+.sr-only:focusable {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: inherit;
+  margin: inherit;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* ------------------------------------------------------------------------
+   04. REDUCED MOTION (central, theme-aware)
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal,
+  .reveal-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .reveal-stagger.revealed > * { opacity: 1; transform: none; }
+  .spinner,
+  .skeleton,
+  .shimmer-bar,
+  .float-item,
+  .ripple,
+  .toggle-thumb,
+  .accordion-content,
+  .card-flip-inner,
+  .modal__container,
+  .drawer-panel,
+  .popover,
+  .toast {
+    animation: none !important;
+    transition: none !important;
+  }
+  .skeleton { background: var(--color-neutral-200); }
+  .shimmer-bar { background: var(--color-neutral-300); }
+  [data-theme="dark"] .skeleton { background: var(--color-neutral-800); }
+}
+
+/* ------------------------------------------------------------------------
+   05. HIGH-CONTRAST HELPERS
+   ------------------------------------------------------------------------ */
+@media (forced-colors: active) {
+  * {
+    forced-color-adjust: none;
+  }
+  a, button, input, select, textarea {
+    forced-color-adjust: auto;
+  }
+  .btn,
+  .icon-button,
+  .form-control {
+    border: 2px solid CanvasText;
+  }
+  .alert,
+  .banner,
+  .card,
+  .modal__container,
+  .drawer-panel {
+    border: 2px solid CanvasText;
+  }
+  .focus-ring:focus-visible::after {
+    border-color: Highlight;
+  }
+}
+
+/* ------------------------------------------------------------------------
+   06. CONTRAST UTILITIES (explicit AA/AAA pairings)
+   ------------------------------------------------------------------------ */
+.contrast--high {
+  color: var(--color-neutral-900);
+  background: var(--color-neutral-50);
+}
+[data-theme="dark"] .contrast--high {
+  color: var(--color-neutral-50);
+  background: var(--color-neutral-900);
+}
+.contrast--medium {
+  color: var(--color-neutral-700);
+  background: var(--color-neutral-100);
+}
+[data-theme="dark"] .contrast--medium {
+  color: var(--color-neutral-300);
+  background: var(--color-neutral-800);
+}
+
+/* ------------------------------------------------------------------------
+   07. KEYBOARD NAVIGATION POLISH
+   ------------------------------------------------------------------------ */
+:focus {
+  outline: none; /* we use focus-visible instead */
+}
+[role="button"],
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+/* Skip redundant title attributes (use aria-label instead) */
+[title]::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translatex(-50%);
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-neutral-900);
+  color: #ffffff;
+  font-size: var(--font-size-xs);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+  z-index: var(--z-tooltip);
+  margin-bottom: var(--space-2);
+}
+[data-theme="dark"] [title]::after { background: var(--color-neutral-800); }
+[title]:hover::after,
+[title]:focus::after { opacity: 1; }
+
+/* ------------------------------------------------------------------------
+   08. BRACE MARKER
+   ------------------------------------------------------------------------ */

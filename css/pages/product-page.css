@@ -1,0 +1,244 @@
+/* ==========================================================================
+   MAIN STREET — PAGE: PRODUCT DETAIL
+   ==========================================================================
+   Product detail page: gallery layout, purchase panel, related products,
+   and the add-to-cart micro-interaction. BEM: .product-page, .purchase.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   01. PRODUCT PAGE ROOT
+   ------------------------------------------------------------------------ */
+.product-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* ------------------------------------------------------------------------
+   02. PURCHASE PANEL (sticky)
+   ------------------------------------------------------------------------ */
+.purchase {
+  position: sticky;
+  top: 100px;
+}
+@media (min-width: 1024px) {
+  .purchase { top: var(--header-height); }
+}
+@media (max-width: 1023px) {
+  .purchase { position: static; top: 0; }
+}
+.purchase__card {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-lg);
+}
+.purchase__shop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.purchase__shop__logo {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid var(--color-border);
+}
+.purchase__shop__name {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-800);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+.purchase__shop__pickup {
+  font-size: var(--font-size-xs);
+  color: var(--color-success-600);
+  margin-left: auto;
+  font-weight: var(--font-weight-medium);
+}
+[data-theme="dark"] .purchase__shop__name { color: var(--color-neutral-200); }
+[data-theme="dark"] .purchase__shop__pickup { color: var(--color-success-500); }
+
+.purchase__title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-900;
+  margin: 0 0 var(--space-1) 0;
+  line-height: var(--line-height-snug);
+}
+[data-theme="dark"] .purchase__title { color: var(--color-neutral-100); }
+.purchase__desc {
+  font-size: var(--font-size-xs);
+  color: var(--color-neutral-500);
+  margin: 0 0 var(--space-4) 0;
+}
+[data-theme="dark"] .purchase__desc { color: var(--color-neutral-400); }
+
+.purchase__price {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-900);
+  margin: 0 0 var(--space-4) 0;
+  line-height: var(--line-height-tight);
+}
+[data-theme="dark"] .purchase__price { color: var(--color-neutral-100); }
+
+.purchase__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.purchase__qty-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.purchase__qty-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-body);
+  color: var(--color-neutral-600);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+.purchase__qty-btn:hover {
+  border-color: var(--color-primary-400);
+  color: var(--color-primary-600);
+  background: var(--color-bg-hover);
+}
+.purchase__qty-input {
+  width: 48px;
+  height: 36px;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+.purchase__submit {
+  font-size: var(--font-size-lg);
+  padding: var(--space-4) var(--space-6);
+}
+
+/* ------------------------------------------------------------------------
+   03. PICKUP OPTIONS
+   ------------------------------------------------------------------------ */
+.purchase__pickup {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-5);
+  margin-top: var(--space-4);
+}
+.purchase__pickup__title {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-neutral-400);
+  margin: 0 0 var(--space-3) 0;
+}
+.purchase__pickup__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.purchase__pickup__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.purchase__pickup__option label {
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-700);
+  cursor: pointer;
+  margin: 0;
+}
+[data-theme="dark"] .purchase__pickup__option label { color: var(--color-neutral-300); }
+
+/* ------------------------------------------------------------------------
+   04. NO FEE CALLOUT
+   ------------------------------------------------------------------------ */
+.purchase__no-fee {
+  margin-top: var(--space-6);
+  padding: var(--space-4);
+  background: var(--color-success-50);
+  border: 1px solid var(--color-success-200);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.purchase__no-fee__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--color-success-600);
+  margin-top: 2px;
+}
+.purchase__no-fee__body { flex: 1; min-width: 0; }
+.purchase__no-fee__title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-success-700);
+  margin: 0;
+}
+.purchase__no-fee__desc {
+  font-size: var(--font-size-xs);
+  color: var(--color-success-600);
+  margin: var(--space-1) 0 0 0;
+}
+[data-theme="dark"] .purchase__no-fee { background: rgba(16, 185, 129, 0.1); }
+[data-theme="dark"] .purchase__no-fee__title { color: var(--color-success-400); }
+[data-theme="dark"] .purchase__no-fee__desc { color: var(--color-success-400); }
+[data-theme="dark"] .purchase__no-fee { border-color: var(--color-success-900); }
+
+/* ------------------------------------------------------------------------
+   05. RELATED PRODUCTS
+   ------------------------------------------------------------------------ */
+.product-page .related__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-6);
+}
+.product-page .related__title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-neutral-400);
+  margin: 0;
+}
+.product-page .related__see {
+  font-size: var(--font-size-xs);
+  color: var(--color-primary-600);
+  text-decoration: none;
+  font-weight: var(--font-weight-medium);
+}
+.product-page .related__see:hover { text-decoration: underline; }
+
+/* ------------------------------------------------------------------------
+   06. CARD FLIP HOVER HINT
+   ------------------------------------------------------------------------ */
+.flip-hint {
+  font-size: var(--font-size-2xs);
+  color: var(--color-neutral-500);
+  text-align: center;
+  margin-top: var(--space-2);
+  font-style: italic;
+}
+[data-theme="dark"] .flip-hint { color: var(--color-neutral-500); }
+
+/* ------------------------------------------------------------------------
+   07. BRACE MARKER
+   ------------------------------------------------------------------------ */

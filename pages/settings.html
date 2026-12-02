@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings &bull; Main Street</title>
+  <link rel="preload" as="style" href="../css/main.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/main.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/dark.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/dark.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/high-contrast.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/high-contrast.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/brand-warm-bakery.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-village-pharmacy.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-rustic-hardware.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-fresh-market.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-civic-blue.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="font" href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" crossorigin>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="../index.html" class="logo" aria-label="Main Street home">
+        <span class="logo-mark">M</span><span>Main Street</span>
+      </a>
+      <a href="pages/profile.html" class="btn btn--ghost btn--sm">Back to profile</a>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <div class="drawer" id="main-drawer">
+    <div class="drawer-header"><span class="font-semibold">Menu</span><button class="drawer-close" id="drawer-close">&#215;</button></div>
+    <nav class="drawer-nav">
+      <a href="../index.html" class="nav-list__link">Home</a>
+      <a href="pages/profile.html" class="nav-list__link">Profile</a>
+      <a href="pages/settings.html" class="nav-list__link nav-list__link--active">Settings</a>
+      <a href="pages/help-center.html" class="nav-list__link">Help</a>
+    </nav>
+  </div>
+
+  <main id="main-content" class="site-main container py-10">
+    <nav class="breadcrumbs reveal mb-8">
+      <a href="../index.html">Main Street</a>
+      <span class="breadcrumbs-separator">/</span>
+      <span class="breadcrumbs-current">Settings</span>
+    </nav>
+
+    <div class="grid grid-cols-1 gap-8">
+      <!-- Appearance -->
+      <section class="card reveal">
+        <div class="card__body p-6">
+          <div class="flex justify-between items-baseline mb-6">
+            <div>
+              <h2 class="heading-3">Appearance</h2>
+              <p class="text-neutral-500 text-sm">Theme, color scheme, and display preferences.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+            <div class="form-field">
+              <label class="form-label">Color theme</label>
+              <div class="flex gap-3">
+                <button class="theme-toggle w-12 h-12 rounded-xl border-2 border-neutral-300 flex items-center justify-center" data-theme="light" style="background:#ffffff;" title="Light">
+                  <svg class="w-5 h-5 text-neutral-600" viewBox="0 0 24 24"><path d="M12 3c1.495 0 2.93.206 4.327.574l1.46-1.46C17.198 1.949 16.48 1 16 1s-1.198.949-1.767 1.414l-1.46-1.46C12.93 3.206 12 3.495 12 5zM3 12l1.46 1.46C4.949 14.802 6 15.52 6 16s-.949 1.198-1.414 1.767L3 18.539V12zM18.539 18.539C18.051 19.051 17.48 19 17 19s-1.198-.949-1.767-1.414l1.46-1.46C16.206 14.93 16 15.495 16 17h-2.539L17 16zM5.539 5.539C6.027 6.027 6.5 6.745 6.5 7s-.473.973-.96 1.46L4.079 7.46C4.557 6.949 5 6.48 5 6s-.449-.949-.918-1.414L5.539 5.539zM21 12a9 9 0 11-18 0 9 9 0 0118 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="theme-toggle w-12 h-12 rounded-xl border-2 border-neutral-300 flex items-center justify-center" data-theme="dark" style="background:#0f172a;" title="Dark">
+                  <svg class="w-5 h-5 text-slate-300" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="theme-toggle w-12 h-12 rounded-xl border-2 border-neutral-300 flex items-center justify-center" data-theme="high-contrast" style="background:#000;color:#fff;" title="High contrast">
+                  <span class="w-5 h-5 block border-2 border-current rounded-sm"></span>
+                </button>
+              </div>
+              <p class="form-hint text-xs mt-2">Light, dark, high-contrast, or shop brand theme.</p>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Shop brand theme</label>
+              <div class="flex gap-3">
+                <button class="theme-toggle w-12 h-12 rounded-xl border-2 border-neutral-300" data-theme="brand-warm-bakery" style="background:#fff7ed;" title="Warm Bakery"></button>
+                <button class="theme-toggle w-12 h-12 rounded-xl border-2 border-neutral-300" data-theme="brand-village-pharmacy" style="background:#f0fdf4;" title="Village Pharmacy"></button>
+                <button class="theme-toggle w-12 h-12 rounded-xl border-2 border-neutral-300" data-theme="brand-rustic-hardware" style="background:#f5f5f4;" title="Rustic Hardware"></button>
+                <button class="theme-toggle w-12 h-12 rounded-xl border-2 border-neutral-300" data-theme="brand-fresh-market" style="background:#ffffff;" title="Fresh Market"></button>
+                <button class="theme-toggle w-12 h-12 rounded-xl border-2 border-neutral-300" data-theme="brand-civic-blue" style="background:#eff6ff;" title="Civic Blue"></button>
+              </div>
+              <p class="form-hint text-xs mt-2">Applied to your public storefront.</p>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label">Reduce motion</label>
+            <div class="form-toggle">
+              <input type="checkbox" id="reduce-motion">
+              <span class="form-toggle-track"></span>
+              <span class="form-toggle-thumb"></span>
+            </div>
+            <p class="form-hint">Respects system preference by default.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notifications -->
+      <section class="card reveal reveal-delay-1">
+        <div class="card__body p-6">
+          <h2 class="heading-3 mb-6">Notifications</h2>
+          <div class="space-y-4">
+            <label class="form-checkbox block cursor-pointer">
+              <input type="checkbox" id="order-alerts" checked>
+              <span class="form-checkbox__marker"></span>
+              <div>
+                <div class="font-medium">Order alerts</div>
+                <div class="text-xs text-neutral-500">Get notified when a customer places an order.</div>
+              </div>
+            </label>
+            <label class="form-checkbox block cursor-pointer mt-4">
+              <input type="checkbox" id="pickup-reminders">
+              <span class="form-checkbox__marker"></span>
+              <div>
+                <div class="font-medium">Pickup reminders</div>
+                <div class="text-xs text-neutral-500">SMS reminders before scheduled pickups.</div>
+              </div>
+            </label>
+            <label class="form-checkbox block cursor-pointer mt-4">
+              <input type="checkbox" id="weekly-digest" checked>
+              <span class="form-checkbox__marker"></span>
+              <div>
+                <div class="font-medium">Weekly digest</div>
+                <div class="text-xs text-neutral-500">Sales summary every Monday.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Danger zone -->
+      <section class="card reveal reveal-delay-2 border border-error-100 bg-error-50/30">
+        <div class="card__body p-6">
+          <h2 class="heading-3 text-error-700 mb-6">Danger zone</h2>
+          <div class="space-y-4">
+            <div>
+              <div class="font-medium text-error-700">Close shop</div>
+              <div class="text-xs text-error-600 mb-3">Temporarily unpublish your storefront. Orders will be disabled.</div>
+              <button class="btn btn--ghost text-error-600 hover:bg-error-50">Close shop</button>
+            </div>
+            <div class="pt-4 border-t border-error-200">
+              <div class="font-medium text-error-700">Delete account</div>
+              <div class="text-xs text-error-600 mb-3">Permanently remove your shop and data. Cannot be undone.</div>
+              <button class="btn btn--danger text-sm">Delete account</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer border-t border-neutral-200 bg-neutral-50">
+    <div class="container py-8 text-center">
+      <p class="text-xs text-neutral-400">&copy; 2026 Main Street Community Commerce Co-op.</p>
+    </div>
+  </footer>
+
+  <script src="../js/theme-toggle.js"></script>
+  <script src="../js/main.js"></script>
+  <script type="module" src="../js/app/boot.js"></script>
+</body>
+</html>

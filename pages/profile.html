@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &bull; Main Street</title>
+  <link rel="preload" as="style" href="../css/main.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/main.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/dark.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/dark.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/high-contrast.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/high-contrast.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/brand-warm-bakery.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-village-pharmacy.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-rustic-hardware.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-fresh-market.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-civic-blue.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="font" href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" crossorigin>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="../index.html" class="logo" aria-label="Main Street home">
+        <span class="logo-mark">M</span><span>Main Street</span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-button mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="main-drawer">
+          <span class="bar"></span>
+        </button>
+        <button class="theme-toggle btn btn--icon btn--sm" id="theme-toggle" aria-label="Switch theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <div class="drawer" id="main-drawer">
+    <div class="drawer-header"><span class="font-semibold">Menu</span><button class="drawer-close" id="drawer-close">&#215;</button></div>
+    <nav class="drawer-nav">
+      <a href="../index.html" class="nav-list__link">Home</a>
+      <a href="pages/dashboard.html" class="nav-list__link">Dashboard</a>
+      <a href="pages/profile.html" class="nav-list__link nav-list__link--active">Profile</a>
+      <a href="pages/settings.html" class="nav-list__link">Settings</a>
+      <a href="pages/help-center.html" class="nav-list__link">Help</a>
+    </nav>
+  </div>
+
+  <main id="main-content" class="site-main container py-10">
+    <nav class="breadcrumbs reveal mb-8">
+      <a href="../index.html">Main Street</a>
+      <span class="breadcrumbs-separator">/</span>
+      <span class="breadcrumbs-current">Profile</span>
+    </nav>
+
+    <div class="grid grid-cols-1 grid-cols-lg-3 gap-8">
+      <!-- Profile card -->
+      <aside class="lg:col-span-1">
+        <div class="card reveal">
+          <div class="card__body text-center p-6">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&q=80" alt="Profile photo" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4 border-primary-100 shadow-md">
+            <div class="font-semibold text-lg">Ada Lovelace</div>
+            <p class="text-xs text-neutral-500 mb-4">Shop owner &mdash; Miller&rsquo;s Bakery</p>
+            <button class="btn btn--primary btn--block mb-3">Edit profile</button>
+            <button class="btn btn--ghost btn--block">Change password</button>
+          </div>
+        </div>
+
+        <div class="card mt-6 reveal reveal-delay-1">
+          <div class="card__body">
+            <h3 class="heading-4 mb-3">Shop membership</h3>
+            <table class="table w-full" style="margin:0;font-size:var(--font-size-sm);">
+              <tbody>
+                <tr><td class="text-neutral-500 border-0" style="width:50%">Role</td><td class="border-0">Owner</td></tr>
+                <tr><td class="text-neutral-500 border-0">Joined</td><td class="border-0">Mar 14, 2024</td></tr>
+                <tr><td class="text-neutral-500 border-0">Orders fulfilled</td><td class="border-0">142</td></tr>
+                <tr><td class="text-neutral-500 border-0">Platform fees paid</td><td class="border-0 text-success-600 font-semibold">$0.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Activity feed -->
+      <section class="lg:col-span-2">
+        <div class="card reveal">
+          <div class="card__body p-0">
+            <div class="activity-feed__header">
+              <div class="activity-feed__title">Recent activity</div>
+              <a href="#" class="activity-feed__view-all">View all</a>
+            </div>
+            <ul class="activity-feed__list">
+              <li class="activity-item">
+                <div class="activity-item__avatar">
+                  <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&q=80" alt="Ada" class="w-full h-full object-cover rounded-full">
+                </div>
+                <div class="activity-item__body">
+                  <div class="activity-item__title">Order #1042 fulfilled</div>
+                  <div class="activity-item__meta">Customer picked up Country Sourdough Loaf &bull; 2h ago</div>
+                </div>
+              </li>
+              <li class="activity-item">
+                <div class="activity-item__avatar">
+                  <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&q=80" alt="Ada" class="w-full h-full object-cover rounded-full">
+                </div>
+                <div class="activity-item__body">
+                  <div class="activity-item__title">New review received</div>
+                  <div class="activity-item__meta">5 stars for Almond Croissant &bull; 5h ago</div>
+                </div>
+              </li>
+              <li class="activity-item">
+                <div class="activity-item__avatar">
+                  <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&q=80" alt="Ada" class="w-full h-full object-cover rounded-full">
+                </div>
+                <div class="activity-item__body">
+                  <div class="activity-item__title">Product added</div>
+                  <div class="activity-item__meta">Cardamom Morning Buns &bull; 1d ago</div>
+                </div>
+              </li>
+              <li class="activity-item">
+                <div class="activity-item__avatar">
+                  <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&q=80" alt="Ada" class="w-full h-full object-cover rounded-full">
+                </div>
+                <div class="activity-item__body">
+                  <div class="activity-item__title">Shop theme changed</div>
+                  <div class="activity-item__meta">Switched to &ldquo;Warm Bakery&rdquo; &bull; 2d ago</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer border-t border-neutral-200 bg-neutral-50">
+    <div class="container py-8 text-center">
+      <p class="text-xs text-neutral-400">&copy; 2026 Main Street Community Commerce Co-op.</p>
+    </div>
+  </footer>
+
+  <script src="../js/theme-toggle.js"></script>
+  <script src="../js/main.js"></script>
+  <script type="module" src="../js/app/boot.js"></script>
+</body>
+</html>

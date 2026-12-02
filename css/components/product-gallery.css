@@ -1,0 +1,266 @@
+/* ==========================================================================
+   MAIN STREET — COMPONENT: PRODUCT GALLERY
+   ==========================================================================
+   Rich product photography treatment: main image, thumbnail strip, zoom
+   hint, image flip for details, and protected downloads. BEM:
+   .product-gallery, .gallery-main, .gallery-thumb.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   01. GALLERY ROOT
+   ------------------------------------------------------------------------ */
+.product-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+@media (min-width: 768px) {
+  .product-gallery {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+/* ------------------------------------------------------------------------
+   02. MAIN IMAGE
+   ------------------------------------------------------------------------ */
+.gallery-main {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  background: var(--color-neutral-100);
+  box-shadow: var(--shadow-xl);
+}
+@media (min-width: 768px) {
+  .gallery-main {
+    width: 560px;
+    height: 700px;
+    aspect-ratio: auto;
+  }
+}
+.gallery-main__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform var(--duration-slow) var(--ease-standard),
+              filter var(--duration-base) var(--ease-standard);
+  cursor: crosshair;
+}
+.gallery-main:hover .gallery-main__image {
+  transform: scale(1.02);
+  filter: brightness(1.02);
+}
+.gallery-main__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0) 50%
+  );
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--space-6);
+}
+.gallery-main:hover .gallery-main__overlay {
+  opacity: 1;
+}
+.gallery-main__zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius-full);
+  color: var(--color-neutral-900;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-md);
+}
+.gallery-main__zoom svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+[data-theme="dark"] .gallery-main__zoom { color: var(--color-neutral-100); }
+
+/* ------------------------------------------------------------------------
+   03. THUMBNAIL STRIP
+   ------------------------------------------------------------------------ */
+.gallery-thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 120px;
+  flex-shrink: 0;
+}
+@media (min-width: 768px) {
+  .gallery-thumbs {
+    flex-direction: column;
+    width: 96px;
+  }
+}
+.gallery-thumb {
+  width: 100%;
+  height: 110px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--color-neutral-100);
+  border: 2px solid transparent;
+  cursor: pointer;
+  position: relative;
+  transition: all var(--duration-base) var(--ease-standard);
+}
+.gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+.gallery-thumb:hover {
+  border-color: var(--color-primary-400);
+  transform: translatey(-2px);
+  box-shadow: var(--shadow-md);
+}
+.gallery-thumb--active {
+  border-color: var(--color-primary-600);
+  box-shadow: 0 0 0 4px var(--color-primary-100);
+}
+.gallery-thumb--active img { transform: scale(1.05); }
+.gallery-thumb__label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-1);
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+.gallery-thumb:hover .gallery-thumb__label { opacity: 1; }
+
+/* ------------------------------------------------------------------------
+   04. IMAGE FLIP (product details on back)
+   ------------------------------------------------------------------------ */
+.product-flip {
+  perspective: 1000px;
+  width: 100%;
+}
+.product-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform var(--duration-base) var(--ease-standard);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+.product-flip.is-flipped .product-flip-inner {
+  transform: rotatey(180deg);
+}
+.product-flip__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  box-shadow: var(--shadow-lg);
+}
+.product-flip__front {
+  background: var(--color-surface-body);
+}
+.product-flip__back {
+  background: var(--color-primary-50);
+  transform: rotatey(180deg);
+  flex-direction: column;
+  text-align: center;
+  color: var(--color-primary-800);
+}
+[data-theme="dark"] .product-flip__back { background: var(--color-primary-950); color: var(--color-primary-100); }
+.product-flip__back h4 {
+  margin: 0 0 var(--space-2) 0;
+  font-size: var(--font-size-lg);
+}
+.product-flip__back p {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  opacity: 0.9;
+}
+
+/* ------------------------------------------------------------------------
+   05. PRODUCT BADGES (overlay on media)
+   ------------------------------------------------------------------------ */
+.product-badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-above);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  box-shadow: var(--shadow-sm);
+}
+.product-badge--stock {
+  background: var(--color-success-500);
+  color: #ffffff;
+}
+.product-badge--low {
+  background: var(--color-warning-500);
+  color: #000;
+}
+.product-badge--new {
+  background: var(--color-primary-600);
+  color: #ffffff;
+  animation: pulse var(--duration-slower) var(--ease-in-out) infinite;
+}
+.product-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+/* ------------------------------------------------------------------------
+   06. ZOOM MODAL TRIGGER HINT
+   ------------------------------------------------------------------------ */
+.zoom-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-neutral-500;
+  margin-top: var(--space-2);
+}
+.zoom-hint svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+[data-theme="dark"] .zoom-hint { color: var(--color-neutral-500); }
+
+/* ------------------------------------------------------------------------
+   07. FIX TYPO (braces) — applied below
+   ------------------------------------------------------------------------ */

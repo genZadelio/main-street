@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard &bull; Main Street</title>
+  <meta name="description" content="Merchant dashboard for Main Street — manage inventory, orders, and shop identity.">
+  <link rel="preload" as="style" href="../css/main.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/main.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/dark.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/dark.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/high-contrast.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/high-contrast.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/brand-warm-bakery.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-village-pharmacy.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-rustic-hardware.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-fresh-market.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-civic-blue.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="font" href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" crossorigin>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="../index.html" class="logo" aria-label="Main Street home">
+        <span class="logo-mark">M</span><span>Main Street</span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-button mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="main-drawer">
+          <span class="bar"></span>
+        </button>
+        <button class="theme-toggle btn btn--icon btn--sm" id="theme-toggle" aria-label="Switch theme" title="Switch theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-button position-relative" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 01-3.46 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="cart-badge" style="top:-4px;right:-4px;">3</span>
+        </button>
+        <button class="icon-button" aria-label="Profile">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&q=80" alt="Profile" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--color-border);">
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <div class="drawer" id="main-drawer">
+    <div class="drawer-header">
+      <span class="font-semibold">Main Street</span>
+      <button class="drawer-close" id="drawer-close">&#215;</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="dashboard.html" class="nav-list__link nav-list__link--active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M3 15h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Dashboard</a>
+      <a href="shop-detail.html" class="nav-list__link"><svg viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> My Shop</a>
+      <a href="#" class="nav-list__link"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Orders</a>
+      <a href="#" class="nav-list__link"><svg viewBox="0 0 24 24"><path d="M9 19v-5a2 2 0 012-2h8a2 2 0 012 2v5M4 13v1a2 2 0 002 2h6a2 2 0 002-2v-1M9 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Inventory</a>
+      <a href="pages/settings.html" class="nav-list__link"><svg viewBox="0 0 24 24"><path d="M12.222 2.222h.01v7.055a2 2 0 01-2 2H4.084a2 2 0 01-2-2V2.222h7.055zM12 13a2 2 0 11-4 0 2 2 0 014 0zM13 20V10m.32 4.262a4 4 0 01-1.595 5.738c-.502.181-1.017.274-1.523.274a4 4 0 01-4-4v-2.5a4 4 0 011.523-2.738c.707-.215 1.472-.35 2.248-.35 1.565 0 3.03.37 4.361.997m-3.996-.438a4 4 0 00-1.595-5.738c-.502-.181-1.017-.274-1.523-.274a4 4 0 00-4 4v2.5a4 4 0 001.523 2.738c.707.215 1.472.35 2.248.35 1.565 0 3.03-.37 4.361-.997m7.5 0v-2.5a4 4 0 00-1.523-2.738c-.707-.215-1.472-.35-2.248-.35-1.565 0-3.03.37-4.361.997m3.996.438v2.5c0 .552-.094 1.063-.274 1.523a4 4 0 01-5.738 1.595c-.181-.502-.274-1.017-.274-1.523v-2.5c0-.552.094-1.063.274-1.523a4 4 0 015.738-1.595c.181.502.274 1.063.274 1.523z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Settings</a>
+      <a href="#" class="nav-list__link"><svg viewBox="0 0 24 24"><path d="M9 21v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6m0-3V9a2 2 0 012-2h2a2 2 0 012 2v3m-3 5v-6m0 0V9a2 2 0 012-2h2a2 2 0 012 2v3m-3 5v-3m0 0v3a2 2 0 002-2h2a2 2 0 002-2v-3m0 0v3a2 2 0 012-2h2a2 2 0 012 2v-3m0 0v3a2 2 0 002-2h2a2 2 0 002-2v-3m0 0v3a2 2 0 012-2h2a2 2 0 012 2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Analytics</a>
+    </nav>
+    <div class="drawer-actions">
+      <button class="btn btn--ghost btn--block">Help center</button>
+      <a href="#" class="btn btn--secondary btn--block">Sign out</a>
+    </div>
+  </div>
+
+  <main id="main-content" class="site-main container py-12">
+    <div class="grid grid-cols-1 grid-cols-lg-4 gap-8">
+      <aside class="sidebar lg:col-span-1">
+        <div class="sidebar-section">
+          <p class="sidebar-title">Shop identity</p>
+          <div class="text-center mb-4">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=96&q=80" alt="Shop logo" class="w-24 h-24 rounded-xl mx-auto mb-3 object-cover border border-neutral-200 shadow-sm">
+            <div class="font-semibold">Miller&rsquo;s Bakery</div>
+            <p class="text-xs text-neutral-500">Bakery &bull; Est. 1984</p>
+          </div>
+          <button class="btn btn--ghost btn--block mb-3" style="font-size:var(--font-size-sm);">Edit shop profile</button>
+          <button class="btn btn--secondary btn--block" style="font-size:var(--font-size-sm);">Change theme</button>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Quick actions</p>
+          <a href="#" class="nav-list__link"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> New product</a>
+          <a href="#" class="nav-list__link"><svg viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Fulfill orders</a>
+          <a href="#" class="nav-list__link"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l7 7m0 0l7-7m-7 7v-11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Reports</a>
+        </div>
+      </aside>
+
+      <section class="lg:col-span-3 space-y-8">
+        <div class="flex flex-col lg:flex-row justify-between items-end gap-4">
+          <div>
+            <h2 class="heading-2">Overview</h2>
+            <p class="text-neutral-500">Last 30 days &bull; All channels</p>
+          </div>
+          <div class="flex gap-3">
+            <button class="btn btn--ghost btn--sm">Export CSV</button>
+            <button class="btn btn--primary btn--sm">New order</button>
+          </div>
+        </div>
+
+        <!-- Stat cards -->
+        <div class="grid grid-cols-1 grid-cols-sm-2 grid-cols-lg-4 gap-4">
+          <div class="card card--stat reveal">
+            <div class="stat__label">Total sales</div>
+            <div class="stat__value">$12,450</div>
+            <div class="stat__delta stat__delta--up"><span>&#9650;</span> 12% vs last month</div>
+          </div>
+          <div class="card card--stat reveal reveal-delay-1">
+            <div class="stat__label">Orders</div>
+            <div class="stat__value">284</div>
+            <div class="stat__delta stat__delta--up"><span>&#9650;</span> 8% vs last month</div>
+          </div>
+          <div class="card card--stat reveal reveal-delay-2">
+            <div class="stat__label">Pickups ready</div>
+            <div class="stat__value">17</div>
+            <div class="stat__delta stat__delta--warning"><span>&#9660;</span> 3 today</div>
+          </div>
+          <div class="card card--stat reveal reveal-delay-3">
+            <div class="stat__label">Platform fee</div>
+            <div class="stat__value text-error">$0</div>
+            <div class="stat__delta stat__delta--neutral">Kept 100%</div>
+          </div>
+        </div>
+
+        <!-- Recent orders table -->
+        <div class="card reveal">
+          <div class="card__body p-0">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th class="sortable">Order #</th>
+                    <th class="sortable">Customer</th>
+                    <th class="sortable">Date</th>
+                    <th class="sortable">Items</th>
+                    <th class="sortable">Total</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#1042</td>
+                    <td>A. Rivera</td>
+                    <td>Today, 10:14</td>
+                    <td>3</td>
+                    <td>$42.50</td>
+                    <td><span class="table-badge table-badge--paid">Paid</span></td>
+                    <td class="table-actions">
+                      <button class="btn--icon" title="View"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#1041</td>
+                    <td>M. Chen</td>
+                    <td>Today, 09:30</td>
+                    <td>2</td>
+                    <td>$18.00</td>
+                    <td><span class="table-badge table-badge--pending">Pending</span></td>
+                    <td class="table-actions">
+                      <button class="btn--icon" title="View"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#1040</td>
+                    <td>S. Okonkwo</td>
+                    <td>Yesterday</td>
+                    <td>5</td>
+                    <td>$67.00</td>
+                    <td><span class="table-badge table-badge--shipped">Shipped</span></td>
+                    <td class="table-actions">
+                      <button class="btn--icon" title="View"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#1039</td>
+                    <td>J. Dubois</td>
+                    <td>Oct 22</td>
+                    <td>1</td>
+                    <td>$8.50</td>
+                    <td><span class="table-badge table-badge--delivered">Delivered</span></td>
+                    <td class="table-actions">
+                      <button class="btn--icon" title="View"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card__actions">
+              <a href="pages/data-table.html" class="btn btn--ghost btn--sm">View all orders</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart placeholder -->
+        <div class="card reveal reveal-delay-1">
+          <div class="card__body p-0">
+            <div class="chart-container reveal">
+              <div class="chart-container__title">Sales trend &bull; Last 30 days</div>
+              <div class="aspect-16-9 w-full bg-neutral-50 rounded-xl flex items-center justify-center text-neutral-400 text-sm">
+                Chart area &mdash; connect your analytics provider
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer border-t border-neutral-200 bg-neutral-50">
+    <div class="container py-8">
+      <p class="text-xs text-neutral-400 text-center">&copy; 2026 Main Street Community Commerce Co-op.</p>
+    </div>
+  </footer>
+
+  <script src="../js/theme-toggle.js"></script>
+  <script src="../js/main.js"></script>
+  <script type="module" src="../js/app/boot.js"></script>
+</body>
+</html>

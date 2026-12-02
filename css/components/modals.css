@@ -1,0 +1,346 @@
+/* ==========================================================================
+   MAIN STREET — COMPONENT: MODALS & DRAWERS
+   ==========================================================================
+   Modal dialogs, off-canvas drawers, popovers, tooltips. BEM:
+   .modal, .modal__overlay, .modal__container, .modal__header,
+   .modal__body, .modal__footer, .modal__close.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   01. MODAL OVERLAY
+   ------------------------------------------------------------------------ */
+.modal__overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-surface-backdrop);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-base) var(--ease-standard),
+              visibility var(--duration-base) var(--ease-standard);
+}
+.modal__overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+.modal__overlay--closing {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Close on backdrop click area */
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-modal);
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------------
+   02. MODAL CONTAINER
+   ------------------------------------------------------------------------ */
+.modal__container {
+  position: relative;
+  z-index: var(--z-modal);
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  background: var(--color-surface-body);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-2xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: scale(0.95) translatey(16px);
+  transition: opacity var(--duration-base) var(--ease-spring),
+              transform var(--duration-base) var(--ease-spring);
+  will-change: transform, opacity;
+}
+.modal__overlay.open .modal__container {
+  opacity: 1;
+  transform: scale(1) translatey(0);
+}
+
+/* Size variants */
+.modal--sm .modal__container { max-width: 400px; }
+.modal--lg .modal__container { max-width: 720px; }
+.modal--xl .modal__container { max-width: 960px; }
+.modal--full .modal__container {
+  max-width: 100%;
+  max-height: 100vh;
+  height: 100vh;
+  border-radius: 0;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------------
+   03. MODAL PARTS
+   ------------------------------------------------------------------------ */
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-6) var(--space-6) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+.modal__title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-900);
+  line-height: var(--line-height-snug);
+  margin: 0;
+}
+[data-theme="dark"] .modal__title { color: var(--color-neutral-100); }
+.modal__close {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-body);
+  color: var(--color-neutral-600);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+.modal__close:hover {
+  color: var(--color-error-500);
+  border-color: var(--color-error-300);
+  background: var(--color-error-50);
+}
+.modal__close:focus-visible {
+  outline: var(--focus-outline-width) solid var(--color-focus-outline);
+  outline-offset: 2px;
+}
+
+.modal__body {
+  padding: var(--space-6);
+  overflow-y: auto;
+  flex: 1;
+  color: var(--color-neutral-700);
+  line-height: var(--line-height-relaxed);
+}
+[data-theme="dark"] .modal__body { color: var(--color-neutral-300); }
+
+.modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-neutral-50);
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------------------
+   04. DRAWER (off-canvas panel)
+   ------------------------------------------------------------------------ */
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: var(--drawer-width);
+  height: 100vh;
+  background: var(--color-surface-body);
+  border-left: 1px solid var(--color-border);
+  box-shadow: var(--shadow-2xl);
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  transform: translatex(101%);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+.drawer-panel.open {
+  transform: translatex(0);
+}
+.drawer-panel--left {
+  left: 0;
+  right: auto;
+  border-left: none;
+  border-right: 1px solid var(--color-border);
+  transform: translatex(-101%);
+}
+.drawer-panel--left.open {
+  transform: translatex(0);
+}
+
+.drawer-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+.drawer-panel__title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-900);
+  margin: 0;
+}
+.drawer-panel__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-6);
+}
+.drawer-panel__footer {
+  padding: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-neutral-50);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+/* Drawer overlay */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-surface-backdrop);
+  backdrop-filter: blur(4px);
+  z-index: var(--z-modal);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+.drawer-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ------------------------------------------------------------------------
+   05. POPOVER
+   ------------------------------------------------------------------------ */
+.popover {
+  position: absolute;
+  z-index: var(--z-popover);
+  min-width: 160px;
+  background: var(--color-surface-body);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  padding: var(--space-3);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.95) translatey(8px);
+  transition: opacity var(--duration-base) var(--ease-standard),
+              transform var(--duration-base) var(--ease-standard),
+              visibility var(--duration-base) var(--ease-standard);
+}
+.popover.open {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1) translatey(0);
+}
+.popover__item {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-neutral-700);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+.popover__item:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-primary-600);
+}
+
+/* Popover arrow */
+.popover__arrow {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--color-surface-body);
+  border: 1px solid var(--color-border);
+  transform: rotate(45deg);
+  z-index: -1;
+}
+.popover--top .popover__arrow { bottom: -6px; left: 50%; transform: translatex(-50%) rotate(45deg); }
+.popover--bottom .popover__arrow { top: -6px; left: 50%; transform: translatex(-50%) rotate(45deg); }
+
+/* ------------------------------------------------------------------------
+   06. TOOLTIP
+   ------------------------------------------------------------------------ */
+.tooltip {
+  position: absolute;
+  z-index: var(--z-tooltip);
+  display: inline-block;
+}
+.tooltip__content {
+  position: absolute;
+  z-index: var(--z-tooltip);
+  max-width: 240px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-neutral-900);
+  color: #ffffff;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translatey(6px);
+  transition: opacity var(--duration-fast) var(--ease-standard),
+              transform var(--duration-fast) var(--ease-standard);
+  pointer-events: none;
+  white-space: normal;
+  line-height: var(--line-height-snug);
+}
+[data-theme="dark"] .tooltip__content { background: var(--color-neutral-800); }
+.tooltip--open .tooltip__content {
+  opacity: 1;
+  visibility: visible;
+  transform: translatey(0);
+}
+.tooltip__arrow {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--color-neutral-900);
+  transform: rotate(45deg);
+  z-index: -1;
+  top: -4px;
+  left: 50%;
+  transform: translatex(-50%) rotate(45deg);
+}
+[data-theme="dark"] .tooltip__arrow { background: var(--color-neutral-800); }
+
+/* ------------------------------------------------------------------------
+   07. REDUCED MOTION FOR MODALS/DRAWERS
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .modal__overlay,
+  .modal__container,
+  .drawer-panel,
+  .drawer-overlay,
+  .popover,
+  .tooltip__content {
+    transition: none;
+    animation: none;
+  }
+  .modal__overlay.open .modal__container {
+    transform: none;
+    opacity: 1;
+  }
+  .popover.open,
+  .tooltip--open .tooltip__content {
+    opacity: 1;
+    transform: none;
+  }
+}

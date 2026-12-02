@@ -1,0 +1,177 @@
+/* ==========================================================================
+   MAIN STREET — PAGE: CHECKOUT
+   ==========================================================================
+   Multi-step checkout: stepper, order summary panel, pickup scheduler,
+   payment selector, confirmation state. BEM: .checkout-page.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   01. CHECKOUT PAGE ROOT
+   ------------------------------------------------------------------------ */
+.checkout-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* ------------------------------------------------------------------------
+   02. FIELDSET / LEGEND STYLING
+   ------------------------------------------------------------------------ */
+.checkout-page fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.checkout-page legend {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-900);
+  margin-bottom: var(--space-4);
+  padding: 0;
+  width: auto;
+}
+[data-theme="dark"] .checkout-page legend { color: var(--color-neutral-100); }
+
+/* ------------------------------------------------------------------------
+   03. PICKUP TIME GRID
+   ------------------------------------------------------------------------ */
+.pickup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+.pickup-grid__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-body);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+  text-align: center;
+}
+.pickup-grid__slot:hover {
+  border-color: var(--color-primary-300);
+  background: var(--color-bg-hover);
+}
+.pickup-grid__slot--selected {
+  border-color: var(--color-primary-500);
+  background: var(--color-bg-selected);
+}
+.pickup-grid__slot__time {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-800);
+  font-size: var(--font-size-sm);
+}
+.pickup-grid__slot__label {
+  font-size: var(--font-size-xs);
+  color: var(--color-neutral-500;
+}
+[data-theme="dark"] .pickup-grid__slot__time { color: var(--color-neutral-200); }
+[data-theme="dark"] .pickup-grid__slot__label { color: var(--color-neutral-500); }
+[data-theme="dark"] .pickup-grid__slot { background: var(--color-neutral-800); }
+
+/* ------------------------------------------------------------------------
+   04. CONFIRMATION STATE
+   ------------------------------------------------------------------------ */
+.checkout-confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-16) var(--space-8);
+}
+.checkout-confirmation__badge {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-full);
+  background: var(--color-success-100);
+  color: var(--color-success-600);
+  display: grid;
+  place-items: center;
+  font-size: var(--font-size-6xl);
+  margin-bottom: var(--space-8);
+  box-shadow: var(--shadow-xl);
+  animation: pop-in var(--duration-spring) var(--ease-bounce);
+}
+.checkout-confirmation__title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-900);
+  margin: 0 0 var(--space-3) 0;
+  line-height: var(--line-height-tight);
+}
+[data-theme="dark"] .checkout-confirmation__title { color: var(--color-neutral-100); }
+.checkout-confirmation__subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-neutral-600);
+  margin: 0 0 var(--space-10) 0;
+  max-width: 52ch;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: var(--line-height-relaxed);
+}
+[data-theme="dark"] .checkout-confirmation__subtitle { color: var(--color-neutral-400); }
+
+.checkout-confirmation__receipt {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-4) var(--space-8);
+  width: 100%;
+  max-width: 480px;
+  margin-bottom: var(--space-8);
+}
+.checkout-confirmation__receipt__row {
+  display: contents;
+}
+.checkout-confirmation__receipt__label {
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-500);
+}
+.checkout-confirmation__receipt__value {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-800;
+  text-align: right;
+}
+.checkout-confirmation__receipt__row--grand {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-900;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-neutral-100);
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+}
+[data-theme="dark"] .checkout-confirmation__receipt__label { color: var(--color-neutral-500); }
+[data-theme="dark"] .checkout-confirmation__receipt__value { color: var(--color-neutral-300); }
+[data-theme="dark"] .checkout-confirmation__receipt__row--grand { color: var(--color-neutral-100); border-top-color: var(--color-neutral-800); }
+
+/* ------------------------------------------------------------------------
+   05. NO FEE BADGE (checkout)
+   ------------------------------------------------------------------------ */
+.checkout-no-fee {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--color-success-50);
+  color: var(--color-success-700);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  border: 1px solid var(--color-success-200);
+  margin-bottom: var(--space-6);
+}
+[data-theme="dark"] .checkout-no-fee { background: rgba(16, 185, 129, 0.1); border-color: var(--color-success-900); color: var(--color-success-400); }
+
+/* ------------------------------------------------------------------------
+   06. BRACE MARKER
+   ------------------------------------------------------------------------ */

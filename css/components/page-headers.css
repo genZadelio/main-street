@@ -1,0 +1,220 @@
+/* ==========================================================================
+   MAIN STREET — COMPONENT: PAGE HEADERS
+   ==========================================================================
+   Page header patterns: eyebrow + heading + description, breadcrumb
+   headers, action toolbars, and page title bars. BEM: .page-header,
+   .page-title, .page-actions.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   01. PAGE HEADER
+   ------------------------------------------------------------------------ */
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+.page-header__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-primary-600);
+}
+.page-header__eyebrow__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-600);
+  box-shadow: var(--shadow-sm);
+}
+.page-header__title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-900;
+  line-height: var(--line-height-tight);
+  margin: 0;
+  letter-spacing: var(--letter-spacing-tight);
+}
+[data-theme="dark"] .page-header__title { color: var(--color-neutral-100); }
+.page-header__desc {
+  font-size: var(--font-size-lg);
+  color: var(--color-neutral-600);
+  margin: 0;
+  max-width: 60ch;
+  line-height: var(--line-height-relaxed);
+}
+[data-theme="dark"] .page-header__desc { color: var(--color-neutral-400); }
+
+/* ------------------------------------------------------------------------
+   02. PAGE HEADER WITH ACTIONS
+   ------------------------------------------------------------------------ */
+.page-header--with-actions {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-6) var(--space-8);
+  background: var(--color-bg-hover);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-8);
+}
+@media (max-width: 639px) {
+  .page-header--with-actions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}
+.page-header--with-actions .page-header__title {
+  font-size: var(--font-size-xl);
+}
+.page-header--with-actions .page-header__desc { display: none; }
+.page-header__actions {
+  display: flex;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+@media (max-width: 639px) {
+  .page-header__actions {
+    margin-left: 0;
+    margin-top: var(--space-4);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+/* ------------------------------------------------------------------------
+   03. BREADCRUMB HEADER (combined)
+   ------------------------------------------------------------------------ */
+.breadcrumb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.breadcrumb-header__breadcrumbs { flex: 1; }
+.breadcrumb-header__title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-800);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-theme="dark"] .breadcrumb-header__title { color: var(--color-neutral-200); }
+
+/* ------------------------------------------------------------------------
+   04. SECTION NUMBERED HEADING
+   ------------------------------------------------------------------------ */
+.numbered-heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+.numbered-heading__num {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-100);
+  line-height: 1;
+}
+[data-theme="dark"] .numbered-heading__num { color: var(--color-neutral-800); }
+.numbered-heading__text {
+  display: flex;
+  flex-direction: column;
+}
+.numbered-heading__text h2 {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+}
+.numbered-heading__text p {
+  margin: var(--space-1) 0 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-500;
+}
+[data-theme="dark"] .numbered-heading__text p { color: var(--color-neutral-500); }
+
+/* ------------------------------------------------------------------------
+   05. PAGE ACTIONS (toolbar)
+   ------------------------------------------------------------------------ */
+.page-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.page-actions__primary .btn {
+  padding: var(--space-3) var(--space-5);
+}
+.page-actions__filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface-body);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-neutral-600;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+.page-actions__filter:hover {
+  border-color: var(--color-primary-400);
+  color: var(--color-primary-600);
+}
+.page-actions__filter svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+[data-theme="dark"] .page-actions__filter { color: var(--color-neutral-400); background: var(--color-neutral-800); border-color: var(--color-neutral-700); }
+
+/* ------------------------------------------------------------------------
+   06. HERO PAGE TITLE
+   ------------------------------------------------------------------------ */
+.page-hero-title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  text-align: center;
+  margin-bottom: var(--space-12);
+}
+.page-hero-title__kicker {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-secondary-600;
+}
+.page-hero-title__main {
+  font-family: var(--font-family-display);
+  font-size: clamp(var(--font-size-4xl), 6vw, var(--font-size-7xl));
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-900;
+  line-height: var(--line-height-tight);
+  margin: 0;
+}
+.page-hero-title__sub {
+  font-size: var(--font-size-lg);
+  color: var(--color-neutral-600);
+  max-width: 60ch;
+  margin: 0 auto;
+  line-height: var(--line-height-relaxed);
+}
+[data-theme="dark"] .page-hero-title__main { color: var(--color-neutral-100); }
+[data-theme="dark"] .page-hero-title__sub { color: var(--color-neutral-400); }
+[data-theme="dark"] .page-hero-title__kicker { color: var(--color-secondary-400); }
+
+/* ------------------------------------------------------------------------
+   07. BRACE MARKER
+   ------------------------------------------------------------------------ */

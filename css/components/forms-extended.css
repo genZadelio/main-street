@@ -1,0 +1,318 @@
+/* ==========================================================================
+   MAIN STREET — COMPONENT: FORMS EXTENDED
+   ==========================================================================
+   Additional form controls and states: multi-select chips, rating stars,
+   color picker swatches, toggle groups, file drop zones, and rich
+   validation UI. BEM: .form-ext, .rating, .chip.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   01. FORM EXT ROOT
+   ------------------------------------------------------------------------ */
+.form-ext {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.form-ext__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-800);
+}
+.form-ext__hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-neutral-500);
+}
+.form-ext__error {
+  font-size: var(--font-size-xs);
+  color: var(--color-error-600);
+  font-weight: var(--font-weight-medium);
+}
+[data-theme="dark"] .form-ext__label { color: var(--color-neutral-200); }
+[data-theme="dark"] .form-ext__hint { color: var(--color-neutral-500); }
+
+/* ------------------------------------------------------------------------
+   02. RATING STARS
+   ------------------------------------------------------------------------ */
+.rating {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: var(--space-1);
+  align-items: center;
+  font-size: var(--font-size-lg);
+  color: var(--color-neutral-300);
+  cursor: pointer;
+}
+.rating input { display: none; }
+.rating label {
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard),
+              transform var(--duration-fast) var(--ease-spring);
+}
+.rating label:hover,
+.rating label:hover ~ label {
+  color: var(--color-warning-500);
+  transform: scale(1.15);
+}
+.rating input:checked ~ label {
+  color: var(--color-warning-500);
+}
+.rating svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+.rating--readonly {
+  cursor: default;
+  color: var(--color-neutral-400);
+}
+.rating--readonly label:hover { color: var(--color-neutral-400); transform: none; }
+[data-theme="dark"] .rating { color: var(--color-neutral-700); }
+
+/* ------------------------------------------------------------------------
+   03. TAG CHIP INPUT (multi-select)
+   ------------------------------------------------------------------------ */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-input);
+  padding: var(--space-2);
+  min-height: 44px;
+  align-items: center;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+.chips--focused {
+  border-color: var(--color-primary-500);
+  box-shadow: var(--shadow-focus);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: var(--color-primary-100);
+  color: var(--color-primary-800);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  padding: var(--space-05) var(--space-2);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-primary-200);
+}
+.chip--error { background: var(--color-error-100); color: var(--color-error-800); border-color: var(--color-error-200); }
+.chip__remove {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  border: 0;
+  background: transparent;
+  color: currentColor;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  font-size: var(--font-size-xs);
+  opacity: 0.7;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+.chip__remove:hover { opacity: 1; background: rgba(0,0,0,0.1); }
+.chips__input {
+  border: 0;
+  background: transparent;
+  flex: 1;
+  min-width: 80px;
+  font: inherit;
+  color: inherit;
+  outline: none;
+  padding: 0;
+}
+[data-theme="dark"] .chips { background: var(--color-surface-input); border-color: var(--color-neutral-800); }
+
+/* ------------------------------------------------------------------------
+   04. COLOR PICKER SWATCHES
+   ------------------------------------------------------------------------ */
+.color-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.color-picker__swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-lg);
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+  box-shadow: var(--shadow-xs);
+}
+.color-picker__swatch:hover {
+  transform: scale(1.1);
+  border-color: var(--color-neutral-600);
+  box-shadow: var(--shadow-sm);
+}
+.color-picker__swatch--selected {
+  border-color: var(--color-primary-600);
+  box-shadow: 0 0 0 4px var(--color-primary-100);
+  transform: scale(1.05);
+}
+.color-picker__swatch input { display: none; }
+
+/* ------------------------------------------------------------------------
+   05. TOGGLE GROUP (segmented control)
+   ------------------------------------------------------------------------ */
+.toggle-group {
+  display: inline-flex;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-body);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+.toggle-group__btn {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-600);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+  border: 0;
+  background: transparent;
+}
+.toggle-group__btn:not(:last-child) {
+  border-right: 1px solid var(--color-neutral-200);
+}
+.toggle-group__btn:hover {
+  color: var(--color-primary-600);
+  background: var(--color-bg-hover);
+}
+.toggle-group__btn--active {
+  background: var(--color-primary-600);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+[data-theme="dark"] .toggle-group__btn { color: var(--color-neutral-400); }
+[data-theme="dark"] .toggle-group__btn--active { background: var(--color-primary-500); }
+[data-theme="dark"] .toggle-group__btn:not(:last-child) { border-color: var(--color-neutral-700); }
+
+/* ------------------------------------------------------------------------
+   06. FILE DROP ZONE
+   ------------------------------------------------------------------------ */
+.file-drop {
+  border: 2px dashed var(--color-neutral-300);
+  border-radius: var(--radius-xl);
+  padding: var(--space-10) var(--space-8);
+  background: var(--color-bg-hover);
+  text-align: center;
+  transition: all var(--duration-fast) var(--ease-standard);
+  cursor: pointer;
+}
+.file-drop:hover,
+.file-drop--dragover {
+  border-color: var(--color-primary-500);
+  background: var(--color-primary-50);
+}
+.file-drop__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-xl);
+  background: var(--color-neutral-200);
+  color: var(--color-neutral-500);
+  display: grid;
+  place-items: center;
+  font-size: var(--font-size-3xl);
+  margin: 0 auto var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+.file-drop__title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-800);
+  margin: 0 0 var(--space-1) 0;
+}
+.file-drop__hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-neutral-500);
+  margin: 0;
+}
+[data-theme="dark"] .file-drop { background: var(--color-neutral-800); border-color: var(--color-neutral-700); }
+[data-theme="dark"] .file-drop__title { color: var(--color-neutral-200); }
+[data-theme="dark"] .file-drop__hint { color: var(--color-neutral-500); }
+[data-theme="dark"] .file-drop__icon { background: var(--color-neutral-700); }
+
+/* ------------------------------------------------------------------------
+   07. RANGE SLIDER WITH OUTPUT
+   ------------------------------------------------------------------------ */
+.range-control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.range-control__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.range-control__label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-700;
+  white-space: nowrap;
+}
+.range-control__output {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary-600);
+  min-width: 32px;
+  text-align: right;
+}
+[data-theme="dark"] .range-control__label { color: var(--color-neutral-300); }
+
+/* ------------------------------------------------------------------------
+   08. VALIDATION STATE RING
+   ------------------------------------------------------------------------ */
+.validation-ring {
+  position: relative;
+}
+.validation-ring--error .form-control {
+  border-color: var(--color-border-error);
+}
+.validation-ring--error .form-control:focus-visible {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.3);
+}
+.validation-ring--success .form-control {
+  border-color: var(--color-border-success);
+}
+.validation-ring--success .form-control:focus-visible {
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
+}
+.validation-ring__icon {
+  position: absolute;
+  right: var(--space-3);
+  top: 50%;
+  transform: translatey(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  display: grid;
+  place-items: center;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+.validation-ring--error .validation-ring__icon {
+  background: var(--color-error-500);
+  color: #ffffff;
+  opacity: 1;
+}
+.validation-ring--success .validation-ring__icon {
+  background: var(--color-success-500);
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------------
+   09. BRACE MARKER
+   ------------------------------------------------------------------------ */

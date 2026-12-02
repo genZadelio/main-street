@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-theme="brand-warm-bakery">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Country Sourdough Loaf &bull; Miller&rsquo;s Bakery &bull; Main Street</title>
+  <meta name="description" content="Country Sourdough Loaf from Miller&rsquo;s Bakery — baked daily, same-day pickup on Main Street. Zero platform tax.">
+  <link rel="preload" as="style" href="../css/main.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/main.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/dark.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/dark.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/high-contrast.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/high-contrast.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/brand-warm-bakery.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-village-pharmacy.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-rustic-hardware.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-fresh-market.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-civic-blue.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="font" href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" crossorigin>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="../index.html" class="logo" aria-label="Main Street home">
+        <span class="logo-mark">M</span><span>Main Street</span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-button mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="main-drawer">
+          <span class="bar"></span>
+        </button>
+        <button class="theme-toggle btn btn--icon btn--sm" id="theme-toggle" aria-label="Switch theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-button position-relative" aria-label="Cart">
+          <svg viewBox="0 0 24 24"><circle cx="1" cy="21" r="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 3h6l4 10H5v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <div class="drawer" id="main-drawer">
+    <div class="drawer-header"><span class="font-semibold">Menu</span><button class="drawer-close" id="drawer-close">&#215;</button></div>
+    <nav class="drawer-nav">
+      <a href="../index.html" class="nav-list__link">Home</a>
+      <a href="shop-detail.html" class="nav-list__link nav-list__link--active">Miller&rsquo;s Bakery</a>
+      <a href="pages/dashboard.html" class="nav-list__link">Dashboard</a>
+    </nav>
+  </div>
+
+  <main id="main-content" class="site-main container py-10">
+    <nav class="breadcrumbs reveal">
+      <a href="../index.html">Main Street</a>
+      <span class="breadcrumbs-separator">/</span>
+      <a href="shop-detail.html">Miller&rsquo;s Bakery</a>
+      <span class="breadcrumbs-separator">/</span>
+      <span class="breadcrumbs-current">Country Sourdough Loaf</span>
+    </nav>
+
+    <div class="grid grid-cols-1 grid-cols-lg-3 gap-8">
+      <!-- Product gallery -->
+      <section class="lg:col-span-2">
+        <div class="card reveal">
+          <div class="card__media card__media--landscape">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&q=80" alt="Country Sourdough Loaf — crusty artisan bread" class="w-full h-full object-cover" loading="eager">
+          </div>
+          <div class="card__body p-6">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <span class="badge-inline text-xs font-semibold text-primary-700 bg-primary-50 border border-primary-200 px-2 py-1 rounded-md">Baked today</span>
+              </div>
+              <button class="card-flip" aria-label="Flip product card for details">
+                <div class="card-flip-inner">
+                  <div class="card-flip-front">
+                    <svg class="w-8 h-8 text-neutral-400" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21l-6-6M21 3l-6 6M18 18l6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="card-flip-back bg-primary-50 p-4">
+                    <div class="text-sm font-medium text-primary-800 mb-1">Origin</div>
+                    <div class="text-xs text-primary-700">Heritage wheat, water, salt</div>
+                  </div>
+                </div>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 gap-3 text-sm text-neutral-500 mb-6">
+              <p><span class="font-semibold text-neutral-800">Weight:</span> 700g</p>
+              <p><span class="font-semibold text-neutral-800">Allergens:</span> Gluten</p>
+              <p><span class="font-semibold text-neutral-800">Pickup:</span> Same day, before 6 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+          <div class="card__media card__media--square">
+            <img src="https://images.unsplash.com/photo-1556228578-0d85b6f3fb36?w=400&q=80" alt="Sourdough crumb close-up" loading="lazy" class="w-full h-full object-cover rounded-xl">
+          </div>
+          <div class="card__media card__media--square">
+            <img src="https://images.unsplash.com/photo-1517881317147-d39ae4a16c85?w=400&q=80" alt="Bakery interior" loading="lazy" class="w-full h-full object-cover rounded-xl">
+          </div>
+        </div>
+      </section>
+
+      <!-- Purchase panel -->
+      <aside class="lg:col-span-1">
+        <div class="card sticky top-4">
+          <div class="card__body">
+            <div class="shop-chip flex items-center gap-2 mb-4">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&q=80" alt="Logo" class="w-8 h-8 rounded-md object-cover border border-neutral-200">
+              <div class="flex flex-col">
+                <div class="font-semibold text-sm">Miller&rsquo;s Bakery</div>
+                <span class="text-xs text-neutral-500">Same-day pickup</span>
+              </div>
+            </div>
+
+            <h2 class="heading-3 mb-2">Country Sourdough Loaf</h2>
+            <p class="text-xs text-neutral-500 mb-4">Artisan hearth bread, wood-fired</p>
+
+            <div class="card__price text-2xl mb-6"><span class="currency">$</span>8.50</div>
+
+            <form id="add-to-cart-form" class="space-y-4">
+              <div class="form-field">
+                <label class="form-label">Quantity</label>
+                <div class="form-input-group">
+                  <button type="button" class="btn btn--ghost px-3" aria-label="Decrease quantity">&#8722;</button>
+                  <input type="number" class="form-control text-center" value="1" min="1" max="12" id="qty">
+                  <button type="button" class="btn btn--ghost px-3" aria-label="Increase quantity">&#43;</button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn--primary btn--lg btn--block w-full" id="add-to-cart-btn">
+                <svg class="w-4 h-4" viewBox="0 0 24 24"><path d="M3 3h6l4 10H5v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Add to order
+              </button>
+            </form>
+
+            <div class="mt-6 pt-6 border-t border-neutral-200">
+              <div class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Pickup options</div>
+              <label class="form-radio block">
+                <input type="radio" name="pickup" value="asap" checked>
+                <span class="form-radio__marker"></span>
+                <span>As soon as ready</span>
+              </label>
+              <label class="form-radio block mt-3">
+                <input type="radio" name="pickup" value="scheduled">
+                <span class="form-radio__marker"></span>
+                <span>Choose a time</span>
+              </label>
+            </div>
+
+            <div class="mt-6 bg-success-50 border border-success-200 rounded-lg p-4">
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 flex-shrink-0 mt-0.5 text-success-600" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.126" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div>
+                  <div class="font-semibold text-sm text-success-700">No platform fee</div>
+                  <div class="text-xs text-success-600">Miller&rsquo;s Bakery receives the full $8.50</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-6">
+          <div class="card__body">
+            <h3 class="heading-4 mb-3">About this shop</h3>
+            <p class="text-sm text-neutral-600 leading-relaxed">Family-run since 1984. We mill our own heritage grain and bake in a wood-fired oven every morning. No preservatives, ever.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Related products -->
+    <section class="mt-12">
+      <h2 class="heading-3 mb-6">You might also like</h2>
+      <div class="grid-auto-products reveal-stagger reveal">
+        <article class="card card--product card--interactive">
+          <div class="card__media card__media--square card__media--large">
+            <img src="https://images.unsplash.com/photo-1556228578-0d85b6f3fb36?w=600&q=80" alt="Almond Croissant" loading="lazy">
+            <div class="card__media-overlay"></div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Almond Croissant</h3>
+            <p class="card__subtitle">2-pack &bull; Butter-laminated</p>
+            <div class="card__price"><span class="currency">$</span>6.00</div>
+          </div>
+          <div class="card__actions">
+            <button class="btn btn--primary">Add to order</button>
+          </div>
+        </article>
+        <article class="card card--product card--interactive">
+          <div class="card__media card__media--square card__media--large">
+            <img src="https://images.unsplash.com/photo-1581579242853-9f5a333f70e1?w=600&q=80" alt="Dark Rye Loaf" loading="lazy">
+            <div class="card__media-overlay"></div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Dark Rye Loaf</h3>
+            <p class="card__subtitle">Seeded &bull; 800g</p>
+            <div class="card__price"><span class="currency">$</span>7.50</div>
+          </div>
+          <div class="card__actions">
+            <button class="btn btn--primary">Add to order</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer border-t border-neutral-200 bg-neutral-50">
+    <div class="container py-8 text-center">
+      <p class="text-xs text-neutral-400">&copy; 2026 Miller&rsquo;s Bakery &bull; Main Street Community Commerce Co-op.</p>
+    </div>
+  </footer>
+
+  <script src="../js/theme-toggle.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/forms.js"></script>
+  <script type="module" src="../js/app/boot.js"></script>
+</body>
+</html>

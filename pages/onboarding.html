@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-theme="brand-civic-blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Main Street &bull; Onboarding</title>
+  <meta name="description" content="Onboard your shop to Main Street &mdash; community-owned local commerce with zero platform tax.">
+  <link rel="preload" as="style" href="../css/main.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/main.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/dark.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/dark.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/high-contrast.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../css/themes/high-contrast.css"></noscript>
+  <link rel="preload" as="style" href="../css/themes/brand-warm-bakery.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-village-pharmacy.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-rustic-hardware.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-fresh-market.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="../css/themes/brand-civic-blue.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="font" href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" crossorigin>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Clark:wght@400;600;800&family=Playfair+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="../index.html" class="logo" aria-label="Main Street home">
+        <span class="logo-mark">M</span><span>Main Street</span>
+      </a>
+      <a href="../index.html" class="btn btn--ghost btn--sm">Return to Main Street</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main container py-10">
+    <nav class="breadcrumbs reveal mb-8">
+      <a href="../index.html">Main Street</a>
+      <span class="breadcrumbs-separator">/</span>
+      <span class="breadcrumbs-current">Join Main Street</span>
+    </nav>
+
+    <div class="max-w-2xl mx-auto">
+      <!-- Stepper -->
+      <div class="stepper reveal mb-12">
+        <div class="step step--active">
+          <div class="step__marker">1</div>
+          <div class="step__title">Your shop</div>
+          <div class="step__desc">Basic details</div>
+        </div>
+        <div class="step__connector"></div>
+        <div class="step">
+          <div class="step__marker">2</div>
+          <div class="step__title">Identity</div>
+          <div class="step__desc">Logo &amp; colors</div>
+        </div>
+        <div class="step__connector"></div>
+        <div class="step">
+          <div class="step__marker">3</div>
+          <div class="step__title">Inventory</div>
+          <div class="step__desc">Add first items</div>
+        </div>
+        <div class="step__connector"></div>
+        <div class="step">
+          <div class="step__marker">4</div>
+          <div class="step__title">Go live</div>
+          <div class="step__desc">Publish your stall</div>
+        </div>
+      </div>
+
+      <form id="onboarding-form" class="space-y-8">
+        <!-- Step 1: Your shop -->
+        <fieldset class="card p-0 reveal">
+          <div class="card__body p-8">
+            <div class="form-field">
+              <label class="form-label">Shop name <span class="text-error-500" aria-hidden="true">*</span></label>
+              <input type="text" class="form-control" id="shop-name" placeholder="e.g. Miller&rsquo;s Bakery" required>
+              <p class="form-hint">This is the public name customers see on Main Street.</p>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Category <span class="text-error-500" aria-hidden="true">*</span></label>
+              <select class="form-control" id="category" required>
+                <option value="">Choose a category</option>
+                <option>Bakery</option>
+                <option>Pharmacy</option>
+                <option>Hardware</option>
+                <option>Grocery &amp; Produce</option>
+                <option>Florist</option>
+                <option>Bookshop</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Street address</label>
+              <input type="text" class="form-control" id="address" placeholder="12 Maple Ave">
+            </div>
+            <div class="form-field form-field--inline items-center">
+              <input type="checkbox" id="terms">
+              <span class="form-checkbox__marker"></span>
+              <span class="ml-2">I agree to the <a href="#" class="text-primary-600 underline">Community Charter</a></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Step 2: Identity -->
+        <fieldset class="card p-0 reveal reveal-delay-1" style="display:none;">
+          <div class="card__body p-8">
+            <div class="form-field">
+              <label class="form-label">Shop logo</label>
+              <input type="file" class="form-file" accept="image/*" id="logo-upload">
+              <p class="form-hint">Square image recommended. Your shop keeps its own visual identity on Main Street.</p>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Brand color</label>
+              <div class="flex gap-3">
+                <button class="theme-toggle w-10 h-10 rounded-xl border-2 border-neutral-300" data-theme="brand-warm-bakery" style="background:#fff7ed;"></button>
+                <button class="theme-toggle w-10 h-10 rounded-xl border-2 border-neutral-300" data-theme="brand-village-pharmacy" style="background:#f0fdf4;"></button>
+                <button class="theme-toggle w-10 h-10 rounded-xl border-2 border-neutral-300" data-theme="brand-rustic-hardware" style="background:#fafafa;"></button>
+                <button class="theme-toggle w-10 h-10 rounded-xl border-2 border-neutral-300" data-theme="brand-fresh-market" style="background:#ffffff;"></button>
+                <button class="theme-toggle w-10 h-10 rounded-xl border-2 border-neutral-300" data-theme="brand-civic-blue" style="background:#eff6ff;"></button>
+              </div>
+              <p class="form-hint">Pick the theme that matches your shop. Changeable anytime.</p>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Tagline</label>
+              <input type="text" class="form-control" id="tagline" placeholder="Fresh bread every morning since 1984">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Step 3: Inventory -->
+        <fieldset class="card p-0 reveal reveal-delay-2" style="display:none;">
+          <div class="card__body p-8">
+            <div class="form-field">
+              <label class="form-label">First product name <span class="text-error-500" aria-hidden="true">*</span></label>
+              <input type="text" class="form-control" id="product-name" placeholder="e.g. Country Sourdough" required>
+            </div>
+            <div class="grid grid-cols-1 grid-cols-md-2 gap-4">
+              <div class="form-field">
+                <label class="form-label">Price</label>
+                <div class="form-input-group">
+                  <span class="form-input-group__addon">$</span>
+                  <input type="number" class="form-control" id="product-price" step="0.01" min="0" required>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Quantity</label>
+                <input type="number" class="form-control" id="product-qty" min="0" value="0">
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Description</label>
+              <textarea class="form-textarea form-control" id="product-desc" rows="3" placeholder="Tell customers what makes it special&hellip;"></textarea>
+            </div>
+            <div class="form-field form-field--inline items-center">
+              <input type="checkbox" id="same-day">
+              <span class="form-checkbox__marker"></span>
+              <span class="ml-2">Offer same-day pickup</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Step 4: Go live -->
+        <fieldset class="card p-0 reveal reveal-delay-3" style="display:none;">
+          <div class="card__body p-8 text-center">
+            <div class="w-16 h-16 rounded-full bg-success-100 flex items-center justify-center mx-auto mb-4 text-success-600 font-bold text-xl">&#10003;</div>
+            <h2 class="heading-2 mb-3">You&rsquo;re live on Main Street</h2>
+            <p class="text-neutral-500 mb-6">Your shop is open for orders. Customers can find you, add items, and pick up same-day &mdash; with zero platform tax.</p>
+            <div class="flex gap-3 justify-center">
+              <a href="../index.html" class="btn btn--primary">Visit Main Street</a>
+              <a href="pages/dashboard.html" class="btn btn--ghost">Go to dashboard</a>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Navigation -->
+        <div class="flex justify-between items-center pt-6 border-t border-neutral-200 reveal reveal-delay-4">
+          <button type="button" class="btn btn--ghost" id="onboard-prev" disabled>Previous</button>
+          <div class="text-xs text-neutral-400 font-mono">Step <span id="onboard-step">1</span> of 4</div>
+          <button type="button" class="btn btn--primary" id="onboard-next">Next <span class="ml-2">&#8594;</span></button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer border-t border-neutral-200 bg-neutral-50">
+    <div class="container py-8 text-center">
+      <p class="text-xs text-neutral-400">&copy; 2026 Main Street Community Commerce Co-op.</p>
+    </div>
+  </footer>
+
+  <script src="../js/theme-toggle.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/forms.js"></script>
+  <script type="module" src="../js/app/boot.js"></script>
+</body>
+</html>
